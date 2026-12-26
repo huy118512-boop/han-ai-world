@@ -1,0 +1,26 @@
+{
+  "users": {
+    "huy": {
+      "password_salt": "ZzIywj2CiZTezBRQhVT_bA==",
+      "password_hash": "mKyKcEdVgDek4wasK7t-nNcjMZPhfG-Fo4r9Y0ERzvw=",
+      "role": "admin",
+      "created_at": "2026-12-11T14:13:33.831918+00:00",
+      "approved_at": "2026-12-11T14:13:33.831918+00:00",
+      "approved": true,
+      "active": true,
+      "expires_at": null,
+      "max_questions": 0,
+      "questions_used": 0,
+      "last_seen": null,
+      "latest_emotion": {
+        "label": "neutral",
+        "level": "low",
+        "at": null
+      },
+      "display_name": "huy",
+      "avatar_data_url": null
+    }
+  },
+  "revoked": {},
+  "user_data": {}
+}

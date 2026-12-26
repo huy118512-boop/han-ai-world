@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "status": "ready_for_curated_sources",
+  "description": "Manifest của kho kiến thức chuẩn. Chỉ tài liệu được curated/approved mới trở thành evidence chuẩn.",
+  "subjects": ["toan", "ngu_van", "lich_su", "dia_ly", "vat_ly", "hoa_hoc", "sinh_hoc", "tin_hoc", "ngoai_ngu", "tam_ly_hoc_duong"],
+  "auto_promote_model_output": false
+}
