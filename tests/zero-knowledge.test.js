@@ -1,0 +1,30 @@
+﻿const assert = require('assert');
+global.window = {}; global.btoa = s => Buffer.from(s,'binary').toString('base64'); global.atob = s => Buffer.from(s,'base64').toString('binary');
+require('../web/js/zero-knowledge.js');
+const ZK = window.HanZeroKnowledge;
+const rejects = async (fn, label) => { try { await fn(); } catch(_) { console.log('OK  ', label); return; } throw new Error('FAIL '+label); };
+(async () => {
+  const { keyring, recoveryKey } = await ZK.setup('mat-khau-rieng-tu-1');
+  const secret = { text: 'HÃ´m nay mÃ¬nh buá»“n', n: 3 };
+  const env = await ZK.encryptJson(secret, 'garden:memories');
+  assert(ZK.looksEncrypted(env) && !env.includes('buá»“n')); console.log('OK   báº£n mÃ£ khÃ´ng chá»©a plaintext');
+  assert.deepStrictEqual(await ZK.decryptJson(env, 'garden:memories'), secret); console.log('OK   giáº£i mÃ£ Ä‘Ãºng');
+  assert.notStrictEqual(env, await ZK.encryptJson(secret, 'garden:memories')); console.log('OK   nonce má»›i má»—i láº§n');
+  const tampered = env.slice(0, -3) + (env.slice(-3) === 'AAA' ? 'BBB' : 'AAA');
+  await rejects(() => ZK.decryptJson(tampered, 'garden:memories'), 'báº£n mÃ£ bá»‹ sá»­a bá»‹ tá»« chá»‘i');
+  await rejects(() => ZK.decryptJson(env, 'garden:images'), 'trÃ¡o sang ngá»¯ cáº£nh khÃ¡c bá»‹ tá»« chá»‘i');
+  ZK.lock();
+  await rejects(() => ZK.encryptJson(secret, 'x'), 'Ä‘ang khÃ³a thÃ¬ khÃ´ng mÃ£ hÃ³a Ä‘Æ°á»£c');
+  await rejects(() => ZK.unlockWithPassphrase(keyring, 'sai-mat-khau-123'), 'sai máº­t kháº©u bá»‹ tá»« chá»‘i');
+  await ZK.unlockWithPassphrase(keyring, 'mat-khau-rieng-tu-1');
+  assert.deepStrictEqual(await ZK.decryptJson(env, 'garden:memories'), secret); console.log('OK   má»Ÿ khÃ³a báº±ng máº­t kháº©u');
+  ZK.lock(); await ZK.unlockWithRecoveryKey(keyring, recoveryKey.toLowerCase().replace(/-/g,' '));
+  assert.deepStrictEqual(await ZK.decryptJson(env, 'garden:memories'), secret); console.log('OK   thiáº¿t bá»‹ má»›i má»Ÿ báº±ng khÃ³a khÃ´i phá»¥c');
+  ZK.lock(); await rejects(() => ZK.unlockWithRecoveryKey(keyring, 'AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-GGGG-HHHH-JJJJ-KKKK-LLLL-MMMM-NNNN'), 'khÃ³a khÃ´i phá»¥c sai bá»‹ tá»« chá»‘i');
+  const k2 = await ZK.changePassphrase(keyring, 'mat-khau-rieng-tu-1', 'mat-khau-moi-xyz-2');
+  await rejects(() => ZK.unlockWithPassphrase(k2, 'mat-khau-rieng-tu-1'), 'máº­t kháº©u cÅ© háº¿t hiá»‡u lá»±c');
+  await ZK.unlockWithPassphrase(k2, 'mat-khau-moi-xyz-2');
+  assert.deepStrictEqual(await ZK.decryptJson(env, 'garden:memories'), secret); console.log('OK   Ä‘á»•i máº­t kháº©u, dá»¯ liá»‡u cÅ© váº«n Ä‘á»c Ä‘Æ°á»£c');
+  assert(!JSON.stringify(k2).includes('mat-khau')); console.log('OK   keyring khÃ´ng chá»©a máº­t kháº©u');
+})().catch(e => { console.error(e); process.exit(1); });
+

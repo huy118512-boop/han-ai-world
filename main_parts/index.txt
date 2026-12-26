@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng ngày Nhà giáo Việt Nam 20/11</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff0f5;
+            color: #633b50;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .banner p:first-child {
+            font-size: 25px;
+            color: #c2185b;
+        }
+
+        h1 {
+            color: #ad1457;
+            font-size: 30px;
+            margin: 15px 0;
+        }
+
+        .banner p:last-child {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        nav {
+            background-color: #d81b60;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe082;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(173, 20, 87, 0.12);
+        }
+
+        h2 {
+            color: #c2185b;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        footer {
+            background-color: #d81b60;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="banner">
+            <p>✿ ✿ ✿ ✿</p>
+
+            <h1>🌷 CHÚC MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20 / 11 🌷</h1>
+
+            <p>
+                Nhân ngày 20/11, xin gửi lời tri ân sâu sắc đến thầy cô –
+                những người đã tận tâm dìu dắt chúng em trên hành trình tri thức.
+            </p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#trang-chu">Trang chủ</a>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#y-nghia">Ý nghĩa</a>
+        <a href="#loi-chuc">Lời tri ân</a>
+    </nav>
+
+    <main>
+
+        <section id="trang-chu">
+            <h2>Trang chủ – Lời mở đầu 🌷🌷</h2>
+
+            <p>
+                Chào mừng bạn đến với trang web Tri Ân Ngày Nhà giáo
+                Việt Nam 20/11. Đây là nơi lưu giữ những tình cảm chân
+                thành và lòng biết ơn của học sinh dành cho thầy cô.
+            </p>
+        </section>
+
+        <section id="gioi-thieu">
+            <h2>🌸 Giới thiệu 🌸</h2>
+
+            <ul>
+                <li>Tôn vinh truyền thống "Tôn sư trọng đạo".</li>
+                <li>Gửi lời chúc và lời cảm ơn từ học sinh đến thầy cô.</li>
+                <li>Lưu giữ kỷ niệm đẹp dưới mái trường.</li>
+            </ul>
+        </section>
+
+        <section id="y-nghia">
+            <h2>🌷 Ý nghĩa ngày 20/11 🌷</h2>
+
+            <p>
+                Ngày Nhà giáo Việt Nam 20/11 là dịp để mỗi học sinh
+                bày tỏ lòng biết ơn sâu sắc đến thầy cô – những người
+                luôn âm thầm cống hiến vì tương lai của các thế hệ học trò.
+            </p>
+        </section>
+
+        <section id="loi-chuc">
+            <h2>💐 Lời chúc & Tri ân 💐</h2>
+
+            <p>
+                "Kính chúc quý thầy cô luôn dồi dào sức khỏe và hạnh phúc."
+            </p>
+
+            <p>
+                "Cảm ơn thầy cô đã tận tình dạy dỗ chúng em."
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>🌷 Chúc thầy cô luôn mạnh khỏe, hạnh phúc và thành công! 🌷</p>
+        <p>© 2026 - Website Tri Ân Ngày Nhà giáo Việt Nam 20/11</p>
+    </footer>
+
+</body>
+</html>
