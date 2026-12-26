@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Trương Gia Hân v2.0 — AI đồng hành học tập, trò chuyện và chăm sóc bản thân với các công cụ cá nhân hóa, Memory, RAG và hỗ trợ an toàn">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico?v=20261108-logo2">
+  <link rel="shortcut icon" href="./assets/favicon.ico?v=20261108-logo2">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png?v=20261108-logo2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261108-logo2">
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png?v=20261108-logo2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/han-logo-192.png?v=20261108-logo2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261108-logo2">
+  <title>Trương Gia Hân v2.0 — Adaptive AI Companion</title>
+
+  
+
+
+
+  <script>
+  /* Quay về từ vườn: app giờ đã vào thẳng Đăng nhập / khung chat (không còn intro + landing),
+     nên chỉ cần ghi nhận cờ rồi xóa cờ đi cho sạch. */
+  (function(){
+    try{
+      if(sessionStorage.getItem('han_return_from_garden')==='1'){
+        window.__hanReturnFromGarden=true;
+        sessionStorage.removeItem('han_return_from_garden');
+      }
+    }catch(e){}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css?v=20261209-app-shell">
+  <link rel="stylesheet" href="./css/an_toan.css">
+  <link rel="stylesheet" href="./css/quan_tri.css?v=20261009">
+  <link rel="stylesheet" href="./css/readable.css">
+  <link rel="stylesheet" href="./css/che_do_toi.css?v=20261209-app-shell">
+  <link rel="stylesheet" href="./css/cai_dat.css">
+  <link rel="stylesheet" href="./css/di_dong.css?v=20261209-app-shell">
+  <link rel="stylesheet" href="./css/ho_thu_ket_ban.css">
+  <link rel="stylesheet" href="./css/messenger.css?v=20261210b">
+  <link rel="stylesheet" href="./css/skin_studio.css?v=20261210">
+  <link rel="stylesheet" href="./css/skin_luxury.css?v=20261210b">
+<style id="han-pro-style">
+/* =========================================================
+   GÓI PRO 10K — huy hiệu gói, popup QR ZaloPay, popup Duyệt đơn (Indie Cozy)
+   ========================================================= */
+.han-plan-row{margin:4px 12px 6px;}
+.han-plan-badge{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap;color:#3f6a50;background:rgba(77,124,95,.10);border:1px solid rgba(77,124,95,.16);}
+.han-plan-badge.is-pro{color:#7a4b00;background:linear-gradient(135deg,#fff3cf,#ffe3a1);border-color:rgba(214,158,46,.45);}
+#hanPlanRow[hidden],#hanUpgradeBtn[hidden],#hanAdminOrdersBtn[hidden],.han-vip-chip[hidden]{display:none !important;}
+.account-avatar-btn{position:relative;overflow:visible !important;}
+.han-vip-chip{position:absolute;right:-7px;bottom:-5px;padding:1px 6px;border-radius:999px;font-size:.58rem;font-weight:900;letter-spacing:.04em;line-height:1.45;color:#6b4200;background:linear-gradient(135deg,#ffe58f,#ffc53d);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(214,158,46,.55);pointer-events:none;}
+.han-pro-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,22,20,.55);backdrop-filter:blur(4px);}
+.han-pro-overlay[hidden]{display:none !important;}
+.han-pro-card{position:relative;width:min(430px,100%);max-height:92vh;overflow:auto;padding:26px 22px 20px;border-radius:24px;background:#faf8f5;color:#2f2a24;box-shadow:0 28px 80px rgba(40,35,30,.32);font-family:inherit;border:1px solid rgba(60,52,44,.14);}
+.han-pro-card.is-wide{width:min(560px,100%);}
+.han-pro-card [hidden]{display:none !important;}
+.han-pro-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:12px;border:1px solid rgba(77,124,95,.18);background:#fffdf9;color:#3f6a50;font-size:1rem;font-weight:800;cursor:pointer;}
+.han-pro-card h2{margin:0 36px 6px 0;font-size:1.3rem;letter-spacing:-.02em;}
+.han-pro-price{margin:0 0 12px;color:#3f6a50;font-size:1rem;}
+.han-pro-price b{font-size:1.5rem;color:#3b6249;}
+.han-pro-perks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;}
+.han-pro-perks li{padding:10px 12px;border-radius:14px;background:rgba(77,124,95,.08);font-size:.92rem;font-weight:600;}
+.han-pro-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff1f1;color:#b4323f;font-size:.86rem;font-weight:700;}
+.han-pro-primary{appearance:none;width:100%;min-height:46px;border:0;border-radius:14px;background:#4d7c5f;color:#fff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(77,124,95,.28);}
+.han-pro-primary:hover{background:#3f6a50;}
+.han-pro-primary:disabled{opacity:.65;cursor:wait;}
+.han-pro-ghost{appearance:none;width:100%;min-height:42px;margin-top:8px;border:1px solid rgba(77,124,95,.22);border-radius:14px;background:#fffdf9;color:#3f6a50;font:inherit;font-weight:800;cursor:pointer;}
+.han-pro-error{min-height:1.1em;margin:8px 0 0;color:#b4323f;font-size:.84rem;font-weight:700;}
+.han-pro-qr{display:block;width:min(240px,70vw);height:auto;margin:6px auto 10px;border-radius:16px;border:1px solid rgba(77,124,95,.18);background:#fff;}
+.han-pro-amount{margin:0 0 10px;text-align:center;font-size:1.05rem;font-weight:800;color:#3b6249;}
+.han-pro-amount b{font-size:1.6rem;}
+.han-pro-codebox{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:12px;border-radius:16px;border:2px dashed #d69e2e;background:#fff8e3;}
+.han-pro-codebox small{display:block;color:#8a5a00;font-size:.72rem;font-weight:800;}
+.han-pro-code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:900;color:#3b2a00;word-break:break-all;user-select:all;}
+.han-pro-copy{appearance:none;flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#d69e2e;color:#fff;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(214,158,46,.35);}
+.han-pro-copy.is-done{background:#3f6a50;}
+.han-pro-hint{margin:0 0 12px;color:#787066;font-size:.86rem;line-height:1.5;}
+.han-order-status{margin:6px 0 10px;color:#787066;font-size:.88rem;}
+.han-order-list{display:grid;gap:8px;}
+.han-order-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(77,124,95,.16);background:#fffdf9;}
+.han-order-main{flex:1;min-width:0;}
+.han-order-main strong{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;word-break:break-all;}
+.han-order-main small{display:block;margin-top:3px;color:#787066;font-size:.76rem;line-height:1.4;}
+.han-order-approve{appearance:none;flex:0 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:11px;background:#4d7c5f;color:#fff;font:inherit;font-weight:800;cursor:pointer;}
+.han-order-approve:disabled{opacity:.6;cursor:wait;}
+</style>
+
+
+
+<style id="han-admin-actions-v3">
+.admin-table-shell{overflow:visible!important}
+.admin-user-row{position:relative;overflow:visible!important}
+.admin-user-more{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(60,52,44,.14);border-radius:12px;background:#fff;color:#4b455b;font-size:1.15rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(70,55,110,.05)}
+.admin-user-more:hover{background:#faf9ff;border-color:rgba(111,91,196,.28)}
+.admin-user-menu{position:absolute;right:0;top:44px;z-index:50;min-width:210px;padding:6px;border:1px solid rgba(60,52,44,.12);border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 18px 42px rgba(55,42,96,.16);display:none}
+.admin-user-menu.open{display:block}
+.admin-user-menu button{width:100%;border:0;background:transparent;border-radius:10px;padding:9px 10px;text-align:left;font:inherit;font-size:.78rem;color:#3f3a4d;cursor:pointer}
+.admin-user-menu button:hover{background:#f6f4ff}
+.admin-user-menu button.danger{color:#b23d58}
+.admin-export-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#adminGardenModal .modal-card,#adminMessageModal .modal-card,#adminMessagesModal .modal-card{width:min(760px,96vw)}
+.admin-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.admin-detail-card{padding:12px;border:1px solid rgba(60,52,44,.10);border-radius:14px;background:#fff}
+.admin-detail-card strong{display:block;color:#3e394c;font-size:.82rem}.admin-detail-card span{display:block;margin-top:4px;color:#777286;font-size:.78rem;line-height:1.45}
+.admin-year-table{margin-top:12px;border:1px solid rgba(60,52,44,.10);border-radius:14px;overflow:auto}
+.admin-year-table table{width:100%;border-collapse:collapse;font-size:.74rem}.admin-year-table th,.admin-year-table td{padding:8px 10px;border-bottom:1px solid rgba(60,52,44,.08);white-space:nowrap;text-align:left}.admin-year-table th{background:#faf9ff;color:#665a88}
+.admin-message-list{max-height:50vh;overflow:auto;display:grid;gap:8px}.admin-message-item{padding:11px 12px;border-radius:14px;background:#faf9ff;border:1px solid rgba(60,52,44,.10)}.admin-message-item.unread{background:#f2efff}.admin-message-item small{display:block;margin-top:5px;color:#9a95a8}
+@media(max-width:700px){.admin-detail-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="han-admin-map-and-about-v1">
+/* Sơ đồ Admin + sơ đồ giới thiệu: styles độc lập để không làm lệch CSS hiện có. */
+.han-admin-map{margin:14px 0 18px;overflow:hidden;border:1px solid rgba(77,124,95,.14);border-radius:20px;background:linear-gradient(145deg,rgba(249,247,255,.98),rgba(255,255,255,.98) 58%,rgba(245,250,255,.98));}
+.han-admin-map .admin-panel-head{padding:17px 18px 10px;}
+.han-admin-map-flow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);gap:9px;align-items:stretch;padding:4px 16px 16px;}
+.han-admin-map-node{display:flex;flex-direction:column;gap:5px;justify-content:center;min-height:90px;padding:13px 14px;border:1px solid rgba(77,124,95,.13);border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(77,62,120,.04);}
+.han-admin-map-node strong{font-size:.84rem;color:#383247;line-height:1.25;}
+.han-admin-map-node span{font-size:.73rem;color:#777286;line-height:1.45;}
+.han-admin-map-node small{font-size:.65rem;letter-spacing:.07em;font-weight:900;color:#7465ae;}
+.han-admin-map-node.is-source{background:linear-gradient(135deg,#fff,#f8f5ff);}
+.han-admin-map-node.is-control{background:linear-gradient(135deg,#f7f8ff,#fff);}
+.han-admin-map-node.is-result{background:linear-gradient(135deg,#f4fbf7,#fff);}
+.han-admin-map-arrow{align-self:center;text-align:center;font-size:1.2rem;color:#8d80bf;font-weight:900;}
+.han-admin-map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 16px 15px;}
+.han-admin-map-card{min-width:0;padding:13px;border:1px solid rgba(77,124,95,.12);border-radius:15px;background:rgba(255,255,255,.88);}
+.han-admin-map-card .map-card-icon{display:grid;place-items:center;width:32px;height:32px;margin-bottom:8px;border-radius:10px;background:rgba(77,124,95,.10);font-size:1rem;}
+.han-admin-map-card strong{display:block;color:#40394f;font-size:.79rem;line-height:1.35;}
+.han-admin-map-card p{margin:5px 0 0;color:#817b91;font-size:.71rem;line-height:1.48;}
+.han-admin-map-note{margin:0;padding:11px 16px;border-top:1px solid rgba(77,124,95,.09);background:rgba(255,255,255,.66);color:#817b91;font-size:.7rem;line-height:1.5;}
+.han-map-tag{display:inline-flex;align-items:center;white-space:nowrap;padding:5px 8px;border-radius:999px;background:rgba(110,92,185,.08);color:#7666b1;font-size:.62rem;font-weight:900;letter-spacing:.06em;}
+.han-diagram-intro{margin:0 0 12px;color:#817b91;font-size:.78rem;line-height:1.5;}
+.han-about-flow{border:1px solid rgba(77,124,95,.12);border-radius:18px;padding:16px;background:linear-gradient(145deg,rgba(250,248,255,.95),rgba(255,255,255,.97));}
+.han-about-flow .info-title{margin-bottom:8px;}
+.han-about-flow .flow-node{min-width:0;}
+.han-about-flow .fn-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.han-about-flow .fn-chips span{font-size:.63rem;line-height:1.3;}
+@media(max-width:1000px){.han-admin-map-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.han-admin-map-flow{grid-template-columns:1fr;}.han-admin-map-arrow{transform:rotate(90deg);line-height:1;}}
+@media(max-width:640px){.han-admin-map-grid{grid-template-columns:1fr;}.han-admin-map-flow{padding:4px 12px 12px;}.han-admin-map .admin-panel-head{padding:14px 12px 8px;}.han-admin-map-grid{padding:0 12px 12px;}.han-admin-map-note{padding:10px 12px;}.han-about-flow{padding:12px;}}
+</style>
+
+
+<style id="han-logo-branding-v1">
+  /* Logo Hân AI: favicon, màn hình khởi động và thương hiệu trên thanh đầu */
+  .han-core-letter {
+    width: 142px !important;
+    height: 142px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+    overflow: visible !important;
+  }
+  .han-core-letter img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 25%;
+  }
+  #brandAvatar,
+  .auth-brand .auth-avatar {
+    background-image: url("./assets/han-logo.png?v=20261108-logo2") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    text-indent: -9999px !important;
+    overflow: hidden !important;
+  }
+</style>
+
+<style id="han-nav-7">
+#shellNav .shell-nav-items{overflow-y:auto;scrollbar-width:none;min-height:0}
+#shellNav .shell-nav-items::-webkit-scrollbar{display:none}
+@media (max-width:860px){
+  #shellNav .shell-nav-items{display:flex;flex-wrap:nowrap;justify-content:flex-start;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth}
+  #shellNav .shell-tab{flex:1 0 68px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<style id="han-auth-spinner">
+.auth-spinner-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;color:#4d7c5f;font-size:.82rem;font-weight:600}
+.auth-spinner-wrap[hidden]{display:none}
+.auth-spinner{width:22px;height:22px;border-radius:50%;border:3px solid rgba(77,124,95,.22);border-top-color:#4d7c5f;animation:authSpin .7s linear infinite}
+@keyframes authSpin{to{transform:rotate(360deg)}}
+.auth-submit.is-loading{opacity:.7;cursor:progress;pointer-events:none}
+.auth-spinner-chip{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#4d7c5f;box-shadow:0 4px 12px rgba(77,124,95,.3)}
+.auth-spinner.is-white{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+@media (prefers-reduced-motion:reduce){.auth-spinner{animation-duration:1.6s}}
+.auth-google-wrap{margin-top:14px}
+.auth-or{display:flex;align-items:center;gap:10px;color:#8b8499;font-size:12px;margin:6px 0 10px}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:rgba(120,110,150,.25)}
+.auth-google-btn{display:flex;justify-content:center;min-height:44px}
+</style>
+<style id="han-guest-mode">
+#authGate.hidden{display:none !important}
+#authGate .auth-card{position:relative}
+.auth-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(120,120,130,.14);color:inherit;font-size:16px;cursor:pointer;z-index:2}
+#shellPaneMe [hidden]{display:none !important}
+#toast{z-index:100000}
+</style>
+<div id="authGate" class="auth-gate hidden">
+  <div class="auth-card">
+    <button type="button" class="auth-close" id="authCloseBtn" aria-label="Đóng">✕</button>
+    <div class="auth-brand"><div class="auth-avatar">H</div><div><strong>Trương Gia Hân</strong><small>Hân Academy · Hân AI</small></div></div>
+    <p class="auth-lead">Chào cậu. Đăng nhập để học tiếp cùng Hân nhé.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="authLoginTab">Đăng nhập</button>
+      <button class="auth-tab" id="authRegisterTab">Đăng ký</button>
+    </div>
+    <div id="authLoginPanel">
+      <input id="authLoginName" class="auth-input" autocomplete="username" placeholder="Tên tài khoản">
+      <input id="authLoginPassword" class="auth-input" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+      <button id="authLoginBtn" class="auth-submit">Đăng nhập vào Hân</button>
+      <div id="authLoginSpinner" class="auth-spinner-wrap" role="status" aria-live="polite" hidden><span class="auth-spinner" aria-hidden="true"></span><span class="auth-spinner-text">Đang vào tài khoản…</span></div>
+    </div>
+    <div id="authRegisterPanel" style="display:none">
+      <input id="authRegisterName" class="auth-input" autocomplete="username" placeholder="Tên tài khoản">
+      <input id="authRegisterPassword" class="auth-input" type="password" autocomplete="new-password" placeholder="Mật khẩu (ít nhất 4 ký tự)">
+      <button id="authRegisterBtn" class="auth-submit">Gửi yêu cầu đăng ký</button>
+      <div id="authRegisterSpinner" class="auth-spinner-wrap" role="status" aria-live="polite" hidden><span class="auth-spinner-chip" aria-hidden="true"><span class="auth-spinner is-white"></span></span><span class="auth-spinner-text">Đang gửi yêu cầu…</span></div>
+      <p class="auth-note">Tài khoản mới sẽ ở trạng thái chờ duyệt. Quản trị viên có thể cấp thời gian và số lượt chat.</p>
+    </div>
+    <div id="googleSignInWrap" class="auth-google-wrap">
+      <div class="auth-or"><span>hoặc</span></div>
+      <div id="googleSignInBtn" class="auth-google-btn"></div>
+      <p class="auth-note">Đăng nhập hoặc đăng ký bằng Google: vào thẳng Hân, không cần chờ duyệt.</p>
+    </div>
+    <div id="authStatus" class="auth-status"></div>
+  </div>
+</div>
+<!-- ===== Popup nâng cấp Pro 10k (ZaloPay QR) ===== -->
+<div class="han-pro-overlay" id="hanProModal" role="dialog" aria-modal="true" aria-labelledby="hanProTitle" hidden>
+  <div class="han-pro-card">
+    <button type="button" class="han-pro-close" id="hanProClose" aria-label="Đóng">✕</button>
+    <div id="hanProStepInfo">
+      <h2 id="hanProTitle">Nâng cấp Hân Pro ✨</h2>
+      <p class="han-pro-price"><b>10.000đ</b> / tháng</p>
+      <div class="han-pro-note" id="hanProQuotaNote" hidden>Hôm nay cậu đã dùng hết lượt chat miễn phí rồi. Nâng cấp Pro để chat tiếp nhé!</div>
+      <ul class="han-pro-perks">
+        <li>💬 100 tin nhắn mỗi ngày</li>
+        <li>🎙️ Mở khóa giọng nói &amp; Phiên Live</li>
+        <li>🌱 Vườn 2D hiếm</li>
+        <li>🎧 Âm thanh học bài</li>
+      </ul>
+      <button type="button" class="han-pro-primary" id="hanProGetQrBtn">Lấy mã QR 10k</button>
+      <p class="han-pro-error" id="hanProError" role="alert"></p>
+    </div>
+    <div id="hanProStepQr" hidden>
+      <h2>Quét mã để thanh toán</h2>
+      <img class="han-pro-qr" id="hanProQrImg" alt="Mã QR ZaloPay" width="240" height="240">
+      <p class="han-pro-amount">Số tiền: <b id="hanProAmount">10.000đ</b></p>
+      <div class="han-pro-codebox">
+        <div style="flex:1;min-width:0">
+          <small>MÃ LỜI NHẮN (bắt buộc ghi)</small>
+          <span class="han-pro-code" id="hanProCode"></span>
+        </div>
+        <button type="button" class="han-pro-copy" id="hanProCopyBtn">Copy</button>
+      </div>
+      <p class="han-pro-hint">Quét bằng ZaloPay hoặc app Ngân hàng đều được, nhớ dán mã này vào lời nhắn.</p>
+      <button type="button" class="han-pro-primary" id="hanProPaidBtn">Tôi đã chuyển khoản</button>
+      <p class="han-pro-error" id="hanProQrError" role="alert"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Popup Duyệt đơn (chỉ Admin) ===== -->
+<div class="han-pro-overlay" id="hanAdminModal" role="dialog" aria-modal="true" aria-labelledby="hanAdminTitle" hidden>
+  <div class="han-pro-card is-wide">
+    <button type="button" class="han-pro-close" id="hanAdminClose" aria-label="Đóng">✕</button>
+    <h2 id="hanAdminTitle">Duyệt đơn Pro</h2>
+    <p class="han-order-status" id="hanAdminStatus" role="status" aria-live="polite"></p>
+    <div class="han-order-list" id="hanAdminList"></div>
+    <button type="button" class="han-pro-ghost" id="hanAdminRefreshBtn">Tải lại danh sách</button>
+  </div>
+</div>
+
+<div class="app app-shell" id="appShell" data-shell-tab="academy">
+  <nav class="shell-nav" id="shellNav" aria-label="Điều hướng chính">
+    <div class="shell-nav-brand" aria-hidden="true"><span class="shell-nav-logo">H</span></div>
+    <div class="shell-nav-items" role="tablist" aria-label="Mục chính">
+      <button type="button" class="shell-tab is-active" role="tab" data-shell-target="academy" data-shell-view="hub" aria-selected="true" aria-controls="shellPaneAcademy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></svg><span>Sảnh</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Map 2D</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-view="garden" data-shell-action="garden" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l8-8"/></svg><span>Vườn</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-view="skin" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 4 3 3 1-1v10h10V10l1 1 3-3-5-4c-2 3-6 3-8 0z"/></svg><span>Skin</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-target="ai" aria-selected="false" aria-controls="shellPaneAi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.4A7.5 7.5 0 1 1 20 12z"/></svg><span>Hân AI</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-target="live" aria-selected="false" aria-controls="shellPaneLive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10.5 5-3v9l-5-3"/></svg><span>Live</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" id="hmNavBtn" aria-label="Tin nhắn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3"/></svg><span>Tin nhắn</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+      <button type="button" class="shell-tab" role="tab" data-shell-target="me" aria-selected="false" aria-controls="shellPaneMe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Cá nhân</span><span class="shell-tab-dot" aria-hidden="true"></span></button>
+    </div>
+  </nav>
+
+  <div class="shell-stage" id="shellStage">
+    <!-- ===== TAB 1 · HÂN ACADEMY (mặc định) — bản đồ 2D chiếm trọn vùng này ===== -->
+    <section class="shell-pane shell-pane-academy is-active" id="shellPaneAcademy" data-shell-pane="academy" role="tabpanel" aria-label="Hân Academy">
+      <div class="shell-academy-mount" id="shellAcademyMount"></div>
+      <div class="shell-academy-fallback" id="shellAcademyFallback">
+        <div class="shell-card">
+          <h2>Hân Academy</h2>
+          <p>Sảnh học và bản đồ 2D đang được chuẩn bị. Cậu có thể vào Phòng học hoặc ghé Vườn trong lúc chờ.</p>
+          <div class="shell-actions">
+            <button type="button" class="shell-btn" data-shell-action="academy-open">Mở Sảnh</button>
+            <button type="button" class="shell-btn is-ghost" data-shell-proxy="openStudyRoomBtn">Phòng học</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 2 · HÂN AI — khung chat sạch + chuyển nhanh Gia sư / Tâm sự + nút Cài đặt AI ===== -->
+    <section class="shell-pane shell-pane-ai" id="shellPaneAi" data-shell-pane="ai" role="tabpanel" aria-label="Hân AI">
+  <header class="topbar">
+    <div class="brand">
+      <div class="avatar" id="brandAvatar" aria-label="Trương Gia Hân">H</div>
+      <div>
+        <h1 id="brandName">Hân AI</h1>
+        <p id="brandSubtitle">Gia sư · Bạn học cùng lớp</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="connection-pill" id="connectionPill" role="status" aria-live="polite" title="Trạng thái kết nối" hidden>
+        <i aria-hidden="true"></i><span id="connectionPillText">Hân sẵn sàng</span>
+      </div>
+      <div class="ai-mode-switch" id="aiModeSwitch" role="tablist" aria-label="Chế độ trò chuyện của Hân">
+        <button type="button" class="ai-mode-pill is-active" id="aiModeTutorBtn" data-ai-mode="gia_su" role="tab" aria-selected="true" title="Hỏi bài ngắn gọn, dễ hiểu">📚 Gia sư</button>
+        <button type="button" class="ai-mode-pill" id="aiModeConfideBtn" data-ai-mode="thau_cam" role="tab" aria-selected="false" title="Lắng nghe ấm áp">🤍 Tâm sự</button>
+      </div>
+      <button class="icon-btn" id="newChatBtn" type="button" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">＋</button>
+      <button class="icon-btn" id="historyBtn" type="button" aria-label="Lịch sử trò chuyện" title="Lịch sử trò chuyện">☰</button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Cài đặt AI" title="Cài đặt AI">⚙</button>
+    </div>
+  </header>
+
+  <main class="main">
+<section class="chat" id="chat" aria-live="polite"></section>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Hỏi bài hoặc kể Hân nghe nhé..." aria-label="Tin nhắn"></textarea>
+        <button class="mic-btn" id="cameraBtn" type="button" aria-label="Gửi ảnh cho Hân xem" title="Gửi ảnh cho Hân xem">📷</button>
+        <button class="mic-btn" id="voiceBtn" type="button" aria-label="Ghi âm giọng nói" title="Ghi âm giọng nói">🎙️</button>
+        <button class="send" id="sendBtn" type="submit" aria-label="Gửi">➤</button>
+      </form>
+      <div class="hint" id="status"></div>
+    </div>
+  </main>
+    </section>
+
+    <!-- ===== TAB 3 · LIVE — gắn thẳng toàn bộ giao diện & luồng live_v5_runtime.js vào tab độc lập ===== -->
+    <section class="shell-pane shell-pane-live" id="shellPaneLive" data-shell-pane="live" role="tabpanel" aria-label="Live">
+      <div class="shell-live-workspace">
+        <header class="shell-live-toolbar">
+          <div class="shell-live-toolbar-copy">
+            <h2>Phiên Live cùng Hân</h2>
+            <p>Bật camera và mic để Hân nghe, nhìn vở và nhắc bài trực tiếp theo thời gian thực.</p>
+          </div>
+          <div class="shell-live-toolbar-actions">
+            <div class="shell-live-state" id="shellLiveState"><i aria-hidden="true"></i><span id="shellLiveStateText">Chưa bắt đầu</span></div>
+            <button type="button" class="shell-btn" id="shellLiveStartBtn" data-shell-proxy="liveModeBtn">Bắt đầu Phiên Live</button>
+            <button class="live-btn" id="liveModeBtn" type="button" aria-pressed="false" hidden><span class="dot"></span><span id="liveModeBtnLabel">Phiên Live</span></button>
+          </div>
+        </header>
+
+        <div class="shell-live-stage-mount" id="shellLiveStageMount">
+          <div class="live-overlay is-tab-mounted" id="liveOverlay" aria-hidden="false">
+            <div class="live-inner">
+              <section class="live-pane live-skin-pane" aria-label="Skin của Hân">
+                <span class="live-pane-title">🎭 HÂN LIVE</span>
+                <div class="live-skin-frame">
+                  <video id="liveSkinVideo" autoplay muted playsinline loop preload="metadata" style="display:none"></video>
+                  <div class="live-skin-placeholder" id="liveSkinPlaceholder">🎭<br>Bấm “Bắt đầu Phiên Live” để trò chuyện trực tiếp cùng Hân.</div>
+                  <span class="live-skin-emotion" id="liveSkinEmotion">Mặc định</span>
+                  <div class="live-chat-overlay" id="liveChatOverlay" aria-live="polite">
+                    <div class="live-chat-stream" id="liveChatStream"></div>
+                  </div>
+                  <div class="live-voice-status" id="liveVoiceStatus" style="display:none">Bấm 🎙️ để Hân nghe và nhìn cùng cậu</div>
+                  <div class="live-perception-hud" aria-live="polite">
+                    <div class="live-perception-chip" id="liveListeningChip">🎙️ Mic đang tắt</div>
+                    <div class="live-perception-chip" id="liveVisionChip">👁️ Sẵn sàng quan sát</div>
+                    <div class="live-perception-chip" id="liveAffectChip">😐 Chưa có tín hiệu</div>
+                    <div class="live-transcript" id="liveTranscript"></div>
+                  </div>
+                </div>
+              </section>
+              <section class="live-pane live-cam-pane" id="liveCamPane" aria-label="Camera của người dùng">
+                <span class="live-pane-title">📷 CAMERA CỦA CẬU</span>
+                <div class="live-cam-placeholder" id="liveCamPlaceholder">📷<br>Bấm “Bắt đầu Phiên Live” ở góc trên để mở camera nhé.</div>
+                <video id="liveVideo" autoplay playsinline muted style="display:none"></video>
+                <span class="live-badge" id="liveBadge" style="display:none"><span class="dot"></span>LIVE</span>
+                <div class="live-auto-row" id="liveAutoRow" style="display:none">
+                  <label class="switch"><input type="checkbox" id="liveAutoCaptureToggle"><span class="slider"></span></label>
+                  <span>Hân tự quan sát mỗi 10 giây</span>
+                </div>
+                <div class="live-controls" id="liveControls" style="display:none">
+                  <button class="live-icon-btn capture" id="liveCaptureBtn" type="button" title="Chụp ảnh gửi Hân" aria-label="Chụp ảnh gửi Hân">📸</button>
+                  <button class="live-icon-btn mic" id="liveMicToggleBtn" type="button" aria-pressed="false" title="Bật mic — trò chuyện rảnh tay với Hân" aria-label="Bật mic — trò chuyện rảnh tay với Hân">🎙️</button>
+                  <button class="live-icon-btn stop" id="liveStopBtn" type="button" title="Kết thúc Phiên Live" aria-label="Kết thúc Phiên Live">✕</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <canvas id="liveCaptureCanvas" style="display:none"></canvas>
+      </div>
+    </section>
+
+    <!-- ===== TAB 4 · CÁ NHÂN — toàn bộ mục ngoài AI: Tài khoản, Xưởng Skin, 21 cấp & EXP, Pro 10k, Vườn cây, Cài đặt chung, Đăng xuất, Admin ===== -->
+    <section class="shell-pane shell-pane-me" id="shellPaneMe" data-shell-pane="me" role="tabpanel" aria-label="Cá nhân">
+      <div class="shell-page">
+        <div class="shell-card shell-profile">
+          <span class="shell-profile-avatar" id="shellMeAvatar">H</span>
+          <div class="shell-profile-copy">
+            <strong id="shellMeName">Tài khoản</strong>
+            <small id="shellMeUser">@username</small>
+            <span class="shell-plan" id="shellMePlan"></span>
+          </div>
+          <button type="button" class="shell-btn is-ghost" data-shell-proxy="accountMenuProfileBtn">Sửa hồ sơ</button>
+        </div>
+
+        <div class="shell-card">
+          <div class="shell-rank"><strong id="shellRankTitle">Tân binh Học viện</strong><span id="shellRankLevel">Cấp 1 / 21</span></div>
+          <div class="shell-exp" role="progressbar" aria-label="Kinh nghiệm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shellExpBar"><i id="shellExpFill"></i></div>
+          <p class="shell-exp-note" id="shellExpText">Học ở Hân Academy để tích EXP và mở khóa 21 cấp danh hiệu.</p>
+        </div>
+
+        <p class="shell-section-label">Không gian của cậu</p>
+        <div class="shell-list">
+        <button type="button" class="shell-row" data-shell-proxy="hanUpgradeBtn" id="shellProRow"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg></span><span><strong>Nâng cấp gói Pro 10k</strong><small>100 tin/ngày, giọng nói AI, Phiên Live, Vườn hiếm</small></span><span class="shell-row-end">›</span></button>
+        </div>
+
+        <p class="shell-section-label">Chăm sóc &amp; Công cụ</p>
+        <div class="shell-list">
+        <button type="button" class="shell-row" data-shell-proxy="homeBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></span><span><strong>Trang chủ Hân</strong><small>Dashboard cảm xúc, Memory, DASS-21, Safety Hub</small></span><span class="shell-row-end">›</span></button>
+        <button type="button" class="shell-row" data-shell-proxy="relationshipBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg></span><span><strong>Quan hệ</strong><small>Phân tích mối quan hệ &amp; tập dượt tình huống</small></span><span class="shell-row-end">›</span></button>
+        </div>
+
+        <p class="shell-section-label">Cài đặt chung</p>
+        <div class="shell-list">
+          <div class="shell-toggle-row">
+            <div class="shell-toggle-main">
+              <span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+              <div class="shell-toggle-copy">
+                <strong>Âm thanh hệ thống</strong>
+                <small>Hiệu ứng âm thanh giao diện, thông báo và không gian học</small>
+              </div>
+            </div>
+            <label class="switch" title="Bật hoặc tắt Âm thanh hệ thống"><input type="checkbox" id="systemSoundToggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="shell-toggle-row">
+            <div class="shell-toggle-main">
+              <span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+              <div class="shell-toggle-copy">
+                <strong>Chế độ máy yếu</strong>
+                <small>Giảm hiệu ứng chuyển động &amp; làm mờ để chạy mượt trên máy cấu hình thấp</small>
+              </div>
+            </div>
+            <label class="switch" title="Bật hoặc tắt Chế độ máy yếu"><input type="checkbox" id="lowPowerModeToggle"><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <p class="shell-section-label">Tài khoản &amp; Kết nối</p>
+        <div class="shell-list">
+        <button type="button" class="shell-row" data-shell-proxy="accountMenuSettingsBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span><strong>Cài đặt</strong><small>Tùy chỉnh Hân &amp; tài khoản</small></span><span class="shell-row-end">›</span></button>
+        <button type="button" class="shell-row" data-shell-proxy="accountMenuHelpBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><strong>Trợ giúp</strong><small>Hướng dẫn dùng Hân</small></span><span class="shell-row-end">›</span></button>
+        </div>
+
+        <p class="shell-section-label" data-shell-admin hidden>Quản trị</p>
+        <div class="shell-list" id="shellAdminGroup" data-shell-admin hidden>
+        <button type="button" class="shell-row" data-shell-proxy="openAdminBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/></svg></span><span><strong>Admin · Cổng quản trị</strong><small>Quản lý tài khoản, tri thức &amp; thống kê</small></span><span class="shell-row-end">›</span></button>
+        <button type="button" class="shell-row" data-shell-proxy="hanAdminOrdersBtn"><span class="shell-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span><strong>Duyệt đơn Pro</strong><small>Xác nhận thanh toán gói 10k</small></span><span class="shell-row-end">›</span></button>
+        </div>
+
+        <p style="margin:22px 0 0"><button type="button" class="shell-btn" id="shellMeLoginBtn">Đăng nhập / Đăng ký</button><button type="button" class="shell-btn is-danger" id="shellMeLogoutBtn" data-shell-proxy="accountMenuLogoutBtn" hidden>Đăng xuất</button></p>
+
+        <!-- Neo DOM ẩn trong tab Cá nhân để tai_khoan.js, study_room.js, ho_thu_ket_ban.js, quan_tri.js và app_shell.js giữ nguyên 100% kết nối id, không bao giờ lỗi null -->
+        <div id="meLegacyBridges" hidden aria-hidden="true">
+          <button type="button" id="homeBtn">⌂</button>
+          <button type="button" id="openStudyRoomBtn">Phòng học</button>
+          <button type="button" id="relationshipBtn">Quan hệ</button>
+          <button type="button" id="openAdminBtn">Admin</button>
+          <button type="button" id="accountMenuBtn"><span id="accountMenuAvatar">H</span><span class="han-vip-chip" id="hanVipChip" hidden>VIP</span></button>
+          <div id="accountMenu">
+            <span id="accountMenuAvatarLarge">H</span>
+            <strong id="accountMenuDisplayName">Tài khoản</strong>
+            <small id="accountMenuUsername">@username</small>
+            <button type="button" id="accountMenuProfileBtn">Hồ sơ</button>
+            <button type="button" id="accountMenuSettingsBtn">Cài đặt</button>
+            <button type="button" id="hanSocialButton">Hòm thư<span id="hanSocialBadge">0</span></button>
+            <button type="button" id="accountMenuAdminMessagesBtn">Tin Admin<span id="accountMenuAdminMessagesBadge">0</span></button>
+            <div id="hanPlanRow" hidden><span id="hanPlanBadge"></span></div>
+            <button type="button" id="hanUpgradeBtn" hidden><span id="hanUpgradeLabel">Nạp Pro 10k</span></button>
+            <button type="button" id="hanAdminOrdersBtn" hidden>Duyệt đơn</button>
+            <button type="button" id="accountMenuHelpBtn">Trợ giúp</button>
+            <button type="button" id="accountMenuLogoutBtn">Đăng xuất</button>
+          </div>
+          <div id="skinPlayerWrap">
+            <video id="skinPlayerVideo" muted playsinline></video>
+            <div id="skinPlayerPlaceholder"></div>
+            <span id="skinPlayerEmotion">Mặc định</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+  <!-- Modal chụp/chọn ảnh thật gửi cho Hân xem, dùng ngay trong khung chat (không cần bật Phiên Live) -->
+  <div class="modal" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-card camera-modal-card">
+      <div class="modal-head"><h2 id="cameraModalTitle">📷 Gửi ảnh cho Hân</h2><button class="close" id="closeCameraModal" aria-label="Đóng">✕</button></div>
+      <div class="camera-preview-wrap">
+        <div class="camera-placeholder" id="cameraPlaceholder">Đang mở camera...</div>
+        <video id="cameraPreviewVideo" autoplay playsinline muted style="display:none"></video>
+        <img id="cameraPreviewImg" style="display:none" alt="Ảnh đã chọn để gửi cho Hân">
+      </div>
+      <div class="camera-actions">
+        <button class="mini-btn" id="cameraSnapBtn" type="button">📸 Chụp ảnh</button>
+        <button class="mini-btn" id="cameraPickFileBtn" type="button">🖼️ Chọn ảnh có sẵn</button>
+        <button class="mini-btn" id="cameraRetakeBtn" type="button" style="display:none">↺ Chụp lại</button>
+      </div>
+      <input type="file" id="cameraFileInput" accept="image/*" style="display:none">
+      <textarea id="cameraCaptionInput" rows="2" placeholder="Muốn nói gì kèm ảnh này không? (không bắt buộc)"></textarea>
+      <div class="camera-send-row">
+        <button class="mini-btn" id="cameraCancelBtn" type="button">Huỷ</button>
+        <button class="send" id="cameraSendBtn" type="button" style="width:auto;padding:0 18px;border-radius:14px" disabled>Gửi cho Hân ➤</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="cameraCaptureCanvas" style="display:none"></canvas>
+
+
+<!-- Cài đặt AI tối giản (đúng 4 mục): Giao diện chat (sáng/tối), Cỡ chữ, Giọng nói AI (Edge-TTS), Xóa lịch sử chat -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-shell">
+    <button class="close modal-close-floating" id="closeSettings" type="button" aria-label="Đóng">✕</button>
+    <div class="modal-card" data-compact-settings-ready="1">
+      <div class="modal-head"><h2 id="settingsTitle">⚙ Cài đặt AI</h2></div>
+
+      <div class="ai-settings-minimal">
+        <!-- 1. Giao diện chat (Sáng / Tối) -->
+        <div class="ai-setting-card">
+          <div class="ai-setting-copy">
+            <strong>Giao diện chat</strong>
+            <small>Chọn nền sáng ấm hoặc nền tối dịu mắt khi trò chuyện cùng Hân.</small>
+          </div>
+          <div class="cozy-segmented" role="group" aria-label="Giao diện chat sáng hoặc tối">
+            <button type="button" class="theme-option cozy-seg-btn" data-theme="default"><strong>☀️ Sáng</strong><small>Kem ấm</small></button>
+            <button type="button" class="theme-option cozy-seg-btn" data-theme="dark"><strong>🌙 Tối</strong><small>Dịu mắt</small></button>
+          </div>
+        </div>
+
+        <!-- 2. Cỡ chữ -->
+        <div class="ai-setting-card" id="displaySettingsSection">
+          <div class="ai-setting-copy">
+            <strong>Cỡ chữ</strong>
+            <small>Điều chỉnh kích thước chữ trong khung chat cho vừa mắt cậu.</small>
+          </div>
+          <div class="cozy-segmented is-four" id="fontSizeOptions" role="group" aria-label="Cỡ chữ">
+            <button type="button" class="display-option cozy-seg-btn" data-font-size="small"><strong>Nhỏ</strong><small>90%</small></button>
+            <button type="button" class="display-option cozy-seg-btn" data-font-size="medium"><strong>Vừa</strong><small>100%</small></button>
+            <button type="button" class="display-option cozy-seg-btn" data-font-size="large"><strong>Lớn</strong><small>115%</small></button>
+            <button type="button" class="display-option cozy-seg-btn" data-font-size="xlarge"><strong>Rất lớn</strong><small>130%</small></button>
+          </div>
+          <p class="hint" id="displaySettingsStatus" hidden aria-live="polite"></p>
+        </div>
+
+        <!-- 3. Bật/tắt giọng nói AI (Edge-TTS) -->
+        <div class="ai-setting-card" id="voiceOutputSettingsSection">
+          <div class="ai-setting-row">
+            <div class="ai-setting-copy">
+              <strong>Giọng nói AI (Edge-TTS)</strong>
+              <small>Tự động đọc to câu trả lời của Hân bằng giọng đọc tự nhiên.</small>
+            </div>
+            <label class="switch" title="Bật hoặc tắt giọng nói AI (Edge-TTS)"><input type="checkbox" id="voiceOutputToggle"><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- 4. Xóa lịch sử chat -->
+        <div class="ai-setting-card">
+          <div class="ai-setting-row">
+            <div class="ai-setting-copy">
+              <strong>Xóa lịch sử chat</strong>
+              <small>Dọn sạch toàn bộ các cuộc trò chuyện cũ để bắt đầu mới.</small>
+            </div>
+            <button type="button" class="cozy-danger-btn" id="clearChatHistoryBtn">Xóa lịch sử</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal" id="ratingModal" role="dialog" aria-modal="true" aria-labelledby="ratingTitle">
+  <div class="modal-card" style="width:min(520px,100%)">
+    <div class="modal-head">
+      <h2 id="ratingTitle">⭐ Đánh giá Hân</h2>
+      <button class="close" id="closeRating" aria-label="Đóng">✕</button>
+    </div>
+    <p class="project-copy">Cậu cho Hân vài sao và để lại một lời nhắn ngắn nha. Mỗi tài khoản có một đánh giá; gửi lại sẽ cập nhật đánh giá cũ.</p>
+    <div id="ratingStarRow" style="display:flex;gap:8px;justify-content:center;margin:18px 0">
+      <button type="button" class="mini-btn rating-star" data-star="1" aria-label="1 sao">★</button>
+      <button type="button" class="mini-btn rating-star" data-star="2" aria-label="2 sao">★</button>
+      <button type="button" class="mini-btn rating-star" data-star="3" aria-label="3 sao">★</button>
+      <button type="button" class="mini-btn rating-star" data-star="4" aria-label="4 sao">★</button>
+      <button type="button" class="mini-btn rating-star" data-star="5" aria-label="5 sao">★</button>
+    </div>
+    <div style="font-size:max(14px,calc(12px*var(--fs-scale,1.35)));text-align:center;color:var(--muted);margin-bottom:10px" id="ratingSelectedLabel">Chưa chọn số sao</div>
+    <textarea id="ratingComment" class="admin-textarea" maxlength="1000" placeholder="Lời bình luận của cậu (không bắt buộc)"></textarea>
+    <div class="admin-row" style="justify-content:flex-end;margin-top:10px">
+      <button class="mini-btn" id="submitRatingBtn" type="button">⭐ Gửi đánh giá</button>
+    </div>
+    <div class="admin-status" id="ratingStatus"></div>
+  </div>
+</div>
+
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-card profile-card">
+    <div class="modal-head"><h2 id="profileTitle">👤 Hồ sơ</h2><button class="close" id="closeProfile" aria-label="Đóng">✕</button></div>
+    <div class="profile-editor">
+      <button type="button" class="profile-avatar-preview" id="profileAvatarPreview" aria-label="Đổi ảnh đại diện">H</button>
+      <input id="profileAvatarInput" type="file" accept="image/*" hidden>
+      <button type="button" class="mini-btn" id="chooseProfileAvatarBtn">📷 Đổi ảnh đại diện</button>
+      <label class="profile-field"><span>Tên hiển thị</span><input id="profileDisplayName" class="admin-input" maxlength="60" placeholder="Tên cậu"></label>
+      <div class="profile-field"><span>Tên người dùng</span><div class="profile-username" id="profileUsername">@username</div><small>Tên người dùng hiện là định danh tài khoản.</small></div>
+      <div class="admin-status" id="profileSaveStatus"></div>
+      <div class="admin-row"><button class="mini-btn" id="saveProfileBtn" type="button">💾 Lưu hồ sơ</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal-card help-card">
+    <div class="modal-head"><h2 id="aboutTitle">❔ Trợ giúp · Thông tin dự án</h2><button class="close" id="closeAbout" aria-label="Đóng">✕</button></div>
+
+    <div class="stat-cards" aria-label="Điểm nổi bật của Hân AI">
+      <div class="stat-card"><div class="stat-icon">🎙️</div><b class="key-num">4 kênh</b><span>Chữ · giọng nói · ảnh · Phiên Live</span></div>
+      <div class="stat-card"><div class="stat-icon">🎭</div><b class="key-num">3 lớp</b><span>Core an toàn · danh tính · Persona</span></div>
+      <div class="stat-card"><div class="stat-icon">🛡️</div><b class="key-num">Safety + SOS</b><span>Các cơ chế hỗ trợ an toàn; không thay thế chuyên gia</span></div>
+    </div>
+
+    <details class="help-section" open>
+      <summary>📖 Hướng dẫn sử dụng</summary>
+      <div class="help-body cards">
+<div class="infographic" style="grid-column:1/-1">
+  <div class="info-title">🚀 4 bước dùng Hân</div>
+  <div class="flow">
+    <div class="flow-node"><div class="fn-step">1</div><div class="fn-icon">🔐</div><b>Đăng nhập</b><small>Lịch sử lưu theo tài khoản</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node"><div class="fn-step">2</div><div class="fn-icon">⚙️</div><b>Cài đặt</b><small>Persona · Skin · Giao diện · Thông báo</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node"><div class="fn-step">3</div><div class="fn-icon">💬</div><b>Trò chuyện</b><small>Gõ · Nói · Gửi ảnh · Phiên Live</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node"><div class="fn-step">4</div><div class="fn-icon">📋</div><b>Theo dõi</b><small>Lịch sử · DASS-21 · PDF · Đánh giá</small></div>
+  </div>
+</div>
+
+        <div class="info-card"><div class="info-icon">💬</div><div class="info-text"><h3>Trò chuyện</h3><p>Gõ hoặc nói điều cậu muốn trao đổi. Hân hỗ trợ học tập, giải thích kiến thức, viết, sáng tạo và trò chuyện đời thường.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎭</div><div class="info-text"><h3>Tính cách / Persona</h3><p>Vào Cài đặt → Tính cách Hân để chọn các vibe như Dễ thương, Ngọt ngào, Bạn thân, Tổng tài hoặc Ngầu. Cậu cũng có thể dạy Hân cách xưng hô mong muốn.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎨</div><div class="info-text"><h3>Skin</h3><p>Vào Cài đặt → Skin biểu cảm để bật/tắt Skin và nạp video cho từng trạng thái. Hân có thể tự đổi Skin theo sắc thái câu trả lời.</p></div></div>
+        <div class="info-card"><div class="info-icon">🌈</div><div class="info-text"><h3>Giao diện</h3><p>Vào Cài đặt → Giao diện để đổi theme Lavender, Mint, Ocean, Dark, Sunset, Rose, Cyberpunk, Forest hoặc Lilac.</p></div></div>
+        <div class="info-card"><div class="info-icon">🔔</div><div class="info-text"><h3>Thông báo</h3><p>Vào Cài đặt → Cài đặt thông báo để bật/tắt nhắc sáng, tối, đi ngủ, chọn ca học và tạo thông báo riêng.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎙️</div><div class="info-text"><h3>Giọng nói &amp; 👁️ Camera</h3><p>Có thể dùng micro để nói với Hân, bật đọc câu trả lời bằng giọng nói và gửi ảnh để Hân phân tích.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎥</div><div class="info-text"><h3>Phiên Live</h3><p>Phiên Live cho phép Hân nghe, nhìn và phản hồi theo thời gian thực; mỗi lượt nói chỉ gửi một snapshot Vision.</p></div></div>
+        <div class="info-card"><div class="info-icon">📜</div><div class="info-text"><h3>Lịch sử</h3><p>Lịch sử được lưu theo tài khoản trên máy chủ. Đổi tài khoản thì danh sách lịch sử cũng đổi theo tài khoản đó.</p></div></div>
+        <div class="info-card"><div class="info-icon">🌱</div><div class="info-text"><h3>Vườn của Hân · Garden</h3><p>Mở Vườn để làm các hoạt động nhỏ như chọn cảm xúc, chăm cây, ghi lại một điều và dành vài phút ở Góc Tĩnh Lặng. Tiến độ có thể đồng bộ theo tài khoản khi kết nối backend hỗ trợ.</p></div></div>
+        <div class="info-card"><div class="info-icon">💌</div><div class="info-text"><h3>Hòm thư &amp; Bạn bè</h3><p>Mở từ menu tài khoản để dùng khu vực xã hội, xem thư và các lời nhắn được gửi đến tài khoản.</p></div></div>
+        <div class="info-card"><div class="info-icon">🌿</div><div class="info-text"><h3>Wellbeing Dashboard</h3><p>Xem nhật ký mood và xu hướng tự theo dõi theo thời gian. Đây là công cụ ghi nhận cá nhân, không phải hồ sơ bệnh án.</p></div></div>
+        <div class="info-card"><div class="info-icon">📌</div><div class="info-text"><h3>🆘 SOS &amp; đánh giá</h3><p>Dùng nút hỗ trợ khi cần và gửi đánh giá 1–5 sao để góp ý cho Hân. Trong tình huống khẩn cấp, hãy tìm người lớn đáng tin cậy hoặc dịch vụ hỗ trợ phù hợp.</p></div></div>
+        <div class="info-card"><div class="info-icon">📋</div><div class="info-text"><h3>DASS-21 &amp; PDF</h3><p>Có bảng tự đánh giá DASS-21 và tạo báo cáo PDF từ kết quả của chính người dùng. DASS-21 chỉ phục vụ tự theo dõi, không dùng để tự chẩn đoán.</p></div></div>
+      </div>
+    </details>
+
+    <details class="help-section">
+      <summary>🌷 Giới thiệu về Hân</summary>
+      <div class="help-body cards">
+<div class="infographic han-about-flow" style="grid-column:1/-1">
+  <div class="info-title">🗺️ Luồng tổng quan của Hân AI</div>
+  <p class="han-diagram-intro">Sơ đồ khái quát các lớp trong giao diện; nhánh được sử dụng có thể thay đổi theo tính năng và cấu hình.</p>
+  <div class="flow han-about-flow-row">
+    <div class="flow-node"><div class="fn-icon">👤</div><b>1. Tiếp nhận</b><small>Chat chữ · micro · ảnh · Phiên Live</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node fn-safe"><div class="fn-icon">🛡️</div><b>2. An toàn &amp; ngữ cảnh</b><small>Ưu tiên tín hiệu an toàn; lấy ngữ cảnh phù hợp</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node fn-brain"><div class="fn-icon">🧠</div><b>3. Xử lý</b><div class="fn-chips"><span>💾 Memory</span><span>🔎 RAG / Evidence</span><span>📚 Learning opt-in</span><span>🧩 Liên kết tri thức</span></div></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node"><div class="fn-icon">🎭</div><b>4. Cá nhân hóa</b><small>Danh tính cốt lõi · Persona · Skin</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node fn-out"><div class="fn-icon">💬</div><b>5. Phản hồi</b><small>Văn bản · giọng đọc khi bật TTS</small></div>
+  </div>
+</div>
+
+        <div class="info-card"><div class="info-icon">🌷</div><div class="info-text"><h3>Trương Gia Hân là ai?</h3><p>Hân là AI đồng hành học tập và trò chuyện cho học sinh Việt Nam, được xây dựng để thích nghi với cách mỗi người muốn được hỗ trợ.</p></div></div>
+        <div class="info-card"><div class="info-icon">🪪</div><div class="info-text"><h3>Danh tính</h3><p>Tên cốt lõi của Hân là <b>Trương Gia Hân</b>, gọi ngắn là <b>Hân</b>. Persona, xưng hô và biểu cảm có thể thay đổi nhưng danh tính không đổi.</p></div></div>
+        <div class="info-card"><div class="info-icon">🧠</div><div class="info-text"><h3>Memory · quyền kiểm soát bộ nhớ</h3><p>Cậu có thể xem những mục Memory đang hiển thị và bật/tắt chức năng trong mục Bộ nhớ. Lưu ý: ở bản giao diện này, thao tác “Quên memory trên thiết bị” tạo client ID mới; nó không đồng nghĩa với xóa dữ liệu đã lưu ở máy chủ.</p></div></div>
+        <div class="info-card"><div class="info-icon">🔎</div><div class="info-text"><h3>Self-RAG / RAG / Evidence</h3><p>Khi cần kiến thức, Hân có pipeline truy hồi và kiểm tra độ liên quan/grounding để giảm việc trả lời dựa trên suy đoán.</p></div></div>
+        <div class="info-card"><div class="info-icon">📚</div><div class="info-text"><h3>Learning Brain</h3><p>Cơ chế đề xuất kiến thức từ hội thoại chỉ được bật khi người dùng đồng ý trong Cài đặt; nội dung đề xuất cần qua bước quản trị viên duyệt trước khi áp dụng chung.</p></div></div>
+        <div class="info-card"><div class="info-icon">🧩</div><div class="info-text"><h3>Knowledge Graph</h3><p>Hân có lớp tri thức cá nhân để liên kết những thông tin người dùng đã trao đổi và hỗ trợ recall tốt hơn.</p></div></div>
+        <div class="info-card"><div class="info-icon">👁️</div><div class="info-text"><h3>Vision &amp; 🎥 Live</h3><p>Cậu có thể chủ động gửi ảnh hoặc bật Phiên Live để dùng camera và micro. Hãy kiểm tra trạng thái camera/micro và chỉ chia sẻ hình ảnh, âm thanh mà cậu có quyền chia sẻ.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎙️</div><div class="info-text"><h3>STT / TTS</h3><p>Hân có chuyển giọng nói thành chữ và chuyển câu trả lời thành giọng nói.</p></div></div>
+        <div class="info-card"><div class="info-icon">🎭</div><div class="info-text"><h3>Skin &amp; giao diện</h3><p>Skin biểu cảm và theme giao diện giúp trải nghiệm cá nhân hóa hơn.</p></div></div>
+        <div class="info-card"><div class="info-icon">🛡️</div><div class="info-text"><h3>Safety / SOS</h3><p>Safety Core ưu tiên các tín hiệu nguy hiểm, điều chỉnh giọng trả lời và có luồng hỗ trợ khẩn cấp.</p></div></div>
+        <div class="info-card"><div class="info-icon">📋</div><div class="info-text"><h3>DASS-21 &amp; báo cáo PDF</h3><p>Hân có bảng tự đánh giá DASS-21 và luồng tạo báo cáo PDF từ kết quả do người dùng tự đánh giá.</p></div></div>
+        <div class="info-card"><div class="info-icon">💌</div><div class="info-text"><h3>Relationship Analyzer</h3><p>Hân có công cụ phân tích đoạn chat/quan hệ bằng ảnh và chế độ tập dượt tình huống.</p></div></div>
+        <div class="info-card"><div class="info-icon">📌</div><div class="info-text"><h3>⭐ Feedback</h3><p>Người dùng có thể gửi đánh giá 1–5 sao và nhận xét để góp ý cải thiện Hân.</p></div></div>
+        <div class="info-card"><div class="info-icon">🌱</div><div class="info-text"><h3>Garden · chăm sóc bản thân</h3><p>Vườn có các nhiệm vụ ngắn: chọn cảm xúc, chăm cây, ghi lại điều đáng nhớ và dành thời gian yên tĩnh. Tiến độ được liên kết với trạng thái tài khoản khi dịch vụ backend tương ứng khả dụng.</p></div></div>
+        <div class="info-card"><div class="info-icon">🌿</div><div class="info-text"><h3>Wellbeing Dashboard</h3><p>Hiển thị check-in mood và xu hướng DASS-21 nếu có dữ liệu. Đây là nhật ký tự theo dõi, không phải chẩn đoán hay hồ sơ bệnh án.</p></div></div>
+        <div class="info-card"><div class="info-icon">💌</div><div class="info-text"><h3>Hòm thư, Bạn bè &amp; tin từ Admin</h3><p>Menu tài khoản có khu vực Hòm thư &amp; Bạn bè và nơi xem tin nhắn từ Admin. Nội dung có thể phụ thuộc quyền tài khoản và dịch vụ máy chủ.</p></div></div>
+        <div class="info-card"><div class="info-icon">🔔</div><div class="info-text"><h3>Nhắc nhở cá nhân</h3><p>Cậu có thể đặt nhắc sáng, tối, giờ ngủ và thông báo riêng. Theo giao diện hiện tại, lịch thông báo dùng giờ thiết bị và được lưu trên trình duyệt này.</p></div></div>
+        <div class="info-card"><div class="info-icon">🔐</div><div class="info-text"><h3>Tài khoản &amp; quản trị</h3><p>Tài khoản được xác thực theo trạng thái máy chủ. Admin có giao diện duyệt/cấp tài khoản, đặt hạn mức, lọc tài khoản, xem tín hiệu/cảnh báo và quản lý dữ liệu RAG. Quyết định khóa tài khoản thuộc quyền quản trị viên.</p></div></div>
+      </div>
+    </details>
+
+    <details class="help-section">
+      <summary>📌 Quy tắc sử dụng Hân</summary>
+      <div class="help-body cards">
+<div class="infographic" style="grid-column:1/-1">
+  <div class="info-title">⚖️ Xử lý vi phạm theo mức độ</div>
+  <div class="flow ladder">
+    <div class="flow-node lv1"><div class="fn-step">1</div><b>Nhắc nhở</b></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node lv2"><div class="fn-step">2</div><b>Cảnh báo &amp; ghi nhận</b></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node lv3"><div class="fn-step">3</div><b>Hạn chế tạm thời</b><small>Một số tính năng</small></div>
+    <div class="flow-arrow" aria-hidden="true"></div>
+    <div class="flow-node lv4"><div class="fn-step">4</div><b>Admin xem xét</b><small>🔒 Khóa tài khoản do Admin quyết định</small></div>
+  </div>
+</div>
+
+        <div class="info-card"><div class="info-icon"><span class="num">1</span></div><div class="info-text"><h3>Tôn trọng nhau</h3><p>Không dùng Hân để quấy rối, xúc phạm hoặc gây hại cho người khác.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">2</span></div><div class="info-text"><h3>Bảo vệ thông tin nhạy cảm</h3><p>Không gửi mật khẩu, OTP, thông tin ngân hàng hoặc dữ liệu bí mật không cần thiết.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">3</span></div><div class="info-text"><h3>Tôn trọng quyền riêng tư &amp; hình ảnh</h3><p>Chỉ sử dụng hình ảnh và thông tin mà cậu có quyền chia sẻ.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">4</span></div><div class="info-text"><h3>Không dùng Hân để gây hại</h3><p>Không sử dụng Hân cho hành vi nguy hiểm, lừa đảo hoặc làm tổn thương người khác.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">5</span></div><div class="info-text"><h3>Hân không thay thế người thật</h3><p>Trong tình huống nghiêm trọng về an toàn hoặc sức khỏe, hãy tìm người lớn đáng tin cậy hoặc hỗ trợ chuyên môn.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">6</span></div><div class="info-text"><h3>Tôn trọng bản quyền</h3><p>Không yêu cầu sao chép nguyên văn nội dung có bản quyền dài ngoài phạm vi phù hợp.</p></div></div>
+        <div class="info-card"><div class="info-icon"><span class="num">7</span></div><div class="info-text"><h3>Bảo vệ tài khoản</h3><p>Không chia sẻ mật khẩu và hãy đăng xuất khi sử dụng thiết bị chung.</p></div></div>
+                <div class="rule-important">🔒 <b>Khóa tài khoản bắt buộc do Admin quyết định.</b> Hân có thể phát hiện, cảnh báo và tạo hồ sơ xem xét nhưng không được tự ý khóa tài khoản.</div>
+      </div>
+    </details>
+  </div>
+</div>
+<aside class="history-panel" id="historyPanel" aria-label="Lịch sử trò chuyện">
+  <div class="panel-head"><h2>📜 Lịch sử trò chuyện</h2><button class="close" id="closeHistory" aria-label="Đóng">✕</button></div>
+  <div id="historyList" aria-live="polite"></div>
+</aside>
+
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-card admin-card">
+    <div class="modal-head"><h2 id="adminTitle">⚙️ Cổng quản trị RAG</h2><button class="close" id="closeAdmin">✕</button></div>
+    <div id="adminLogin"><p class="project-copy">Khu vực dành cho quản trị viên. Mã quản trị được kiểm tra ở backend.</p><input class="admin-input" id="adminKey" type="password" placeholder="Admin key" autocomplete="off"><div class="admin-row"><button class="mini-btn" id="adminLoginBtn">Đăng nhập</button></div><div class="admin-status" id="adminLoginStatus"></div></div>
+    <div id="adminContent" style="display:none">
+      <div class="admin-console">
+        <div class="admin-hero">
+          <div>
+            <div class="admin-eyebrow">HÂN / ADMIN CONTROL CENTER</div>
+            <h3>Điều hành hệ thống</h3>
+            <p>Quản lý tài khoản, hàng khẩn cấp, giới hạn truy cập và tín hiệu cảm xúc từ một màn hình.</p>
+          </div>
+          <div class="admin-hero-status"><span class="admin-live-dot"></span><span id="adminSystemPulse">Hệ thống đang trực tuyến</span></div>
+        </div>
+
+        <div class="admin-kpis" aria-label="Tổng quan hệ thống">
+          <div class="admin-kpi"><span>Tổng tài khoản</span><b id="adminKpiTotal">—</b><small>Tất cả người dùng</small></div>
+          <div class="admin-kpi"><span>Đang hoạt động</span><b id="adminKpiActive">—</b><small>Đã duyệt + chưa khóa</small></div>
+          <div class="admin-kpi admin-kpi-warn"><span>Chờ duyệt</span><b id="adminKpiPending">—</b><small>Cần quyết định quản trị</small></div>
+          <div class="admin-kpi admin-kpi-urgent"><span>Khẩn cấp</span><b id="adminKpiUrgent">—</b><small>Đưa lên đầu bảng</small></div>
+        </div>
+
+        <section class="admin-panel han-admin-map" aria-label="Sơ đồ mô-đun quản trị Hân AI">
+          <div class="admin-panel-head">
+            <div><div class="section-label">🗺️ SƠ ĐỒ VẬN HÀNH ADMIN</div><p class="admin-panel-note">Tổng quan dữ liệu đi vào, các nhóm công cụ quản trị và kết quả có thể thực hiện từ giao diện này.</p></div>
+            <span class="han-map-tag">TỔNG QUAN</span>
+          </div>
+          <div class="han-admin-map-flow" aria-label="Luồng xử lý quản trị">
+            <div class="han-admin-map-node is-source"><small>01 · NGUỒN</small><strong>👥 Tài khoản &amp; tín hiệu</strong><span>Đăng ký, trạng thái tài khoản, tín hiệu khẩn cấp, dữ liệu Garden và tri thức.</span></div>
+            <div class="han-admin-map-arrow" aria-hidden="true">→</div>
+            <div class="han-admin-map-node is-control"><small>02 · ĐIỀU HÀNH</small><strong>🛡️ Admin Control Center</strong><span>Xác thực Admin ở backend, tìm/lọc, xem số liệu và chọn hành động phù hợp.</span></div>
+            <div class="han-admin-map-arrow" aria-hidden="true">→</div>
+            <div class="han-admin-map-node is-result"><small>03 · KẾT QUẢ</small><strong>✅ Quyết định &amp; cập nhật</strong><span>Duyệt/cấp tài khoản, quản lý hạn mức, rà soát cảnh báo, nạp lại RAG hoặc nhắn người dùng.</span></div>
+          </div>
+          <div class="han-admin-map-grid">
+            <div class="han-admin-map-card"><div class="map-card-icon">👤</div><strong>Tài khoản &amp; hạn mức</strong><p>Tra cứu, lọc trạng thái; tạo tài khoản beta; đặt thời hạn/lượt chat; xuất CSV hoặc JSON.</p></div>
+            <div class="han-admin-map-card"><div class="map-card-icon">🚨</div><strong>An toàn &amp; tín hiệu</strong><p>Ưu tiên tài khoản có tín hiệu khẩn cấp, xem biểu đồ tín hiệu cảm xúc và mở danh sách cảnh báo để rà soát.</p></div>
+            <div class="han-admin-map-card"><div class="map-card-icon">📚</div><strong>Knowledge / RAG</strong><p>Thêm chủ đề, từ khóa, nội dung kiến thức và yêu cầu nạp lại chỉ mục RAG.</p></div>
+            <div class="han-admin-map-card"><div class="map-card-icon">🌱</div><strong>Đồng hành người dùng</strong><p>Mở dữ liệu Garden theo tài khoản và gửi tin nhắn đến người dùng thông qua các cửa sổ quản trị.</p></div>
+          </div>
+          <p class="han-admin-map-note">Lưu ý: đây là sơ đồ giải thích các nhóm công cụ hiện diện trong giao diện; nó không phải màn hình giám sát luồng dữ liệu thời gian thực. Việc thành công của từng thao tác còn phụ thuộc backend, quyền tài khoản và kết nối dịch vụ.</p>
+        </section>
+
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap"><span>⌕</span><input id="adminUserSearch" class="admin-input" type="search" placeholder="Tìm tài khoản..." autocomplete="off"></div>
+          <div class="admin-filter-group" role="tablist" aria-label="Bộ lọc tài khoản">
+            <button type="button" class="admin-filter active" data-admin-filter="all">Tất cả</button>
+            <button type="button" class="admin-filter" data-admin-filter="urgent">🚨 Khẩn</button>
+            <button type="button" class="admin-filter" data-admin-filter="pending">Chờ duyệt</button>
+            <button type="button" class="admin-filter" data-admin-filter="active">Đang dùng</button>
+            <button type="button" class="admin-filter" data-admin-filter="locked">Khóa</button>
+          </div>
+        </div>
+
+        <section class="admin-panel admin-account-panel">
+          <div class="admin-panel-head">
+            <div>
+              <div class="section-label">CHI TIẾT THEO TÀI KHOẢN</div>
+              <p class="admin-panel-note">Tài khoản <b>KHẨN CẤP</b> luôn được ghim lên đầu và tô nền hồng/đỏ nhạt để dễ nhận diện ngay khi mở bảng.</p>
+            </div>
+            <div class="admin-table-actions admin-export-row">
+              <button class="mini-btn" id="adminRefreshUsersBtn" type="button">↻ Làm mới</button>
+              <button class="mini-btn" id="adminExportUsersCsvBtn" type="button">📊 Xuất CSV</button>
+              <button class="mini-btn" id="adminExportUsersJsonBtn" type="button">🧾 Xuất JSON</button>
+            </div>
+          </div>
+          <div id="adminUrgentStrip" class="admin-urgent-strip" hidden></div>
+          <div class="admin-table-shell" id="adminUsersTable" aria-live="polite"></div>
+          <div class="admin-status" id="adminStatus"></div>
+        </section>
+
+        <section class="admin-grid-2">
+          <div class="admin-panel">
+            <div class="admin-panel-head"><div><div class="section-label">CẤP TÀI KHOẢN BETA</div><p class="admin-panel-note">Tạo nhanh tài khoản đã duyệt, kèm thời hạn và hạn mức chat.</p></div></div>
+            <div class="admin-form-grid">
+              <label>Tên tài khoản<input class="admin-input" id="adminUserName" placeholder="ví dụ: beta01" autocomplete="off"></label>
+              <label>Mật khẩu<input class="admin-input" id="adminUserPassword" type="password" placeholder="Ít nhất 4 ký tự" autocomplete="new-password"></label>
+              <label>Thời gian (phút)<input class="admin-input" id="adminUserMinutes" type="number" min="0" value="43200"></label>
+              <label>Lượt chat tối đa<input class="admin-input" id="adminUserQuestions" type="number" min="0" value="200"></label>
+            </div>
+            <div class="admin-presets">
+              <button type="button" class="admin-preset" data-admin-minutes="1440" data-admin-questions="50">1 ngày · 50 lượt</button>
+              <button type="button" class="admin-preset" data-admin-minutes="10080" data-admin-questions="100">7 ngày · 100 lượt</button>
+              <button type="button" class="admin-preset" data-admin-minutes="43200" data-admin-questions="200">30 ngày · 200 lượt</button>
+              <button type="button" class="admin-preset" data-admin-minutes="0" data-admin-questions="0">Không giới hạn</button>
+            </div>
+            <div class="admin-form-actions"><button class="mini-btn primary" id="adminCreateUserBtn" type="button">＋ Cấp tài khoản</button><button class="mini-btn" id="adminGeneratePasswordBtn" type="button">🔐 Tạo mật khẩu</button></div>
+          </div>
+
+          <div class="admin-panel admin-emotion-panel">
+            <div class="admin-panel-head"><div><div class="section-label">TÍN HIỆU CẢM XÚC</div><p class="admin-panel-note">Theo dõi định hướng, không phải chẩn đoán.</p></div></div>
+            <canvas id="adminEmotionChart" height="190"></canvas>
+            <div id="adminEmotionLegend" class="admin-panel-note"></div>
+          </div>
+        </section>
+
+        <section class="admin-panel admin-knowledge-panel">
+          <div class="admin-panel-head"><div><div class="section-label">RAG / KNOWLEDGE</div><p class="admin-panel-note">Bổ sung kiến thức và nạp lại chỉ mục.</p></div></div>
+          <div class="admin-row"><input class="admin-input" id="knowledgeTopic" placeholder="Tên chủ đề"><input class="admin-input" id="knowledgeKeywords" placeholder="Từ khóa"></div>
+          <div style="margin-top:9px"><textarea class="admin-textarea" id="knowledgeContent" placeholder="Nội dung kiến thức..."></textarea></div>
+          <div class="admin-row"><button class="mini-btn" id="addKnowledgeBtn" type="button">➕ Thêm kiến thức</button><button class="mini-btn" id="reloadKnowledgeBtn" type="button">↻ Nạp lại RAG</button><button class="mini-btn" id="loadAlertsBtn" type="button">🚨 Xem cảnh báo</button><button class="mini-btn" id="adminLogoutBtn" type="button">Đăng xuất</button></div>
+          <div id="topicList"></div><div id="alertList" style="margin-top:10px"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="adminGardenModal" role="dialog" aria-modal="true" aria-labelledby="adminGardenTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="adminGardenTitle">🌳 Garden của người dùng</h2><button class="close" id="closeAdminGarden" aria-label="Đóng">✕</button></div>
+    <div id="adminGardenBody"><p class="project-copy">Chọn một tài khoản để xem.</p></div>
+  </div>
+</div>
+
+<div class="modal" id="adminMessageModal" role="dialog" aria-modal="true" aria-labelledby="adminMessageTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="adminMessageTitle">💬 Nhắn tin cho người dùng</h2><button class="close" id="closeAdminMessage" aria-label="Đóng">✕</button></div>
+    <p class="project-copy">Tin nhắn này được lưu theo tài khoản và sẽ xuất hiện trong “Tin từ Admin”.</p>
+    <div class="admin-status" id="adminMessageTarget"></div>
+    <textarea class="admin-textarea" id="adminMessageText" rows="6" maxlength="5000" placeholder="Viết tin nhắn cho người dùng..."></textarea>
+    <div class="admin-row"><button class="mini-btn" id="adminMessageSendBtn" type="button">Gửi tin nhắn</button></div>
+    <div class="admin-status" id="adminMessageStatus"></div>
+  </div>
+</div>
+
+<div class="modal" id="adminMessagesModal" role="dialog" aria-modal="true" aria-labelledby="adminMessagesTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="adminMessagesTitle">📨 Tin từ Admin</h2><button class="close" id="closeAdminMessages" aria-label="Đóng">✕</button></div>
+    <div id="adminMessagesList" class="admin-message-list"><p class="project-copy">Đang tải...</p></div>
+  </div>
+</div>
+
+
+<div class="modal" id="dassModal" role="dialog" aria-modal="true" aria-labelledby="dassTitle">
+  <div class="modal-card admin-card">
+    <div class="modal-head"><h2 id="dassTitle">🧠 Tự đánh giá DASS-21</h2><button class="close" id="closeDass" aria-label="Đóng">✕</button></div>
+    <p class="project-copy">Chọn mức độ trong khoảng 7 ngày gần đây. Đây chỉ là công cụ tự theo dõi, không phải chẩn đoán.</p>
+    <div id="dassQuestions"></div>
+    <div class="admin-row"><button class="mini-btn" id="scoreDassBtn" type="button">Tính điểm</button><button class="mini-btn" id="reportPdfBtn" type="button" disabled>📄 Tạo PDF</button></div>
+    <p class="dass-stale-note" id="dassStaleNote">⚠️ Cậu vừa đổi đáp án — bấm "Cập nhật kết quả" để tính lại nhé.</p>
+    <div class="admin-status dass-result-box" id="dassResult"></div>
+  </div>
+</div>
+
+<div class="modal" id="sosModal" role="dialog" aria-modal="true" aria-labelledby="sosTitle">
+  <div class="modal-card sos-modal-card">
+    <div class="modal-head"><h2 id="sosTitle">🆘 Hỗ trợ khẩn cấp</h2><button class="close" id="closeSos" aria-label="Đóng">✕</button></div>
+    <p class="project-copy">Cậu đang cần gì lúc này? Chọn 1 trong 2 để Hân hỗ trợ đúng cách nhất — mọi lựa chọn đều được ghi nhận và báo ngay cho đội ngũ hỗ trợ.</p>
+    <div class="sos-choice" id="sosChoiceBox">
+      <button class="mini-btn" id="sosModeAi" type="button">💬 Cần AI trò chuyện xoa dịu ngay</button>
+      <button class="mini-btn" id="sosModeHotline" type="button">📞 Cần kết nối khẩn cấp thực tế (chuyên gia/đường dây nóng)</button>
+    </div>
+    <div class="admin-status" id="sosResultBox" style="display:none"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- V3 HOME / DEMO / SAFETY -->
+<div class="home-panel" id="homePanel" aria-hidden="true">
+  <div class="home-shell">
+    <div class="home-head"><div><h2>🌷 Home của Hân</h2><p>Một góc nhỏ để check-in, theo dõi wellbeing và mở nhanh các công cụ.</p></div><button class="close" id="closeHome" type="button">✕</button></div>
+    <div class="checkin-strip"><strong>Check-in nhanh</strong><div class="checkin-chips">
+      <button class="checkin-chip" data-checkin="Hôm nay tớ khá ổn nè ✨">😊 Khá ổn</button>
+      <button class="checkin-chip" data-checkin="Hôm nay tớ hơi mệt thôi.">😮‍💨 Hơi mệt</button>
+      <button class="checkin-chip" data-checkin="Tớ đang buồn một chút.">🥺 Hơi buồn</button>
+      <button class="checkin-chip" data-checkin="Tớ đang lo quá.">😣 Đang lo</button>
+    </div></div>
+    <div class="stat-cards stat-cards-home" aria-label="Điểm nổi bật của Hân AI">
+        <div class="stat-card"><div class="stat-icon">🎙️</div><b class="key-num">4 kênh</b><span>Chữ · giọng nói · ảnh · Phiên Live</span></div>
+        <div class="stat-card"><div class="stat-icon">🎭</div><b class="key-num">3 lớp</b><span>Core an toàn · danh tính · Persona</span></div>
+        <div class="stat-card"><div class="stat-icon">🛡️</div><b class="key-num">Safety + SOS</b><span>Các cơ chế hỗ trợ an toàn; không thay thế chuyên gia</span></div>
+      </div>
+      <div class="home-grid">
+      <button class="home-card home-card-featured" id="homeDemo" type="button"><span class="emoji">🎬</span><strong>Demo Showcase</strong><small>Trình diễn nhanh 3 tình huống: cảm xúc · kiến thức · an toàn.</small><span class="home-card-arrow">→</span></button>
+      <button class="home-card" id="homeDashboard" type="button"><span class="emoji">🌱</span><strong>Wellbeing Dashboard</strong><small>Nhật ký cảm xúc theo tuần/tháng và xu hướng nhẹ nhàng.</small></button>
+      <button class="home-card" id="homeMemory" type="button"><span class="emoji">🧠</span><strong>Memory</strong><small>Xem dữ liệu Hân đang ghi nhớ và bật/tắt bộ nhớ.</small></button>
+      <button class="home-card" id="homeDass" type="button"><span class="emoji">📋</span><strong>DASS-21</strong><small>Tự đánh giá và xem lịch sử theo thời gian.</small></button>
+      <button class="home-card" id="homeEvidence" type="button"><span class="emoji">📚</span><strong>Transparency</strong><small>Xem cách Hân hiển thị evidence dưới câu trả lời.</small></button>
+      <button class="home-card" id="homeSafety" type="button"><span class="emoji">🫶</span><strong>Safety Hub</strong><small>Hiện hướng dẫn hỗ trợ và hotline khi backend phát hiện nguy hiểm.</small></button>
+    </div>
+  </div>
+</div>
+
+<div class="safety-banner" id="safetyBanner" role="status" aria-live="assertive">
+  <div class="safety-copy"><strong>🫶 Hân đang ưu tiên an toàn cho cậu.</strong><small>Nếu cậu thấy mình không an toàn ngay lúc này, hãy kết nối với một người thật và gọi hỗ trợ trực tiếp.</small></div>
+  <div class="safety-actions"><a class="safety-call call-111-btn" href="tel:111" id="safetyBannerCall">📞 Gọi 111</a><button class="safety-close" id="closeSafetyBanner" type="button" aria-label="Đóng">✕</button></div>
+</div>
+
+<div class="modal" id="call111Modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="call111Title">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="call111Title">📞 Gọi 111</h2><button class="close" id="closeCall111" type="button" aria-label="Đóng">✕</button></div>
+    <p class="project-copy">Trên máy tính, trình duyệt có thể không có ứng dụng gọi điện. Hân sẽ không tự chuyển trang; thay vào đó, cậu có thể sao chép số và dùng điện thoại để gọi <b>111</b>.</p>
+    <div class="call111-guide">
+      <div class="call111-guide-item"><span>1️⃣</span><div><b>Sao chép số 111</b><small>Dùng nút bên dưới rồi gửi số này sang điện thoại.</small></div></div>
+      <div class="call111-guide-item"><span>2️⃣</span><div><b>Trên điện thoại</b><small>Bấm vào “Gọi 111” để trình gọi điện xử lý trực tiếp qua <code>tel:111</code>.</small></div></div>
+    </div>
+    <div class="call111-desktop-note">💡 Đây là màn hình hướng dẫn cho Desktop. Trên thiết bị di động, nút vẫn giữ nguyên <code>tel:111</code> để hệ điều hành mở trình gọi.</div>
+    <div class="call111-actions">
+      <button class="mini-btn" id="copyCall111Btn" type="button">📋 Sao chép số 111</button>
+      <button class="mini-btn" id="closeCall111Btn" type="button">Đóng</button>
+    </div>
+    <div class="admin-status" id="call111Status"></div>
+  </div>
+</div>
+
+<div class="safety-overlay" id="safetyOverlay" aria-live="assertive" aria-label="Hỗ trợ an toàn">
+  <div class="safety-card">
+    <div class="safety-title">🫶 Hân đang ưu tiên an toàn</div>
+    <div class="safety-tier-row" id="safetyOverlayTier">Mức an toàn: —</div>
+    <div class="safety-text" id="safetyOverlayText">Nếu cậu thấy mình không an toàn ngay lúc này, hãy kết nối với một người thật ở gần.</div>
+    <div class="safety-red-note" id="safetyRedNote">Cậu không cần xử lý chuyện này một mình. Hãy tìm một người lớn hoặc người cậu tin tưởng ở gần.</div>
+    <div class="safety-card-actions"><a href="tel:111" class="call-111-btn" id="safetyOverlayCall">📞 Gọi 111</a><button type="button" id="closeSafetyOverlay">Đóng</button></div>
+    <!-- Trên mobile: link tel:111 hoạt động bình thường. Trên desktop: JS chặn điều hướng và mở #call111Modal thay thế. -->
+    <div class="breathing-widget" id="breathingWidget">
+      <div class="breathing-circle" id="breathingCircle"><div><div class="breathing-count" id="breathingCount">4</div><div class="breathing-label" id="breathingLabel">Hít vào</div></div></div>
+      <button class="mini-btn" type="button" id="toggleBreathingBtn">⏸ Dừng nhịp</button>
+    </div>
+  </div>
+</div>
+
+<div class="demo-banner" id="demoBanner" aria-live="polite">
+  <div class="demo-copy"><strong>🎬 Demo Mode · <span id="demoStepLabel">Chuẩn bị</span></strong><small id="demoDetail">Kịch bản khép kín dành cho demo.</small></div>
+  <div class="demo-progress" id="demoProgress"></div>
+  <button class="demo-stop" id="demoStopBtn" type="button">Dừng</button>
+</div>
+
+<!-- V3 WELLBEING -->
+<div class="modal" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+  <div class="modal-card dashboard-card">
+    <div class="modal-head"><div><h2 id="dashboardTitle">🌱 Wellbeing Dashboard</h2><p class="project-copy">Nhật ký này thiên về chăm sóc bản thân, không phải bệnh án.</p></div><button class="close" id="closeDashboard" type="button">✕</button></div>
+    <div class="dash-top"><div class="section-label">Góc nhìn</div><div class="dash-switch"><button id="dashWeekBtn" class="active" type="button">7 ngày</button><button id="dashMonthBtn" type="button">30 ngày</button></div></div>
+    <div class="wellbeing-summary"><div class="wellbeing-kpi"><span>Mood trung bình</span><strong id="avgMoodKpi">—</strong></div><div class="wellbeing-kpi"><span>Check-in</span><strong id="moodCountKpi">0</strong></div><div class="wellbeing-kpi"><span>DASS gần nhất</span><strong id="dassLatestKpi">—</strong></div><div class="wellbeing-kpi"><span>Bộ nhớ</span><strong id="memoryKpi">Bật</strong></div></div>
+    <div class="mood-panel"><div class="mood-panel-head"><strong>💗 Nhịp mood</strong><span class="demo-pill">wellbeing journal</span></div><div id="moodChart" class="mood-chart"></div><div class="journal-actions"><button class="mini-btn" id="saveMoodBtn" type="button">＋ Ghi mood hôm nay</button><button class="mini-btn" id="refreshDashboardBtn" type="button">↻ Làm mới</button></div></div>
+    <div class="mood-panel"><div class="mood-panel-head"><strong>📋 DASS trend</strong><button class="mini-btn" id="dashboardDassBtn" type="button">Mở DASS-21</button></div><div id="dashboardDassTrend" class="project-copy">Chưa có đủ lần làm DASS để vẽ xu hướng.</div></div>
+  </div>
+</div>
+
+<!-- V3 MEMORY -->
+<div class="modal" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+  <div class="modal-card memory-card">
+    <div class="modal-head"><div><h2 id="memoryTitle">🧠 Bộ nhớ của Hân</h2><p class="project-copy">Hân chỉ dùng memory để nối mạch cuộc trò chuyện. Cài đặt dưới đây được lưu trên trình duyệt này.</p></div><button class="close" id="closeMemory" type="button">✕</button></div>
+    <div class="memory-status"><div class="memory-copy"><strong id="memoryStateTitle">Bộ nhớ đang bật</strong><small id="memoryStateText">Khi tắt, Hân sẽ gửi chat mà không gắn client ID để tạo mạch memory mới.</small></div><label class="switch"><input type="checkbox" id="memoryToggle"><span class="slider"></span></label></div>
+    <div class="memory-facts"><div class="section-label">Hồ sơ Hân đã tóm tắt</div><div class="memory-list" id="memorySummaryList"></div></div>
+    <div class="memory-facts"><div class="section-label">Điều quan trọng</div><div class="memory-list" id="memoryFactsList"></div></div>
+    <div class="memory-facts"><div class="section-label">Điều cậu đã dạy Hân</div><div class="memory-list" id="memoryLearnedList"></div></div>
+    <div class="memory-facts"><div class="section-label">Cảm xúc gần đây</div><div class="memory-list" id="memoryEmotionList"></div></div>
+    <div class="memory-recent"><div class="section-label">10 lượt gần nhất</div><div class="memory-list" id="memoryRecentList"></div></div>
+    <div class="notification-actions"><button class="mini-btn" id="refreshMemoryBtn" type="button">↻ Tải lại</button><button class="mini-btn danger-clear" id="forgetMemoryBtn" type="button">🗑️ Quên memory trên thiết bị</button></div>
+    <p class="notification-note">Backend hiện có API đọc memory nhưng chưa có endpoint xoá server-side. Nút “Quên memory trên thiết bị” sẽ tạo client ID mới, khiến memory cũ không còn được app hiện tại truy cập.</p>
+  </div>
+</div>
+
+<!-- V3 MOOD ENTRY -->
+<div class="modal" id="moodModal" role="dialog" aria-modal="true" aria-labelledby="moodTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="moodTitle">💗 Ghi mood hôm nay</h2><button class="close" id="closeMood" type="button">✕</button></div>
+    <p class="project-copy">Một check-in nhỏ thôi. Không cần chấm điểm bản thân.</p>
+    <div class="mood-picker" id="moodPicker">
+      <button class="mood-option" data-mood="1" title="Rất nặng" type="button">😞</button><button class="mood-option" data-mood="2" title="Hơi xuống" type="button">😕</button><button class="mood-option" data-mood="3" title="Bình thường" type="button">😐</button><button class="mood-option" data-mood="4" title="Khá ổn" type="button">🙂</button><button class="mood-option" data-mood="5" title="Rất vui" type="button">😄</button>
+    </div>
+    <textarea class="journal-note" id="moodNote" placeholder="Một câu nhỏ về hôm nay (không bắt buộc)..."></textarea>
+    <div class="notification-actions"><button class="mini-btn" id="saveMoodConfirmBtn" type="button">Lưu check-in</button></div>
+  </div>
+</div>
+
+<!-- V3 EVIDENCE -->
+<div class="modal" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle">
+  <div class="modal-card evidence-popup">
+    <div class="modal-head"><h2 id="evidenceTitle">📚 Chi tiết nguồn tri thức</h2><button class="close" id="closeEvidence" type="button">✕</button></div>
+    <div id="evidenceBody"></div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="modal" id="relationshipMenuModal" role="dialog" aria-modal="true" aria-labelledby="relationshipMenuTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="relationshipMenuTitle">💘 Quan hệ</h2><button class="close" id="closeRelationshipMenu">✕</button></div>
+    <div class="rel-menu-list">
+      <button type="button" class="rel-menu-item" id="relMenuAnalyzeBtn">
+        <span class="rel-menu-icon">📷</span>
+        <span class="rel-menu-text"><strong>Phân tích đoạn chat</strong><small>Gửi ảnh chụp màn hình để Hân phân tích tín hiệu</small></span>
+      </button>
+      <button type="button" class="rel-menu-item" id="relMenuSimulateBtn">
+        <span class="rel-menu-icon">🎭</span>
+        <span class="rel-menu-text"><strong>Tập dượt tình huống</strong><small>Mô phỏng một cuộc trò chuyện/tình huống</small></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="relationshipModal" role="dialog" aria-modal="true" aria-labelledby="relationshipTitle">
+  <div class="modal-card" style="width:min(760px,100%)">
+    <div class="modal-head"><h2 id="relationshipTitle">💘 Phân tích đoạn chat</h2><button class="close" id="closeRelationship">✕</button></div>
+    <p class="project-copy">Gửi ảnh chụp màn hình tin nhắn. Hân sẽ phân tích tín hiệu quan sát được và đưa 3 cách trả lời. Điểm số chỉ là heuristic, không đọc được suy nghĩ thật của người kia.</p>
+    <input id="relationshipFile" type="file" accept="image/*" class="admin-input">
+    <div class="admin-row"><input id="relationshipCaption" class="admin-input" placeholder="Bối cảnh thêm (tuỳ chọn)"><button class="mini-btn" id="relationshipAnalyzeBtn">🔎 Phân tích</button><button class="mini-btn" id="openSimulationBtn">🎭 Tập dượt / bật</button></div>
+    <div id="relationshipResult" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="modal" id="simulationModal" role="dialog" aria-modal="true" aria-labelledby="simulationTitle">
+  <div class="modal-card" style="width:min(760px,100%)">
+    <div class="modal-head"><h2 id="simulationTitle">🎭 Chế độ tập dượt</h2><div style="display:flex;gap:6px"><button class="mini-btn" id="simulationExitTop" type="button">Thoát</button><button class="close" id="closeSimulation">✕</button></div></div>
+    <p class="project-copy"><b>🎭 Trạng thái:</b> đang ở chế độ tập dượt. Đây là mô phỏng giả định dựa trên dữ liệu cậu cung cấp, không phải bản sao hay dự đoán chắc chắn người thật. Bấm <b>/exit</b> hoặc đóng chế độ để quay lại chat Hân.</p>
+    <input id="simulationTarget" class="admin-input" placeholder="Tên / mối quan hệ, ví dụ: A">
+    <div id="simulationChat" style="margin-top:10px;max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:10px"></div>
+    <textarea id="simulationInput" class="admin-textarea" placeholder="Nhắn thử điều cậu định nói..."></textarea>
+    <div class="admin-row"><button class="mini-btn" id="simulationSend">Gửi</button><button class="mini-btn" id="simulationExit">/exit</button></div>
+  </div>
+</div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="./js/messenger.js?v=20261210b" defer></script> <!-- Messenger: PHẢI nạp trước mọi script app để listener chặn cú bấm (pha capture) chạy đầu tiên -->
+  <script src="./js/live_v5_runtime.js?v=20261209-dot3" defer></script>
+  <script src="./js/app.js?v=20261210-khach" defer></script>
+  <script src="./js/study_room.js?v=20261211-acad2" defer></script>
+  <script src="./js/an_toan.js" defer></script>
+  <script src="./js/tai_khoan.js" defer></script>
+  <script src="./js/ho_thu_ket_ban.js?v=20261206-sua-api-render" defer></script>
+  <script src="./js/quan_tri.js?v=20261009" defer></script>
+  <script src="./js/han_academy.js?v=20261211-acad2" defer></script> <!-- Map 2D duy nhất: trường học Hân Academy (kiểu Pony Town), PHẢI nạp trước world_map.js -->
+  <script src="./js/world_map.js?v=20261211-acad2" defer></script> <!-- Lớp chuyển tiếp HanWorldMap -> HanAcademy, nạp trước hub_and_skin.js -->
+  <script src="./js/han_world_bridge.js?v=20261213-w1" defer></script> <!-- Cầu nối web chính <-> iframe Thành phố 2D (HAN_INIT_USER, Hân AI) -->
+  <script src="./js/hub_and_skin.js?v=20261211-hub1" defer></script> <!-- Sảnh chính (Hub) + Xưởng nhân vật (Skin Studio), nạp sau cùng -->
+  <script src="./js/skin_studio.js?v=20261211-skin1" defer></script>
+  <script src="./js/skin_luxury.js?v=20261210b" defer></script>
+  <script src="./js/app_shell.js?v=20261211-nav8" defer></script> <!-- Đợt 2: chuyển 4 tab của App Shell, chỉ làm đúng việc này -->
+<script>
+(function(){
+  const ROOT = document.documentElement;
+  const BODY = document.body;
+  const FONT_KEY = 'han_font_size';
+  const DENSITY_KEY = 'han_ui_density';
+  const FONT_VALUES = { small: '1.12', medium: '1.35', large: '1.55', xlarge: '1.78' };
+  const DENSITY_VALUES = { compact: '0.84', comfortable: '1', spacious: '1.18' };
+  const FONT_LABELS = { small: 'Nhỏ', medium: 'Vừa', large: 'Lớn', xlarge: 'Rất lớn' };
+  const DENSITY_LABELS = { compact: 'Gọn', comfortable: 'Tiêu chuẩn', spacious: 'Rộng' };
+
+  function setActive(selector, attr, value){
+    document.querySelectorAll(selector).forEach(btn => {
+      btn.classList.toggle('is-active', btn.getAttribute(attr) === value);
+      btn.setAttribute('aria-pressed', btn.getAttribute(attr) === value ? 'true' : 'false');
+    });
+  }
+
+  function applyFont(value){
+    const v = FONT_VALUES[value] ? value : 'medium';
+    ROOT.style.setProperty('--fs-scale', FONT_VALUES[v]);
+    BODY.dataset.fontSize = v;
+    localStorage.setItem(FONT_KEY, v);
+    setActive('[data-font-size]', 'data-font-size', v);
+    updateStatus();
+  }
+
+  function applyDensity(value){
+    const v = DENSITY_VALUES[value] ? value : 'comfortable';
+    ROOT.style.setProperty('--han-density', DENSITY_VALUES[v]);
+    BODY.dataset.uiDensity = v;
+    BODY.classList.remove('ui-density-compact','ui-density-comfortable','ui-density-spacious');
+    BODY.classList.add('ui-density-' + v);
+    localStorage.setItem(DENSITY_KEY, v);
+    setActive('[data-density]', 'data-density', v);
+    updateStatus();
+  }
+
+  function updateStatus(){
+    const status = document.getElementById('displaySettingsStatus');
+    if(!status) return;
+    const f = BODY.dataset.fontSize || 'medium';
+    const d = BODY.dataset.uiDensity || 'comfortable';
+    status.textContent = `Đang dùng cỡ chữ ${FONT_LABELS[f]} · giao diện ${DENSITY_LABELS[d]}.`;
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    const savedFont = localStorage.getItem(FONT_KEY) || 'medium';
+    const savedDensity = localStorage.getItem(DENSITY_KEY) || 'comfortable';
+    document.querySelectorAll('[data-font-size]').forEach(btn => btn.addEventListener('click', () => applyFont(btn.dataset.fontSize)));
+    document.querySelectorAll('[data-density]').forEach(btn => btn.addEventListener('click', () => applyDensity(btn.dataset.density)));
+    applyFont(savedFont);
+    applyDensity(savedDensity);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* HÂN ↔ PURE 2D GARDEN UI BRIDGE v2
+     UI runtime only: không sửa cấu trúc HTML hiện hữu.
+     Backend /api/chat và /api/chat/stream phát garden.ai_chat_turn khi
+     một lượt chat hợp lệ hoàn tất. Mỗi lượt = +0,5; cap 5/ngày. */
+
+  const CHANNEL_NAME = 'han_garden_bridge_v1';
+  const TASK_KEY = 'han_garden_tasks_v2';
+  const DATE_KEY = 'han_garden_date_v2';
+  const SEEN_CHAT_KEY = 'han_garden_seen_chat_events_v1';
+  const AUTH_TOKEN_KEY = 'giahan_auth_token_v1';
+  const AUTH_USER_KEY = 'giahan_auth_user_v1';
+  const LEGACY_OWNER_KEY = 'han_garden_legacy_owner_v1';
+  const GARDEN_URL_KEY = 'han_garden_url';
+  const DEFAULT_GARDEN_URL = './garden/index.html';
+  const MAX_FERTILIZE = 5;
+  const CHAT_INCREMENT = 0.5;
+  const CHANNEL = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+  let taskCloudTimer = null;
+
+  function gardenAccountScope(){
+    if(!localStorage.getItem(AUTH_TOKEN_KEY))return 'guest';
+    try{
+      const user=JSON.parse(localStorage.getItem(AUTH_USER_KEY)||'{}');
+      const username=String(user.username||'').trim().toLowerCase().replace(/\s+/g,' ');
+      return username?encodeURIComponent(username):'guest';
+    }catch(_){return 'guest';}
+  }
+  function taskStorageKeys(){
+    const scope=gardenAccountScope();
+    const keys={task:`${TASK_KEY}:${scope}`,date:`${DATE_KEY}:${scope}`,seen:`${SEEN_CHAT_KEY}:${scope}`};
+    if(scope!=='guest'&&localStorage.getItem(LEGACY_OWNER_KEY)===scope){
+      const legacy=[TASK_KEY,DATE_KEY,SEEN_CHAT_KEY];
+      if(legacy.some(key=>localStorage.getItem(key)!==null)){
+        legacy.forEach((key,index)=>{const dest=[keys.task,keys.date,keys.seen][index];if(localStorage.getItem(dest)===null&&localStorage.getItem(key)!==null)localStorage.setItem(dest,localStorage.getItem(key));localStorage.removeItem(key);});
+      }
+    }
+    return keys;
+  }
+
+  const todayKey = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const defaultTasks = () => ({waterDone:false, fertilizeProgress:0, memoryDone:false, silentMinutes:0, silentDone:false});
+
+  function loadTasks(){
+    const keys=taskStorageKeys();
+    const day = todayKey();
+    if(localStorage.getItem(keys.date) !== day){
+      const fresh = defaultTasks();
+      localStorage.setItem(keys.date, day);
+      localStorage.setItem(keys.task, JSON.stringify(fresh));
+      localStorage.removeItem(keys.seen);
+      return fresh;
+    }
+    try { return Object.assign(defaultTasks(), JSON.parse(localStorage.getItem(keys.task) || '{}')); }
+    catch(_){ return defaultTasks(); }
+  }
+  let taskState = loadTasks();
+
+  // Server yêu cầu expected_revision cho mọi lần ghi /api/garden/state (thiếu thì trả 428).
+  // Khóa revision dùng chung với he-thong-vuon-mo-rong.js để hai trang không lệch baseline.
+  let taskCloudBusy=false,taskCloudAgain=false;
+  const taskApiBase=()=>(localStorage.getItem('giahan_api_base')||(new Set(['localhost','127.0.0.1','']).has(location.hostname)?'http://127.0.0.1:3000':(window.__giaHanApiBase||location.origin))).replace(/\/+$/,'');
+  async function fetchGardenRevision(token){
+    try{
+      const r=await fetch(taskApiBase()+'/api/garden/state',{headers:{'Authorization':'Bearer '+token},cache:'no-store'});
+      if(!r.ok)return null;
+      const d=await r.json();
+      const rev=d?.state?._revision===undefined?0:d.state._revision;
+      return Number.isSafeInteger(rev)&&rev>=0?rev:null;
+    }catch(_){return null;}
+  }
+  async function sendTaskPatch(){
+    const token=localStorage.getItem(AUTH_TOKEN_KEY)||'';if(!token)return;
+    const scope=gardenAccountScope();if(scope==='guest')return;
+    const revKey='han_garden_revision:'+scope,keys=taskStorageKeys();
+    const send=(rev)=>{ // Dựng body tại thời điểm gửi để luôn mang trạng thái mới nhất.
+      let seen=[];try{seen=JSON.parse(localStorage.getItem(keys.seen)||'[]');if(!Array.isArray(seen))seen=[];}catch(_){seen=[];}
+      return fetch(taskApiBase()+'/api/garden/state',{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({expected_revision:rev,patch:{bridgeTasks:{dateKey:todayKey(),state:taskState,seenChatEvents:seen.slice(-50),updatedAt:Date.now()}}})});
+    };
+    const stored=localStorage.getItem(revKey);
+    let rev=stored!==null&&Number.isSafeInteger(Number(stored))&&Number(stored)>=0?Number(stored):await fetchGardenRevision(token);
+    if(rev===null)return;
+    let res=await send(rev);
+    if(res.status===409||res.status===428){ // Revision cũ hoặc thiếu: đọc lại revision chính thức rồi thử đúng một lần nữa.
+      rev=await fetchGardenRevision(token);
+      if(rev===null)return;
+      res=await send(rev);
+    }
+    if(scope!==gardenAccountScope()||!res.ok)return;
+    let next=null;
+    try{const d=await res.json();if(Number.isSafeInteger(d?.revision))next=d.revision;}catch(_){}
+    if(next===null)next=await fetchGardenRevision(token); // Server không trả revision mới thì hỏi lại, không đoán.
+    if(next!==null&&scope===gardenAccountScope())localStorage.setItem(revKey,String(next));
+  }
+  function scheduleTaskCloudWrite(){
+    clearTimeout(taskCloudTimer);
+    taskCloudTimer=setTimeout(async()=>{
+      if(taskCloudBusy){taskCloudAgain=true;return;} // Không gửi hai PATCH chồng nhau (sẽ tự lệch revision).
+      taskCloudBusy=true;
+      try{await sendTaskPatch();}catch(_){}
+      finally{taskCloudBusy=false;if(taskCloudAgain){taskCloudAgain=false;scheduleTaskCloudWrite();}}
+    },500);
+  }
+  async function restoreTaskCloudState(){
+    const token=localStorage.getItem(AUTH_TOKEN_KEY)||'';if(!token)return;
+    const scope=gardenAccountScope(),keys=taskStorageKeys();
+    const base=localStorage.getItem('giahan_api_base')||(new Set(['localhost','127.0.0.1','']).has(location.hostname)?'http://127.0.0.1:3000':(window.__giaHanApiBase||location.origin));
+    try{
+      const response=await fetch(base.replace(/\/+$/,'')+'/api/garden/state',{headers:{'Authorization':'Bearer '+token},cache:'no-store'});
+      if(!response.ok||scope!==gardenAccountScope())return;
+      const data=await response.json(),cloud=data?.state?.bridgeTasks;
+      if(!cloud||cloud.dateKey!==todayKey()||!cloud.state)return;
+      const local=taskState,remote=Object.assign(defaultTasks(),cloud.state);
+      taskState={waterDone:local.waterDone||remote.waterDone,memoryDone:local.memoryDone||remote.memoryDone,silentDone:local.silentDone||remote.silentDone,silentMinutes:Math.max(Number(local.silentMinutes)||0,Number(remote.silentMinutes)||0),fertilizeProgress:Math.max(Number(local.fertilizeProgress)||0,Number(remote.fertilizeProgress)||0)};
+      localStorage.setItem(keys.date,todayKey());localStorage.setItem(keys.task,JSON.stringify(taskState));
+      let seen=[];try{seen=JSON.parse(localStorage.getItem(keys.seen)||'[]');if(!Array.isArray(seen))seen=[];}catch(_){seen=[];}
+      localStorage.setItem(keys.seen,JSON.stringify(Array.from(new Set(seen.concat(Array.isArray(cloud.seenChatEvents)?cloud.seenChatEvents:[]))).slice(-50)));
+      renderNotice();updateBadge();
+      if(JSON.stringify(taskState)!==JSON.stringify(remote))scheduleTaskCloudWrite();
+    }catch(_){ }
+  }
+  function saveTasks(syncCloud=true){
+    const keys=taskStorageKeys();
+    localStorage.setItem(keys.date, todayKey());
+    localStorage.setItem(keys.task, JSON.stringify(taskState));
+    renderNotice();
+    updateBadge();
+    if(syncCloud)scheduleTaskCloudWrite();
+  }
+  function seenEvent(id){
+    if(!id) return false;
+    const key=taskStorageKeys().seen;
+    try { const a=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(a)&&a.includes(id); } catch(_){ return false; }
+  }
+  function rememberEvent(id){
+    if(!id) return;
+    const key=taskStorageKeys().seen;
+    let a=[];
+    try { a=JSON.parse(localStorage.getItem(key)||'[]'); if(!Array.isArray(a)) a=[]; } catch(_){}
+    if(!a.includes(id)) a.push(id);
+    localStorage.setItem(key, JSON.stringify(a.slice(-50)));
+  }
+
+  function emit(type,payload){
+    const packet={source:'han_ui',accountScope:gardenAccountScope(),type,dateKey:todayKey(),timestamp:Date.now(),payload:payload||{}};
+    try { CHANNEL && CHANNEL.postMessage(packet); } catch(_){}
+    try { window.dispatchEvent(new CustomEvent('han:garden:emit',{detail:packet})); } catch(_){}
+  }
+
+  function applyGardenState(payload){
+    const src = payload && (payload.tasks || payload.taskState || payload);
+    if(!src || typeof src!=='object') return;
+    let changed=false;
+    if(typeof src.waterDone==='boolean'){ taskState.waterDone=src.waterDone; changed=true; }
+    if(typeof src.fertilizeProgress==='number'){ taskState.fertilizeProgress=Math.max(0,Math.min(5,Math.round(src.fertilizeProgress*2)/2)); changed=true; }
+    if(typeof src.memoryDone==='boolean'){ taskState.memoryDone=src.memoryDone; changed=true; }
+    if(typeof src.silentMinutes==='number'){ taskState.silentMinutes=Math.max(0,Math.min(5,Math.floor(src.silentMinutes))); changed=true; }
+    if(typeof src.silentDone==='boolean'){ taskState.silentDone=src.silentDone; changed=true; }
+    if(changed) saveTasks();
+  }
+
+  function processGardenEvent(type,payload){
+    if(type==='mood_selected'){ taskState.waterDone=true; saveTasks(); }
+    else if(['memory_added','wish_added','memory_created'].includes(type)){ taskState.memoryDone=true; saveTasks(); }
+    else if(type==='silent_mode_completed'){ taskState.silentMinutes=5; taskState.silentDone=true; saveTasks(); }
+    else if(type==='silent_mode_progress' || type==='silent_progress'){
+      if(payload && typeof payload.minutes==='number'){ taskState.silentMinutes=Math.max(0,Math.min(5,Math.floor(payload.minutes))); taskState.silentDone=taskState.silentMinutes>=5; saveTasks(); }
+    }
+    else if(['garden_task_state','task_state','garden_state'].includes(type)){ applyGardenState(payload); }
+  }
+
+  function acceptBackendChatEvent(garden){
+    if(!garden || garden.event!=='ai_chat_turn' || garden.valid!==true) return false;
+    const id=String(garden.event_id||'');
+    if(id && seenEvent(id)) return false;
+    if(id) rememberEvent(id);
+    const inc=Number(garden.increment);
+    const cap=Number(garden.daily_cap);
+    const step=Number.isFinite(inc)&&inc>0?inc:CHAT_INCREMENT;
+    const max=Number.isFinite(cap)&&cap>0?cap:MAX_FERTILIZE;
+    taskState.fertilizeProgress=Math.min(max,Math.round((taskState.fertilizeProgress+step)*10)/10);
+    saveTasks();
+    emit('ai_chat_turn',{valid:true,increment:step,progress:taskState.fertilizeProgress,dailyCap:max,eventId:id||null,source:'han_backend'});
+    try { window.dispatchEvent(new CustomEvent('han:garden:ai_chat_turn',{detail:{event:garden,progress:taskState.fertilizeProgress,dailyCap:max}})); } catch(_){}
+    return true;
+  }
+  const EMOTION_KEY_PREFIX='han_garden_emotion_v1'; // Tên ô nhớ mà trang vườn đọc để biết cảm xúc Hân đoán được (phải trùng với vườn)
+  const MOOD_CODES=['happy','anxious','tired','angry','calm']; // 5 mã tâm trạng hợp lệ của vườn
+  function saveMoodHint(code){ // Hàm ghi cảm xúc Hân đoán được để vườn đọc
+    const mood=String(code||''); // Lấy mã tâm trạng server gửi về (rỗng nếu không có)
+    if(!MOOD_CODES.includes(mood))return; // Mã rỗng hoặc lạ thì bỏ qua
+    const scope=gardenAccountScope(); // Tên tài khoản đang đăng nhập
+    if(scope==='guest')return; // Khách chưa đăng nhập thì không ghi
+    try{localStorage.setItem(EMOTION_KEY_PREFIX+':'+scope,JSON.stringify({mood:mood,dateKey:todayKey(),at:Date.now()}));}catch(_){ } // Ghi {tâm trạng, ngày, giờ} vào ô nhớ riêng của tài khoản
+  } // Hết hàm saveMoodHint
+  function inspectPayload(p){ // Hàm xem gói trả lời của server có sự kiện vườn không
+    if(!p)return; // Không có gói thì dừng
+    const garden=(p.meta&&p.meta.garden)||p.garden; // Lấy phần garden ở meta hoặc ở cấp ngoài (đường stream)
+    if(!garden)return; // Không có phần garden thì dừng
+    acceptBackendChatEvent(garden); // Cộng tiến độ bón phân cho lượt chat hợp lệ
+    saveMoodHint(garden.mood_hint); // Ghi cảm xúc để vườn đổi thời tiết
+  } // Hết hàm inspectPayload
+
+  async function inspectResponse(response,url){
+    try{
+      if(!response || !response.ok) return;
+      const target=String(url||response.url||'');
+      if(target.includes('/api/chat/stream')){
+        const clone=response.clone();
+        const reader=clone.body && clone.body.getReader ? clone.body.getReader() : null;
+        if(!reader){
+          const raw=await clone.text();
+          raw.split(/\r?\n/).forEach(line=>{if(!line.trim())return;try{const o=JSON.parse(line);if(o.type==='done')inspectPayload(o);}catch(_){}});
+          return;
+        }
+        const decoder=new TextDecoder(); let buffer='';
+        while(true){
+          const part=await reader.read();
+          if(part.done){ buffer+=decoder.decode(); break; }
+          buffer+=decoder.decode(part.value,{stream:true});
+          const lines=buffer.split(/\r?\n/); buffer=lines.pop()||'';
+          for(const line of lines){if(!line.trim())continue;try{const o=JSON.parse(line);if(o.type==='done')inspectPayload(o);}catch(_){}}
+        }
+        if(buffer.trim()){try{const o=JSON.parse(buffer);if(o.type==='done')inspectPayload(o);}catch(_){}}
+        return;
+      }
+      if(target.includes('/api/chat')){ inspectPayload(await response.clone().json()); }
+    }catch(_){}
+  }
+
+  function installFetchBridge(){
+    if(window.__hanGardenFetchBridgeInstalled || typeof window.fetch!=='function') return;
+    const originalFetch=window.fetch.bind(window);
+    window.fetch=function(input,init){
+      const url=typeof input==='string' ? input : (input&&input.url)||'';
+      const promise=originalFetch(input,init);
+      promise.then(r=>{ void inspectResponse(r,url); }).catch(()=>{});
+      return promise;
+    };
+    window.__hanGardenFetchBridgeInstalled=true;
+  }
+
+  function openGarden(){
+    const detail={source:'han-ui',timestamp:Date.now(),tasks:Object.assign({},taskState)};
+    try{window.dispatchEvent(new CustomEvent('han:garden:open',{detail}));}catch(_){}
+    try{CHANNEL&&CHANNEL.postMessage({source:'han',type:'open_garden',dateKey:todayKey(),timestamp:Date.now(),payload:detail});}catch(_){}
+    const configured=(localStorage.getItem(GARDEN_URL_KEY)||'').trim() || DEFAULT_GARDEN_URL;
+    try{window.location.href=configured;}catch(_){}
+  }
+
+  function taskList(){
+    return [
+      {icon:'💧',title:'Tưới cây cảm xúc',detail:taskState.waterDone?'Đã chọn cảm xúc hôm nay.':'Chọn 1 cảm xúc mỗi ngày để tưới cây.',done:!!taskState.waterDone},
+      {icon:'🌿',title:'Bón phân cùng Hân',detail:`${String(Math.min(taskState.fertilizeProgress,5)).replace('.',',')}/5 hôm nay.`,done:taskState.fertilizeProgress>=5},
+      {icon:'📜',title:'Ghi lại một điều',detail:taskState.memoryDone?'Đã thêm một ước nguyện/kỷ niệm/ảnh hôm nay.':'Thêm 1 ước nguyện/kỷ niệm/ảnh mỗi ngày.',done:!!taskState.memoryDone},
+      {icon:'🌙',title:'Góc Tĩnh Lặng',detail:`${Math.min(taskState.silentMinutes||0,5)}/5 phút — đủ 5 phút để mở Sao rơi.`,done:!!taskState.silentDone}
+    ];
+  }
+  function renderNotice(){
+    const bar=document.getElementById('hanGardenNotice'); if(!bar) return;
+    const tasks=taskList(), pending=tasks.filter(t=>!t.done), completed=tasks.length-pending.length;
+    bar.classList.toggle('han-garden-empty',pending.length===0);
+    const icon=bar.querySelector('.han-garden-notice-icon'), title=bar.querySelector('.han-garden-notice-title'), detail=bar.querySelector('.han-garden-notice-detail'), btn=bar.querySelector('.han-garden-notice-btn');
+    if(pending.length===0){ icon.textContent='✅'; title.textContent='Nhiệm vụ hôm nay đã hoàn thành'; detail.textContent='Cậu đã xong cả 4 việc nhỏ trong khu vườn.'; btn.textContent='🌱 Vào vườn'; return; }
+    const next=pending[0]; icon.textContent=next.icon; title.textContent=`🎯 ${next.title}`; detail.textContent=`${next.detail} · Còn ${pending.length}/${tasks.length} nhiệm vụ.`; btn.textContent='Xem vườn'; btn.setAttribute('aria-label',`Mở Vườn — ${completed}/${tasks.length} nhiệm vụ đã xong`);
+  }
+  function updateBadge(){
+    const badge=document.getElementById('hanGardenTaskBadge'); if(!badge)return;
+    const pending=taskList().filter(t=>!t.done).length; badge.textContent=String(pending); badge.style.display=pending>0?'inline-grid':'none';
+  }
+  function installUi(){
+    if(document.getElementById('hanGardenNotice')) return;
+    const host=document.getElementById('meLegacyBridges'); if(!host)return;
+    const gardenBtn=document.createElement('button'); gardenBtn.type='button'; gardenBtn.id='hanGardenNavBtn'; gardenBtn.className='han-garden-nav-btn'; gardenBtn.setAttribute('aria-label','Mở Vườn của Hân'); gardenBtn.setAttribute('title','Vườn của Hân'); gardenBtn.innerHTML='<span aria-hidden="true">🌱</span><span class="garden-label">Vườn</span><span class="garden-badge" id="hanGardenTaskBadge">4</span>';
+    const notice=document.createElement('section'); notice.id='hanGardenNotice'; notice.className='han-garden-notice'; notice.setAttribute('aria-live','polite'); notice.innerHTML='<div class="han-garden-notice-inner"><div class="han-garden-notice-icon" aria-hidden="true">🎯</div><div class="han-garden-notice-main"><span class="han-garden-notice-title">Nhiệm vụ hôm nay</span><span class="han-garden-notice-detail"></span></div><button class="han-garden-notice-btn" id="hanGardenNoticeBtn" type="button">Xem vườn</button></div>';
+    host.appendChild(gardenBtn); host.appendChild(notice);
+    gardenBtn.addEventListener('click',openGarden); document.getElementById('hanGardenNoticeBtn').addEventListener('click',openGarden);
+    renderNotice(); updateBadge();
+  }
+  function installStyle(){
+    if(document.getElementById('hanGardenRuntimeStyleV2'))return;
+    const s=document.createElement('style'); s.id='hanGardenRuntimeStyleV2'; s.textContent=`
+      .han-garden-nav-btn{appearance:none;border:1px solid rgba(77,124,95,.14);background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(250,248,245,.96));color:var(--text,#302c3f);min-width:92px;height:40px;padding:0 13px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 5px 16px rgba(60,52,44,.06);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;}
+      .han-garden-nav-btn:hover{transform:translateY(-1px);border-color:rgba(77,124,95,.28);box-shadow:0 9px 22px rgba(60,52,44,.10);}
+      .han-garden-nav-btn .garden-badge{min-width:19px;height:19px;padding:0 5px;display:inline-grid;place-items:center;border-radius:999px;background:#eef3ef;color:#3f6a50;font-size:.68rem;line-height:1;font-weight:900;}
+      .han-garden-notice{position:relative;z-index:8;margin:0;padding:8px 14px;border-bottom:1px solid rgba(60,52,44,.10);background:linear-gradient(90deg,rgba(250,248,245,.96),rgba(255,255,255,.98),rgba(248,252,250,.96));}
+      .han-garden-notice-inner{width:min(1240px,calc(100% - 20px));margin:0 auto;min-height:42px;display:flex;align-items:center;gap:10px;}
+      .han-garden-notice-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:rgba(116,95,191,.09);flex:0 0 auto;}
+      .han-garden-notice-main{min-width:0;flex:1;}
+      .han-garden-notice-title{display:block;color:#40394f;font-size:.82rem;font-weight:900;line-height:1.2;}
+      .han-garden-notice-detail{display:block;margin-top:2px;color:#8a8497;font-size:.73rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .han-garden-notice-btn{appearance:none;border:1px solid rgba(77,124,95,.13);background:#fff;color:#6553a4;min-height:33px;padding:0 10px;border-radius:10px;font:inherit;font-weight:800;font-size:.72rem;cursor:pointer;flex:0 0 auto;}
+      .han-garden-empty .han-garden-notice-icon{background:rgba(93,173,128,.10);}
+      .han-garden-empty .han-garden-notice-title{color:#4a765d;}
+      @media(max-width:760px){.han-garden-nav-btn{min-width:44px;padding:0 10px}.han-garden-nav-btn .garden-label{display:none}.han-garden-notice-inner{width:calc(100% - 12px)}.han-garden-notice-detail{display:none}.han-garden-notice-btn{padding:0 8px}}
+    `; document.head.appendChild(s);
+  }
+  function midnightResetWatcher(){
+    let last=todayKey(); setInterval(()=>{const now=todayKey();if(now!==last){last=now;taskState=loadTasks();saveTasks();}},30000);
+  }
+  function reloadTasksForCurrentAccount(){taskState=loadTasks();renderNotice();updateBadge();void restoreTaskCloudState();}
+  window.addEventListener('han:account:changed',reloadTasksForCurrentAccount);
+  window.addEventListener('load',()=>{void restoreTaskCloudState();},{once:true});
+  function exposeApi(){
+    window.HanGardenUI=Object.assign(window.HanGardenUI||{}, {version:'2.0',getTasks:()=>Object.assign({},taskState),openGarden,getTodayKey:todayKey,applyGardenEvent:processGardenEvent,acceptBackendChatEvent,getFertilizeProgress:()=>taskState.fertilizeProgress});
+  }
+  function boot(){installStyle();installUi();connectGarden();installFetchBridge();midnightResetWatcher();exposeApi();renderNotice();updateBadge();setTimeout(()=>void restoreTaskCloudState(),300);}
+  function connectGarden(){
+    if(window.GardenBridge&&typeof window.GardenBridge.on==='function'){['mood_selected','memory_added','wish_added','memory_created','silent_mode_progress','silent_progress','silent_mode_completed','garden_task_state','task_state','garden_state'].forEach(name=>{try{window.GardenBridge.on(name,p=>processGardenEvent(name,p||{}));}catch(_){}});}
+    window.addEventListener('garden:event',e=>{const d=e&&e.detail;if(d&&d.type)processGardenEvent(d.type,d.payload||d.data||{});});
+    window.addEventListener('han:garden:event',e=>{const d=e&&e.detail;if(d&&d.type&&d.type!=='ai_chat_turn')processGardenEvent(d.type,d.payload||{});});
+    if(CHANNEL)CHANNEL.addEventListener('message',e=>{const m=e&&e.data;if(!m||m.source==='han_ui')return;if(m.type==='garden_event')processGardenEvent(m.event,m.payload||{});else processGardenEvent(m.type,m.payload||{});});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+</body>
+</html>

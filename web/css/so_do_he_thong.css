@@ -1,0 +1,55 @@
+/* Sơ đồ tổng thể mới: CSS chỉ tác động vùng .sdo (tab Sơ đồ), không đổi giao diện quản trị cũ. */
+.sdo{margin-bottom:16px;min-width:0;max-width:100%;overflow-wrap:anywhere} /* Thẻ sơ đồ co được, chữ dài không làm tràn trang. */
+.sdo *{box-sizing:border-box} /* Padding không cộng vượt chiều rộng thẻ. */
+.sdo h3{margin:4px 0 6px} /* Tiêu đề thẻ gọn. */
+.sdo h4{margin:0 0 5px;font-size:15px;line-height:1.35} /* Tiêu đề từng bước. */
+.sdo p{margin:0;font-size:13px;line-height:1.7;color:#6c6580} /* Mô tả bước dễ đọc. */
+.sdo code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f3f0fa;border-radius:6px;padding:1px 6px;color:#5d4fa8} /* Tên đường dẫn dạng mã. */
+.sdo-lead{margin:2px 0 12px} /* Câu hướng dẫn cách đọc sơ đồ. */
+.sdo-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px} /* Hàng chú giải màu, xuống dòng khi hẹp. */
+.sdo-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:3px 9px;border-radius:99px;background:#f0f0f5;color:#6f6a80;white-space:normal} /* Nhãn màu có chữ, không chỉ dựa vào màu. */
+.sdo-tag.t-web{background:#e8f1fd;color:#2d63a8}.sdo-tag.t-srv{background:#efeafb;color:#5e47b2}.sdo-tag.t-ai{background:#fdeee3;color:#a35318}.sdo-tag.t-safe{background:#ffe9e9;color:#b0434a}.sdo-tag.t-data{background:#e8f6ef;color:#23806a}.sdo-tag.t-adm{background:#fff3d9;color:#8f6620} /* Sáu loại nơi chạm tới. */
+.sdo-flow{list-style:none;margin:0;padding:0;display:grid;gap:10px} /* Danh sách bước xếp dọc, không dùng số mặc định. */
+.sdo-phase{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8b83a3;padding:10px 0 0;border-top:1px dashed #e1dcee;margin-top:4px} /* Tiêu đề giai đoạn ngăn các nhóm bước. */
+.sdo-phase:first-child{border-top:0;padding-top:0;margin-top:0} /* Giai đoạn đầu không cần đường kẻ. */
+.sdo-step{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px;border:1px solid #e8e4f0;border-radius:14px;background:#fff} /* Mỗi bước: số bên trái, nội dung bên phải. */
+.sdo-step+.sdo-step::before{content:"";position:absolute;left:30px;top:-11px;width:2px;height:11px;background:#d9d2ee} /* Đường nối ngắn giữa hai bước liền nhau (không vẽ trước tiêu đề giai đoạn). */
+.sdo-num{width:30px;height:30px;border-radius:50%;background:#7b63d3;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px} /* Số thứ tự bước. */
+.sdo-body{min-width:0} /* Nội dung co được. */
+.sdo-key{border-color:#f0c9cc;background:#fffafa} /* Bước an toàn được nhấn mạnh vì luôn chạy đầu tiên. */
+.sdo-key .sdo-num{background:#c4545c} /* Số của bước an toàn màu đỏ. */
+.sdo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px} /* Hàng nhãn dưới mỗi bước. */
+.sdo-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px} /* Các nhánh kết quả của bước an toàn, 2 cột. */
+.sdo-br{border-radius:10px;padding:10px 12px;border:1px solid;display:grid;gap:3px;font-size:12px;line-height:1.55;min-width:0} /* Một nhánh kết quả. */
+.sdo-br b{font-size:12px} /* Tên nhánh. */
+.sdo-br span{color:#6c6580} /* Mô tả nhánh. */
+.sdo-br.red{background:#fff1f1;border-color:#f0c4c7}.sdo-br.red b{color:#b0434a} /* Nhánh nguy hiểm. */
+.sdo-br.amber{background:#fff8e8;border-color:#f1e0b6}.sdo-br.amber b{color:#8f6620} /* Nhánh cần lưu ý. */
+.sdo-br.green{background:#effaf4;border-color:#cfe9db}.sdo-br.green b{color:#23806a} /* Nhánh bình thường. */
+.sdo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px} /* Lưới thẻ nhỏ, 3 cột trên máy tính. */
+.sdo-card{border:1px solid #e8e4f0;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px;min-width:0} /* Một thẻ nhỏ. */
+.sdo-card .sdo-tag{align-self:flex-start} /* Nhãn nằm sát trái dưới thẻ. */
+.sdo-ai{border-color:#f3d6bd;background:#fffaf5} /* Thẻ AI giám sát mới được nhấn nhẹ. */
+.sdo-out{grid-column:1/-1;border-style:dashed;background:#fcfbfe} /* Thẻ chiều ngược lại trải hết chiều ngang. */
+@media(max-width:900px){.sdo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} /* Máy tính bảng: 2 cột. */
+@media(max-width:600px){.sdo-grid,.sdo-branch{grid-template-columns:1fr}.sdo-step{grid-template-columns:28px minmax(0,1fr);gap:9px;padding:12px}.sdo-num{width:26px;height:26px;font-size:12px}.sdo-step+.sdo-step::before{left:25px}} /* Điện thoại: một cột, bước gọn hơn. */
+
+.sdo-svgwrap{overflow-x:auto;border:1px solid #ece8f2;border-radius:14px;background:#fff;padding:8px} /* Khung chứa sơ đồ, cuộn ngang trên điện thoại. */
+.sdo-svg{display:block;width:100%;min-width:980px;height:auto} /* Sơ đồ co theo chiều rộng nhưng không nhỏ hơn 980px để chữ còn đọc được. */
+.sv-nd{fill:#fff;stroke:#cfc6e8;stroke-width:1.3}.sv-nd.srv{stroke:#b9a9ee;fill:#f8f5ff}.sv-nd.safe{stroke:#e3a1a6;fill:#fff5f5}.sv-nd.warn{stroke:#e6c78a;fill:#fff9ec}.sv-nd.ok{stroke:#a9d6bd;fill:#f0faf4}.sv-nd.groq{stroke:#f0b98d;fill:#fff4ea}.sv-nd.gem{stroke:#a9c3ee;fill:#eef4ff}.sv-nd.cf{stroke:#8fd0ad;fill:#ebf9f1}.sv-nd.data{stroke:#a9d6bd;fill:#f4fbf7}.sv-nd.adm{stroke:#ecd39a;fill:#fffaf0} /* Màu khung theo loại ô. */
+.sv-t{font:700 13px system-ui,"Segoe UI",Roboto,Arial,sans-serif;fill:#2f2947} /* Tiêu đề ô. */
+.sv-s{font:12px system-ui,"Segoe UI",Roboto,Arial,sans-serif;fill:#6c6580} /* Mô tả ô. */
+.sv-l{font:800 11px system-ui,"Segoe UI",Roboto,Arial,sans-serif;fill:#8b83a3;letter-spacing:1px} /* Nhãn nhỏ trong sơ đồ. */
+.sv-ar{fill:none;stroke:#7b63d3;stroke-width:1.6;marker-end:url(#sv-a)} /* Mũi tên luồng xử lý. */
+.sv-ar.dash{stroke:#b08a2f;stroke-dasharray:5 4;marker-end:url(#sv-d)} /* Mũi tên nét đứt: về Admin hoặc dự phòng. */
+.sv-bus{fill:none;stroke:#7b63d3;stroke-width:1.6} /* Thanh ngang chia nhánh. */
+.sv-chip{fill:#fff;stroke:#ecd39a} /* Ô nhỏ trong khung Admin. */
+.sdo-tag.t-gem{background:#e6efff;color:#2f5fb0}.sdo-tag.t-cf{background:#e3f6ec;color:#23806a} /* Nhãn màu cho Gemini và Cloudflare. */
+.sdo-tablewrap{overflow-x:auto;border:1px solid #ece8f2;border-radius:12px;margin-top:6px} /* Bảng cuộn ngang khi hẹp. */
+.sdo-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px} /* Bảng mô hình. */
+.sdo-table th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#a297b0;background:#faf8fd;padding:10px 12px} /* Đầu cột. */
+.sdo-table td{padding:10px 12px;border-top:1px solid #eeebf4;color:#6f6580;vertical-align:top;line-height:1.6} /* Ô dữ liệu. */
+.sdo-table tr.sdo-cf td{background:#f3fbf6} /* Dòng Cloudflare nổi nhẹ vì chỉ dành cho admin. */
+.sdo-more summary{cursor:pointer;font-weight:800;font-size:14px;color:#5e47b2;padding:2px 0 12px} /* Dòng bấm để mở danh sách bước. */
+.sv-nd.ntfy{stroke:#7cc9c0;fill:#e9f8f6}.sv-nd.off{stroke:#b6b0c8;fill:#f3f1f8;stroke-dasharray:5 3} /* Ô ntfy (xanh ngọc) và ô chạy offline (xám tím, viền đứt). */
+.sdo-tag.t-ntfy{background:#dff5f2;color:#1f7a6f}.sdo-tag.t-off{background:#efedf6;color:#6a6288} /* Nhãn chú giải tương ứng. */

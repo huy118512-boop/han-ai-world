@@ -1,0 +1,32 @@
+/* Viền đỏ chớp nháy hai bên mép màn hình khi có cảnh báo khẩn chưa tiếp nhận. */
+.sos-edges{position:fixed;inset:0;z-index:99990;pointer-events:none;display:none}
+.sos-edges.on{display:block}
+.sos-edges::before,.sos-edges::after{content:"";position:absolute;top:0;bottom:0;width:22px;
+  border:0 solid #ff1f3d;animation:sosPulse 1s steps(2,jump-none) infinite}
+.sos-edges::before{left:0;border-left-width:8px;box-shadow:inset 26px 0 34px -10px rgba(255,31,61,.95)}
+.sos-edges::after{right:0;border-right-width:8px;box-shadow:inset -26px 0 34px -10px rgba(255,31,61,.95)}
+@keyframes sosPulse{
+  0%{border-color:#ff1f3d;box-shadow:inset 26px 0 34px -10px rgba(255,31,61,.95)}
+  100%{border-color:#7a0014;box-shadow:inset 6px 0 10px -6px rgba(122,0,20,.35)}
+}
+.sos-edges::after{animation-name:sosPulseR}
+@keyframes sosPulseR{
+  0%{border-color:#ff1f3d;box-shadow:inset -26px 0 34px -10px rgba(255,31,61,.95)}
+  100%{border-color:#7a0014;box-shadow:inset -6px 0 10px -6px rgba(122,0,20,.35)}
+}
+.sos-banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99991;display:none;
+  max-width:min(720px,94vw);background:#fff;border:2px solid #ff1f3d;border-radius:16px;padding:12px 16px;
+  box-shadow:0 10px 40px rgba(255,31,61,.35);font-family:inherit;color:#2b1d2f}
+.sos-banner.on{display:block}
+.sos-banner b{color:#d0021b}
+.sos-banner .sos-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sos-banner button{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+.sos-banner .sos-ack{background:#d0021b;color:#fff}
+.sos-banner .sos-view{background:#f1ecfb;color:#4b3a8f}
+.sos-banner .sos-sound{background:#fff3cd;color:#7a5200;display:none}
+.sos-banner .sos-sound.on{display:inline-block}
+.alert-item.alert-urgent{border-left:5px solid #ff1f3d}
+.alert-item .ack-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;
+  background:#e3f6ea;color:#1b6b3a}
+.alert-item .ack-tag.pending{background:#ffe3e6;color:#b00020}
+@media (prefers-reduced-motion:reduce){.sos-edges::before,.sos-edges::after{animation-duration:2s}}

@@ -1,0 +1,484 @@
+/* =====================================================================
+   HÂN — CHẾ ĐỘ TỐI · INDIE COZY (Đợt 2)
+   Luôn nạp SAU app.css. Nền than dịu, chữ trắng ngà, nhấn xanh rêu.
+   theme-cyberpunk dùng chung lớp tương phản này (giữ class cũ để app.js không lỗi).
+   ===================================================================== */
+
+/* ---- Bảng màu tối (ghi đè biến của app.css) ---- */
+body.theme-dark,
+body.theme-cyberpunk{
+  --bg:#18181b;
+  --surface:#222226;
+  --surface-2:#2a2a2f;
+  --card:#222226;
+  --text:#f4f4f5;
+  --muted:#a1a1aa;
+  --border:rgba(255,255,255,.08);
+  --bot:#26262b;
+  --primary:#7fa88c;
+  --primary2:#6a957a;
+  --user:#4d7c5f;
+  --accent-soft:rgba(127,168,140,.14);
+  --avatar-bg:#4d7c5f;
+  --app-bg:transparent;
+  --top-bg:rgba(24,24,27,.94);
+  --composer-bg:#222226;
+  --shadow:none;
+  background:var(--bg) !important;
+}
+
+body.theme-dark,
+body.theme-cyberpunk{
+  color-scheme:dark;
+}
+
+/* ---- Nền / card / modal dùng màu sáng cố định ở các stylesheet cũ ---- */
+body.theme-dark .modal-card,
+body.theme-cyberpunk .modal-card,
+body.theme-dark .history-panel,
+body.theme-cyberpunk .history-panel,
+body.theme-dark .account-menu,
+body.theme-cyberpunk .account-menu,
+body.theme-dark .admin-card,
+body.theme-cyberpunk .admin-card,
+body.theme-dark .help-card,
+body.theme-cyberpunk .help-card,
+body.theme-dark .profile-card,
+body.theme-cyberpunk .profile-card{
+  background:var(--card) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+
+body.theme-dark .welcome-card,
+body.theme-cyberpunk .welcome-card,
+body.theme-dark .message.bot,
+body.theme-cyberpunk .message.bot,
+body.theme-dark .composer,
+body.theme-cyberpunk .composer,
+body.theme-dark .theme-option,
+body.theme-cyberpunk .theme-option,
+body.theme-dark .notification-row,
+body.theme-cyberpunk .notification-row,
+body.theme-dark .custom-notification-box,
+body.theme-cyberpunk .custom-notification-box,
+body.theme-dark .notification-row,
+body.theme-cyberpunk .notification-row,
+body.theme-dark .skin-master-row,
+body.theme-cyberpunk .skin-master-row,
+body.theme-dark .skin-row,
+body.theme-cyberpunk .skin-row,
+body.theme-dark .addressing-mode-card,
+body.theme-cyberpunk .addressing-mode-card,
+body.theme-dark .addressing-preview,
+body.theme-cyberpunk .addressing-preview,
+body.theme-dark .admin-row,
+body.theme-cyberpunk .admin-row,
+body.theme-dark .help-section,
+body.theme-cyberpunk .help-section,
+body.theme-dark .info-card,
+body.theme-cyberpunk .info-card{
+  background:rgba(255,255,255,.045) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+
+/* ---- Text global: chống chữ đen còn sót lại ---- */
+body.theme-dark .modal-head h2,
+body.theme-cyberpunk .modal-head h2,
+body.theme-dark .section-label,
+body.theme-cyberpunk .section-label,
+body.theme-dark .settings-section,
+body.theme-cyberpunk .settings-section,
+body.theme-dark .settings-section strong,
+body.theme-cyberpunk .settings-section strong,
+body.theme-dark .settings-section b,
+body.theme-cyberpunk .settings-section b,
+body.theme-dark .han-layer-card strong,
+body.theme-cyberpunk .han-layer-card strong,
+body.theme-dark .persona-card-copy b,
+body.theme-cyberpunk .persona-card-copy b,
+body.theme-dark .persona-card-copy strong,
+body.theme-cyberpunk .persona-card-copy strong,
+body.theme-dark .persona-detail-title,
+body.theme-cyberpunk .persona-detail-title,
+body.theme-dark .persona-detail-example b,
+body.theme-cyberpunk .persona-detail-example b,
+body.theme-dark .persona-empty-state strong,
+body.theme-cyberpunk .persona-empty-state strong,
+body.theme-dark .theme-option strong,
+body.theme-cyberpunk .theme-option strong,
+body.theme-dark .theme-option small,
+body.theme-cyberpunk .theme-option small,
+body.theme-dark .project-copy,
+body.theme-cyberpunk .project-copy,
+body.theme-dark .notification-copy strong,
+body.theme-cyberpunk .notification-copy strong,
+body.theme-dark .notification-copy small,
+body.theme-cyberpunk .notification-copy small,
+body.theme-dark .notification-note,
+body.theme-cyberpunk .notification-note,
+body.theme-dark .display-setting-copy strong,
+body.theme-cyberpunk .display-setting-copy strong,
+body.theme-dark .display-setting-copy small,
+body.theme-cyberpunk .display-setting-copy small,
+body.theme-dark .display-setting-status,
+body.theme-cyberpunk .display-setting-status,
+body.theme-dark .help-body,
+body.theme-cyberpunk .help-body,
+body.theme-dark .help-body h3,
+body.theme-cyberpunk .help-body h3,
+body.theme-dark .info-text,
+body.theme-cyberpunk .info-text,
+body.theme-dark .info-text h3,
+body.theme-cyberpunk .info-text h3,
+body.theme-dark .info-text p,
+body.theme-cyberpunk .info-text p,
+body.theme-dark .settings-footer,
+body.theme-cyberpunk .settings-footer,
+body.theme-dark .profile-field>span,
+body.theme-cyberpunk .profile-field>span,
+body.theme-dark .profile-field small,
+body.theme-cyberpunk .profile-field small,
+body.theme-dark .account-menu-head strong,
+body.theme-cyberpunk .account-menu-head strong,
+body.theme-dark .account-menu-head small,
+body.theme-cyberpunk .account-menu-head small,
+body.theme-dark .panel-head h2,
+body.theme-cyberpunk .panel-head h2,
+body.theme-dark .history-item strong,
+body.theme-cyberpunk .history-item strong,
+body.theme-dark .history-item span,
+body.theme-cyberpunk .history-item span,
+body.theme-dark .auth-panel,
+body.theme-cyberpunk .auth-panel,
+body.theme-dark .auth-panel h1,
+body.theme-cyberpunk .auth-panel h1,
+body.theme-dark .auth-panel p,
+body.theme-cyberpunk .auth-panel p,
+body.theme-dark .auth-note,
+body.theme-cyberpunk .auth-note,
+body.theme-dark .auth-tabs,
+body.theme-cyberpunk .auth-tabs{
+  color:var(--text) !important;
+}
+
+body.theme-dark small,
+body.theme-dark .muted,
+body.theme-dark .hint,
+body.theme-dark label,
+body.theme-cyberpunk small,
+body.theme-cyberpunk .muted,
+body.theme-cyberpunk .hint,
+body.theme-cyberpunk label{
+  color:var(--muted) !important;
+}
+
+/* Inline color trong index.html: ép về màu hệ thống trên nền tối. */
+body.theme-dark [style*="color:"],
+body.theme-cyberpunk [style*="color:"]{
+  color:var(--text) !important;
+}
+
+/* Một số trạng thái vẫn cần giữ sắc thái đặc biệt để nhận biết. */
+body.theme-dark .auth-status.err,
+body.theme-cyberpunk .auth-status.err,
+body.theme-dark .account-menu-item.danger,
+body.theme-cyberpunk .account-menu-item.danger,
+body.theme-dark .account-menu-item.danger b,
+body.theme-cyberpunk .account-menu-item.danger b,
+body.theme-dark .custom-delete:hover,
+body.theme-cyberpunk .custom-delete:hover{
+  color:#f0a29b !important;
+}
+body.theme-dark .auth-status.ok,
+body.theme-cyberpunk .auth-status.ok{
+  color:#8fc7a0 !important;
+}
+
+/* ---- Inputs / selects / textareas ---- */
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select,
+body.theme-dark .addressing-select,
+body.theme-dark .addressing-input,
+body.theme-dark .persona-search,
+body.theme-dark .auth-input,
+body.theme-dark .admin-input,
+body.theme-dark .admin-textarea,
+body.theme-dark .profile-username,
+body.theme-dark .time-input,
+body.theme-dark .shift-select,
+body.theme-dark #cameraCaptionInput,
+body.theme-cyberpunk input,
+body.theme-cyberpunk textarea,
+body.theme-cyberpunk select,
+body.theme-cyberpunk .addressing-select,
+body.theme-cyberpunk .addressing-input,
+body.theme-cyberpunk .persona-search,
+body.theme-cyberpunk .auth-input,
+body.theme-cyberpunk .admin-input,
+body.theme-cyberpunk .admin-textarea,
+body.theme-cyberpunk .profile-username,
+body.theme-cyberpunk .time-input,
+body.theme-cyberpunk .shift-select,
+body.theme-cyberpunk #cameraCaptionInput{
+  background:rgba(255,255,255,.055) !important;
+  color:var(--text) !important;
+  border-color:rgba(255,255,255,.14) !important;
+  caret-color:var(--text) !important;
+}
+
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder,
+body.theme-cyberpunk input::placeholder,
+body.theme-cyberpunk textarea::placeholder{
+  color:rgba(244,244,245,.42) !important;
+}
+
+body.theme-dark option,
+body.theme-cyberpunk option{
+  background:#222226 !important;
+  color:#f4f4f5 !important;
+}
+
+/* ---- Nút / chip ---- */
+body.theme-dark .theme-option,
+body.theme-dark .mini-btn,
+body.theme-dark .quick,
+body.theme-dark .ghost,
+body.theme-dark .icon-btn,
+body.theme-dark .mic-btn,
+body.theme-dark .close,
+body.theme-dark .auth-tab,
+body.theme-dark .account-avatar-btn,
+body.theme-cyberpunk .theme-option,
+body.theme-cyberpunk .mini-btn,
+body.theme-cyberpunk .quick,
+body.theme-cyberpunk .ghost,
+body.theme-cyberpunk .icon-btn,
+body.theme-cyberpunk .mic-btn,
+body.theme-cyberpunk .close,
+body.theme-cyberpunk .auth-tab,
+body.theme-cyberpunk .account-avatar-btn{
+  background:rgba(255,255,255,.055) !important;
+  color:var(--text) !important;
+  border-color:rgba(255,255,255,.12) !important;
+}
+
+body.theme-dark .theme-option:hover,
+body.theme-dark .mini-btn:hover,
+body.theme-dark .quick:hover,
+body.theme-dark .ghost:hover,
+body.theme-dark .icon-btn:hover,
+body.theme-cyberpunk .theme-option:hover,
+body.theme-cyberpunk .mini-btn:hover,
+body.theme-cyberpunk .quick:hover,
+body.theme-cyberpunk .ghost:hover,
+body.theme-cyberpunk .icon-btn:hover{
+  background:rgba(255,255,255,.09) !important;
+}
+
+body.theme-dark .theme-option.active,
+body.theme-dark .theme-option.is-active,
+body.theme-cyberpunk .theme-option.active,
+body.theme-cyberpunk .theme-option.is-active{
+  background:rgba(127,168,140,.16) !important;
+  border-color:rgba(127,168,140,.42) !important;
+}
+
+/* Nút chính vẫn sáng màu thương hiệu */
+body.theme-dark .primary,
+body.theme-dark .send,
+body.theme-dark .auth-submit,
+body.theme-cyberpunk .primary,
+body.theme-cyberpunk .send,
+body.theme-cyberpunk .auth-submit{
+  color:#fff !important;
+}
+
+/* ---- Specific Settings layer: dọn các màu hard-code từ inline style ---- */
+body.theme-dark #settingsModal .modal-head,
+body.theme-cyberpunk #settingsModal .modal-head{
+  background:#222226 !important;
+  border-bottom-color:rgba(255,255,255,.08) !important;
+}
+
+body.theme-dark #settingsModal .han-layer-card,
+body.theme-cyberpunk #settingsModal .han-layer-card,
+body.theme-dark #settingsModal .han-layer-card:nth-child(1),
+body.theme-cyberpunk #settingsModal .han-layer-card:nth-child(1),
+body.theme-dark #settingsModal .han-layer-card:nth-child(2),
+body.theme-cyberpunk #settingsModal .han-layer-card:nth-child(2),
+body.theme-dark #settingsModal .han-layer-card:nth-child(3),
+body.theme-cyberpunk #settingsModal .han-layer-card:nth-child(3),
+body.theme-dark #settingsModal .persona-detail,
+body.theme-cyberpunk #settingsModal .persona-detail,
+body.theme-dark #settingsModal .persona-empty-state,
+body.theme-cyberpunk #settingsModal .persona-empty-state{
+  background:rgba(255,255,255,.045) !important;
+  color:var(--text) !important;
+}
+
+body.theme-dark #settingsModal .han-layer-card strong,
+body.theme-cyberpunk #settingsModal .han-layer-card strong,
+body.theme-dark #settingsModal .persona-detail-title,
+body.theme-cyberpunk #settingsModal .persona-detail-title,
+body.theme-dark #settingsModal .persona-empty-state strong,
+body.theme-cyberpunk #settingsModal .persona-empty-state strong,
+body.theme-dark #settingsModal .addressing-mode-card strong,
+body.theme-cyberpunk #settingsModal .addressing-mode-card strong,
+body.theme-dark #settingsModal .theme-option strong,
+body.theme-cyberpunk #settingsModal .theme-option strong{
+  color:#f4f4f5 !important;
+}
+
+body.theme-dark #settingsModal .han-layer-card small,
+body.theme-cyberpunk #settingsModal .han-layer-card small,
+body.theme-dark #settingsModal .persona-detail-vibe,
+body.theme-cyberpunk #settingsModal .persona-detail-vibe,
+body.theme-dark #settingsModal .persona-detail-example,
+body.theme-cyberpunk #settingsModal .persona-detail-example,
+body.theme-dark #settingsModal .addressing-mode-card small,
+body.theme-cyberpunk #settingsModal .addressing-mode-card small,
+body.theme-dark #settingsModal .theme-option small,
+body.theme-cyberpunk #settingsModal .theme-option small,
+body.theme-dark #settingsModal .persona-empty-state small,
+body.theme-cyberpunk #settingsModal .persona-empty-state small{
+  color:#a1a1aa !important;
+}
+
+/* ---- Help / About / Relationship / SOS / Rating / Profile ---- */
+body.theme-dark .help-section summary,
+body.theme-cyberpunk .help-section summary,
+body.theme-dark .rule-important,
+body.theme-cyberpunk .rule-important,
+body.theme-dark .admin-status,
+body.theme-cyberpunk .admin-status,
+body.theme-dark .notice,
+body.theme-cyberpunk .notice,
+body.theme-dark .auth-status,
+body.theme-cyberpunk .auth-status,
+body.theme-dark .call111-guide-item,
+body.theme-cyberpunk .call111-guide-item,
+body.theme-dark .call111-desktop-note,
+body.theme-cyberpunk .call111-desktop-note,
+body.theme-dark .toast,
+body.theme-cyberpunk .toast{
+  color:var(--text) !important;
+}
+
+body.theme-dark .call111-guide-item small,
+body.theme-cyberpunk .call111-guide-item small,
+body.theme-dark .call111-desktop-note,
+body.theme-cyberpunk .call111-desktop-note{
+  color:#d4d4d8 !important;
+}
+
+body.theme-dark .help-body p,
+body.theme-cyberpunk .help-body p,
+body.theme-dark .notification-note,
+body.theme-cyberpunk .notification-note,
+body.theme-dark .skin-upload-note,
+body.theme-cyberpunk .skin-upload-note,
+body.theme-dark .skin-upload-count,
+body.theme-cyberpunk .skin-upload-count,
+body.theme-dark .skin-row-copy small,
+body.theme-cyberpunk .skin-row-copy small{
+  color:#a1a1aa !important;
+}
+
+/* ---- Header / chat / composer ---- */
+body.theme-dark .topbar,
+body.theme-cyberpunk .topbar,
+body.theme-dark .composer-wrap,
+body.theme-cyberpunk .composer-wrap{
+  border-color:rgba(255,255,255,.07) !important;
+}
+body.theme-dark .brand p,
+body.theme-cyberpunk .brand p,
+body.theme-dark .welcome-card p,
+body.theme-cyberpunk .welcome-card p,
+body.theme-dark .hint,
+body.theme-cyberpunk .hint{
+  color:#a1a1aa !important;
+}
+
+/* User bubble stays white text; bot bubble follows theme text. */
+body.theme-dark .message.bot,
+body.theme-cyberpunk .message.bot{
+  color:var(--text) !important;
+}
+body.theme-dark .message.user,
+body.theme-cyberpunk .message.user{
+  color:#fff !important;
+}
+
+/* ---- Live / camera overlays are intentionally white on video ---- */
+body.theme-dark .live-transcript,
+body.theme-cyberpunk .live-transcript,
+body.theme-dark #liveChatOverlay .live-chat-line,
+body.theme-cyberpunk #liveChatOverlay .live-chat-line,
+body.theme-dark .camera-placeholder,
+body.theme-cyberpunk .camera-placeholder{
+  color:#fff !important;
+}
+
+/* ---- Accessibility: focus ring luôn nhìn thấy trên nền tối ---- */
+body.theme-dark :focus-visible,
+body.theme-cyberpunk :focus-visible{
+  outline:2px solid #7fa88c !important;
+  outline-offset:2px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  body.theme-dark *,
+  body.theme-cyberpunk *{
+    scroll-behavior:auto !important;
+  }
+}
+
+
+/* ---- App Shell ở chế độ tối ---- */
+body.theme-dark .shell-nav,
+body.theme-cyberpunk .shell-nav{background:var(--surface) !important;border-color:var(--border) !important}
+body.theme-dark .shell-tab,
+body.theme-cyberpunk .shell-tab{color:var(--muted) !important}
+body.theme-dark .shell-tab:hover,
+body.theme-cyberpunk .shell-tab:hover{background:var(--surface-2) !important;color:var(--text) !important}
+body.theme-dark .shell-tab.is-active,
+body.theme-cyberpunk .shell-tab.is-active{color:var(--primary) !important}
+body.theme-dark .shell-card,
+body.theme-dark .shell-list,
+body.theme-cyberpunk .shell-card,
+body.theme-cyberpunk .shell-list{background:var(--surface) !important;border-color:var(--border) !important;color:var(--text) !important}
+body.theme-dark .shell-row,
+body.theme-cyberpunk .shell-row{color:var(--text) !important}
+body.theme-dark .shell-row small,
+body.theme-dark .shell-page-head p,
+body.theme-dark .shell-exp-note,
+body.theme-cyberpunk .shell-row small,
+body.theme-cyberpunk .shell-page-head p,
+body.theme-cyberpunk .shell-exp-note{color:var(--muted) !important}
+body.theme-dark .shell-row:hover,
+body.theme-cyberpunk .shell-row:hover{background:var(--surface-2) !important}
+body.theme-dark .shell-plan.is-pro,
+body.theme-cyberpunk .shell-plan.is-pro{background:rgba(194,124,78,.16) !important;color:#e2b48d !important}
+body.theme-dark .shell-btn.is-danger,
+body.theme-cyberpunk .shell-btn.is-danger{color:#f0a29b !important}
+
+/* ---- Đăng nhập ở chế độ tối ---- */
+body.theme-dark .auth-gate,
+body.theme-cyberpunk .auth-gate{background:var(--bg) !important}
+body.theme-dark .auth-card,
+body.theme-cyberpunk .auth-card{background:var(--surface) !important;border-color:var(--border) !important;box-shadow:none !important}
+body.theme-dark .auth-tabs,
+body.theme-cyberpunk .auth-tabs{background:var(--bg) !important}
+body.theme-dark .auth-tab.active,
+body.theme-cyberpunk .auth-tab.active{background:var(--surface-2) !important}
+
+/* ---- Bong bóng chat & thanh trên ---- */
+body.theme-dark .message.user,
+body.theme-cyberpunk .message.user{background:var(--user) !important}
+body.theme-dark .topbar,
+body.theme-cyberpunk .topbar{background:var(--top-bg) !important}

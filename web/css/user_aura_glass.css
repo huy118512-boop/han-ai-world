@@ -1,0 +1,222 @@
+/* =====================================================================
+   web/css/user_aura_glass.css — GIAO DIỆN NGƯỜI DÙNG GLASSMORPHISM + HÀO QUANG XANH
+   - Đồng bộ 100% phong cách kính mờ xanh đại dương & khung viền hào quang xanh xoay vòng
+   - Tự động áp dụng cho khung chat, sidebar, bong bóng tin nhắn, ô nhập liệu, modal & nút bấm
+   - Không xung đột với Admin Dashboard (.sov-shell / #adminModal)
+   - Tối ưu GPU (transform + opacity) -> mượt 60 FPS trên cả laptop & điện thoại
+   ===================================================================== */
+
+@property --han-rim-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes hanBlueRimSpin {
+  0%   { --han-rim-angle: 0deg; }
+  100% { --han-rim-angle: 360deg; }
+}
+
+@keyframes hanBlueGlowPulse {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.72);
+    box-shadow:
+      0 0 12px rgba(14, 165, 233, 0.36),
+      0 0 24px rgba(56, 189, 248, 0.18),
+      inset 0 0 8px rgba(125, 211, 252, 0.14);
+  }
+  50% {
+    border-color: rgba(125, 211, 252, 0.98);
+    box-shadow:
+      0 0 20px rgba(56, 189, 248, 0.72),
+      0 0 38px rgba(2, 132, 199, 0.42),
+      inset 0 0 14px rgba(186, 230, 253, 0.26);
+  }
+}
+
+@keyframes hanAuraFloat {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.32; }
+  50%  { transform: translate(55px, 38px) scale(1.18); opacity: 0.52; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.32; }
+}
+
+@keyframes hanShimmerSweep {
+  0%   { transform: translateX(-140%) skewX(-24deg); }
+  45%  { transform: translateX(240%) skewX(-24deg); }
+  100% { transform: translateX(240%) skewX(-24deg); }
+}
+
+@keyframes hanSparkleTwinkle {
+  0%, 100% { opacity: 0.22; }
+  50%      { opacity: 0.65; }
+}
+
+/* 1. Nền kính mờ xanh đại dương & hào quang thở cho trang người dùng */
+body:not(.admin-body) {
+  background: radial-gradient(circle at 12% 18%, #1e5f74 0%, #133b5c 48%, #0d2235 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;
+}
+
+body:not(.admin-body)::before,
+body:not(.admin-body)::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(78px);
+  pointer-events: none;
+  z-index: 0;
+}
+body:not(.admin-body)::before {
+  width: 360px; height: 360px;
+  background: #38bdf8;
+  top: -100px; left: -80px;
+  animation: hanAuraFloat 12s ease-in-out infinite;
+}
+body:not(.admin-body)::after {
+  width: 340px; height: 340px;
+  background: #2dd4bf;
+  bottom: -100px; right: -80px;
+  animation: hanAuraFloat 14s ease-in-out infinite reverse;
+}
+
+/* 2. Khung chính, Sidebar, Card, Modal người dùng có viền hào quang xanh xoay vòng */
+.han-glass-aura,
+.app-shell,
+.chat-shell,
+.main-card,
+.panel-card,
+.card:not(.sov-card),
+.modal-card:not(.admin-card) {
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.82)) padding-box,
+    conic-gradient(
+      from var(--han-rim-angle),
+      rgba(2, 132, 199, 0.35) 0%,
+      rgba(56, 189, 248, 0.95) 24%,
+      rgba(224, 242, 254, 0.98) 38%,
+      rgba(34, 211, 238, 0.88) 56%,
+      rgba(2, 132, 199, 0.30) 80%,
+      rgba(2, 132, 199, 0.35) 100%
+    ) border-box !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: hanBlueRimSpin 6.5s linear infinite;
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.20), 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+/* 3. Sidebar & Thanh Header người dùng */
+.sidebar:not(.v2-sidebar),
+.nav-sidebar,
+header.topbar,
+.chat-header {
+  background: rgba(12, 31, 48, 0.56) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(56, 189, 248, 0.52) !important;
+  box-shadow: 0 4px 22px rgba(14, 165, 233, 0.20);
+}
+
+/* 4. Ô nhập tin nhắn (Composer) phát sáng viền xanh khi gõ */
+.composer,
+.chat-input-wrap,
+.input-bar,
+#chatForm {
+  border: 1.5px solid rgba(56, 189, 248, 0.65) !important;
+  border-radius: 18px;
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.26), inset 0 0 8px rgba(125, 211, 252, 0.14);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.composer:focus-within,
+.chat-input-wrap:focus-within,
+.input-bar:focus-within,
+#chatForm:focus-within {
+  animation: hanBlueGlowPulse 2.8s ease-in-out infinite;
+}
+
+/* 5. Bong bóng tin nhắn AI & Người dùng */
+.msg.bot,
+.msg.ai,
+.message.assistant {
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.14);
+}
+.msg.user,
+.message.user {
+  border: 1px solid rgba(186, 230, 253, 0.72) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.34);
+}
+
+/* 6. Nút chính (Gửi, Đăng nhập, Mở Hân Academy...) quét ánh sáng lấp lánh */
+.han-blue-rim,
+button.primary,
+.btn-primary,
+#sendBtn {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(186, 230, 253, 0.82) !important;
+  background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+  color: #fff !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+}
+.han-blue-rim::after,
+button.primary::after,
+.btn-primary::after,
+#sendBtn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 45%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: hanShimmerSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after,
+  .han-glass-aura, .card, .modal-card, .han-blue-rim::after {
+    animation: none !important;
+  }
+}
+
+/* 7. V2.9: Lớp hạt sao lấp lánh toàn màn hình & tia sáng quét khi di chuột qua Card người dùng */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(2.5px 2.5px at 28% 72%, rgba(125, 211, 252, 0.92), transparent 60%),
+    radial-gradient(2px 2px at 48% 24%, rgba(253, 224, 71, 0.85), transparent 60%),
+    radial-gradient(2.5px 2.5px at 66% 58%, rgba(186, 230, 253, 0.9), transparent 60%),
+    radial-gradient(2px 2px at 84% 26%, rgba(45, 212, 191, 0.9), transparent 60%),
+    radial-gradient(2.5px 2.5px at 90% 80%, rgba(255, 255, 255, 0.88), transparent 60%),
+    radial-gradient(2px 2px at 20% 45%, rgba(56, 189, 248, 0.88), transparent 60%);
+  animation: hanSparkleTwinkle 4.2s ease-in-out infinite;
+}
+
+.han-glass-aura,
+.card:not(.sov-card),
+.panel-card {
+  position: relative;
+  overflow: hidden;
+}
+.han-glass-aura::after,
+.card:not(.sov-card)::after,
+.panel-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 42%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-24deg);
+  pointer-events: none;
+}
+.han-glass-aura:hover::after,
+.card:not(.sov-card):hover::after,
+.panel-card:hover::after {
+  animation: hanShimmerSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}

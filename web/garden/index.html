@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Vườn Tâm Hồn 2.0 · Hân AI</title>
+  <link rel="stylesheet" href="garden_v2.css?v=20261219v3">
+</head>
+<body class="garden-body">
+  <div id="gardenApp" class="garden-app">
+    <canvas id="gardenCanvas" class="garden-canvas" aria-label="Khu Vườn Tâm Hồn 2.5D"></canvas>
+
+    <!-- Cụm 1: Góc trên trái -->
+    <header class="g-hud-tl">
+      <a href="../../index.html" class="g-pill-btn g-back-btn" id="gardenBackBtn" title="Về với Hân AI">← Hân AI</a>
+      <div class="g-stat-pill">
+        <span id="gClockBadge">🕒 --:--</span>
+        <span class="g-sep">·</span>
+        <span id="gWaterBadge">💧 0</span>
+        <span class="g-sep">·</span>
+        <span id="gSunBadge">☀️ 0</span>
+        <span class="g-sep">·</span>
+        <span id="gXuBadge">💰 0</span>
+      </div>
+    </header>
+
+    <!-- Cụm 2: Góc trên phải -->
+    <div class="g-hud-tr">
+      <button type="button" class="g-pill-btn g-mood-trigger" id="gMoodOpenBtn" title="Check-in tâm trạng 1 chạm">
+        <span id="gMoodIcon">🌤️</span>
+        <span id="gMoodText">Ổn định</span>
+      </button>
+      <button type="button" class="g-icon-btn" id="gAudioBtn" title="Bật/Tắt âm thanh & Lofi">🔊</button>
+      <button type="button" class="g-icon-btn" id="gPerfBtn" title="Cài đặt hiệu năng & Giảm hiệu ứng">⚙️</button>
+    </div>
+
+    <!-- Banner thăm vườn bạn bè (chỉ hiện khi đang sang nhà bạn) -->
+    <div class="g-visit-banner" id="gVisitBanner" hidden>
+      <span id="gVisitLabel">🌿 Đang thăm vườn của @ban</span>
+      <div class="g-visit-acts">
+        <button type="button" class="g-chip is-on" id="gVisitWaterBtn">💧 Tưới hộ (Miễn phí)</button>
+        <button type="button" class="g-chip" id="gVisitCardBtn">💌 Treo thiệp chúc</button>
+        <button type="button" class="g-chip" id="gVisitBackBtn">🏠 Về vườn mình</button>
+      </div>
+    </div>
+
+    <!-- Vòng thao tác nổi khi chạm vào cây/hoa -->
+    <div class="g-plant-popover" id="gPlantPopover" hidden>
+      <div class="g-pop-title" id="gPopTitle">Cây</div>
+      <div class="g-pop-sub" id="gPopSub">Cấp 1/5</div>
+      <div class="g-pop-bar"><i id="gPopBarFill" style="width:0%"></i></div>
+      <div class="g-pop-actions">
+        <button type="button" class="g-act-btn" id="gActWater">💧 Tưới</button>
+        <button type="button" class="g-act-btn" id="gActSun">☀️ Bón</button>
+        <button type="button" class="g-act-btn" id="gActPrune">✂️ Tỉa</button>
+        <button type="button" class="g-act-btn g-harvest-btn" id="gActHarvest" hidden>🧺 Thu hoạch</button>
+        <button type="button" class="g-act-btn g-city-btn" id="gActToCity" hidden>☕ Gửi TP 2D</button>
+      </div>
+    </div>
+
+    <!-- Thanh Dock kính mờ 5 nút ở cạnh dưới -->
+    <nav class="g-dock" aria-label="Thanh công cụ Vườn Tâm Hồn">
+      <button type="button" class="g-dock-btn" data-g-tab="plant"><span>🌱</span><b>Trồng</b></button>
+      <button type="button" class="g-dock-btn" data-g-tab="release"><span>✨</span><b>Giải tỏa</b></button>
+      <button type="button" class="g-dock-btn" data-g-tab="scene"><span>🏞️</span><b>Cảnh & Đồ</b></button>
+      <button type="button" class="g-dock-btn" data-g-tab="social"><span>🤝</span><b>Bạn bè</b></button>
+      <button type="button" class="g-dock-btn" data-g-tab="codex"><span>📖</span><b>Sổ tay</b></button>
+    </nav>
+
+    <!-- Bottom-sheet / Modal nội dung -->
+    <aside class="g-sheet" id="gSheet" hidden>
+      <div class="g-sheet-head">
+        <h2 id="gSheetTitle">Tiêu đề</h2>
+        <button type="button" class="g-icon-btn" id="gSheetClose">✕</button>
+      </div>
+      <div class="g-sheet-body" id="gSheetBody"></div>
+    </aside>
+
+    <!-- Lớp hướng dẫn 3 bước nhẹ nhàng lần đầu -->
+    <div class="g-onboarding" id="gOnboarding" hidden>
+      <div class="g-onboard-card">
+        <div class="g-onboard-step" id="gOnboardStep">Bước 1/3</div>
+        <h3 id="gOnboardTitle">Chào mừng tới Vườn Tâm Hồn</h3>
+        <p id="gOnboardDesc">Chọn tâm trạng hôm nay để bầu trời và khu vườn phản chiếu cảm xúc của bạn.</p>
+        <div class="g-onboard-actions">
+          <button type="button" class="g-btn-ghost" id="gOnboardSkip">Bỏ qua</button>
+          <button type="button" class="g-btn-primary" id="gOnboardNext">Tiếp theo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="g-toast" id="gToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="garden_core.js?v=20261219v3"></script>
+  <script src="garden_audio.js?v=20261219v3"></script>
+  <script src="garden_render.js?v=20261219v3"></script>
+  <script src="garden_social.js?v=20261219v3"></script>
+  <script src="garden_ui.js?v=20261219v3"></script>
+</body>
+</html>

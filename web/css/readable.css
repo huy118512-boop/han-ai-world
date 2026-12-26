@@ -1,0 +1,82 @@
+/* readable.css — chữ lớn + font nét chuẩn để giám khảo đứng xa vẫn đọc rõ.
+   Đổi độ lớn chỉ ở --fs-scale (1.25 / 1.35 / 1.5). Nạp SAU cùng các CSS khác. */
+:root{
+  --fs-scale:1.35;
+  --muted:#4b5060;
+}
+html{font-size:max(14px,calc(16px*var(--fs-scale,1.35)))} /* các cỡ chữ dùng rem trong index.html cũng lớn theo */
+html,body,button,input,textarea,select{
+  font-family:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
+}
+body{
+  font-size:16px; /* giữ nền px cho phần còn lại, rem đã scale ở html */
+  font-weight:500;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+/* Khung chat: to nhất để đọc từ xa */
+.message{font-size:max(14px,calc(15px*var(--fs-scale,1.35))) !important;line-height:1.6;max-width:min(86%,760px)}
+.composer textarea{font-size:max(14px,calc(15px*var(--fs-scale,1.35)));line-height:1.45;max-height:160px}
+.composer textarea::placeholder{color:#6b7080}
+/* Chữ phụ / nhãn nhỏ không được nhạt */
+small,.muted{color:var(--muted)}
+b,strong{font-weight:700}
+
+/* ===== Trợ giúp · Thông tin dự án: dạng thẻ (Card) + icon + số then chốt ===== */
+.help-card{width:min(980px,100%)}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 6px}
+.stat-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,rgba(124,92,255,.10),rgba(223,95,144,.08));box-shadow:0 8px 24px rgba(42,35,80,.08)}
+.stat-icon{width:calc(44px*var(--fs-scale));height:calc(44px*var(--fs-scale));display:grid;place-items:center;border-radius:14px;background:rgba(124,92,255,.14);font-size:max(14px,calc(22px*var(--fs-scale,1.35)))}
+.stat-card .key-num{font-size:max(14px,calc(24px*var(--fs-scale,1.35)));font-weight:900;line-height:1.1;color:var(--primary);letter-spacing:-.01em}
+.stat-card span:last-child{font-size:max(14px,calc(11px*var(--fs-scale,1.35)));font-weight:600;color:var(--muted);line-height:1.4}
+.key-num{font-weight:900;color:var(--primary)}
+.help-body.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;padding:2px 14px 14px}
+.info-card{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:0 4px 14px rgba(42,35,80,.05)}
+.info-icon{flex:none;width:calc(38px*var(--fs-scale));height:calc(38px*var(--fs-scale));display:grid;place-items:center;border-radius:12px;background:rgba(124,92,255,.12);font-size:max(14px,calc(19px*var(--fs-scale,1.35)))}
+.info-icon .num{font-weight:900;color:var(--primary);font-size:max(14px,calc(15px*var(--fs-scale,1.35)))}
+.info-text{min-width:0}
+.info-card h3{margin:0 0 4px;font-size:max(14px,calc(13px*var(--fs-scale,1.35)));color:var(--text);line-height:1.35}
+.info-card p{margin:0;font-size:max(14px,calc(11.5px*var(--fs-scale,1.35)));line-height:1.55;color:var(--muted)}
+.info-card b{color:var(--text)}
+.help-body.cards .rule-important{grid-column:1/-1;font-size:max(14px,calc(11.5px*var(--fs-scale,1.35)))}
+
+/* ===== Infographic sơ đồ khối ===== */
+.infographic{padding:14px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,rgba(124,92,255,.07),rgba(223,95,144,.05))}
+.info-title{font-weight:800;font-size:max(14px,calc(13px*var(--fs-scale,1.35)));color:var(--text);margin:0 0 12px}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow-node{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:14px 8px;border:1.5px solid rgba(124,92,255,.28);border-radius:16px;background:var(--card);box-shadow:0 6px 18px rgba(42,35,80,.07)}
+.flow-node b{font-size:max(14px,calc(12px*var(--fs-scale,1.35)));color:var(--text);line-height:1.3}
+.flow-node small{font-size:max(14px,calc(10px*var(--fs-scale,1.35)));color:var(--muted);line-height:1.4;font-weight:600}
+.fn-icon{font-size:max(14px,calc(24px*var(--fs-scale,1.35)));line-height:1}
+.fn-step{position:absolute;top:-10px;left:-8px;width:calc(22px*var(--fs-scale));height:calc(22px*var(--fs-scale));display:grid;place-items:center;border-radius:50%;background:var(--primary);color:#fff;font-weight:900;font-size:max(14px,calc(11px*var(--fs-scale,1.35)))}
+.flow-arrow{flex:0 0 calc(26px*var(--fs-scale));align-self:center;height:calc(26px*var(--fs-scale));position:relative}
+.flow-arrow:after{content:"";position:absolute;left:50%;top:50%;width:calc(9px*var(--fs-scale));height:calc(9px*var(--fs-scale));border-top:3px solid var(--primary);border-right:3px solid var(--primary);transform:translate(-65%,-50%) rotate(45deg);border-radius:2px}
+.fn-safe{border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.08)}
+.fn-brain{flex:1.7 1 0;border-color:rgba(124,92,255,.55);background:rgba(124,92,255,.08)}
+.fn-out{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.08)}
+.fn-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%;margin-top:4px}
+.fn-chips span{padding:5px 4px;border-radius:9px;background:var(--card);border:1px solid var(--border);font-size:max(14px,calc(10px*var(--fs-scale,1.35)));font-weight:700;color:var(--text)}
+.ladder .lv1{background:rgba(34,197,94,.09);border-color:rgba(34,197,94,.5)}
+.ladder .lv2{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.55)}
+.ladder .lv3{background:rgba(249,115,22,.10);border-color:rgba(249,115,22,.55)}
+.ladder .lv4{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.5)}
+@media (max-width:760px){
+  .flow{flex-direction:column}
+  .flow-arrow{flex:0 0 calc(24px*var(--fs-scale));width:100%}
+  .flow-arrow:after{transform:translate(-50%,-70%) rotate(135deg)}
+  .fn-brain{flex:1 1 auto}
+}
+/* ===== Thẻ số liệu nổi bật ở Trang chào mừng & Trang chủ ===== */
+.stat-cards-landing{margin:16px 0 0;max-width:700px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat-cards-landing .stat-card{padding:10px 8px;gap:4px;border-radius:16px}
+.stat-cards-landing .stat-icon{width:calc(34px*var(--fs-scale));height:calc(34px*var(--fs-scale));font-size:calc(17px*var(--fs-scale))}
+.stat-cards-landing .key-num{font-size:max(18px,calc(19px*var(--fs-scale)))}
+.stat-cards-home{margin:16px 0 4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){
+  .stat-cards-landing,.stat-cards-home{grid-template-columns:1fr}
+  .stat-cards-landing .stat-card,.stat-cards-home .stat-card{flex-direction:row;text-align:left;justify-content:flex-start;gap:10px}
+}
+/* Trang chào mừng: cho cuộn khi chữ to làm nội dung cao hơn màn hình */
+.landing{overflow-y:auto;align-items:safe center}
+.home-panel{overflow-y:auto}

@@ -1,0 +1,102 @@
+/* Messenger của Hân (kiểu Messenger của Meta): CSS độc lập, mọi luật bắt đầu bằng #hm / .hm-* nên không đụng giao diện cũ */
+#hm{--bg:#fffdf9;--card:#f7f3ec;--ink:#2b3a31;--mut:#7b867f;--moss:#4d7c5f;--chip:#2b3a3112;--chip2:#2b3a3122;--line:#2b3a3118;--hov:#2b3a3109;--act:#4d7c5f26;--bubble:#ece7dd;--field:#2b3a310e;position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#000a;color:var(--ink);font:14px 'Be Vietnam Pro',system-ui,sans-serif} /* mặc định giao diện SÁNG (kem ấm) khớp app; JS gắn data-tone=dark khi app ở chế độ tối */
+#hm[data-tone=dark]{--bg:#18181b;--card:#222226;--ink:#f4f4f5;--mut:#a1a1aa;--chip:#ffffff14;--chip2:#ffffff22;--line:#ffffff12;--hov:#ffffff0d;--act:#4d7c5f40;--bubble:#2f2f35;--field:#ffffff12} /* bảng màu tối */
+#hm.hm-docked{position:absolute;z-index:30;background:var(--bg)} /* gắn trong vùng nội dung: chỉ phủ phần bên phải thanh điều hướng, không che các chức năng khác */
+#hm.hm-docked .hm-win{width:100%;height:100%;border-radius:0;box-shadow:none} /* tràn đầy vùng nội dung như tab thường */
+#hm[hidden],#hm [hidden],#hm-call[hidden]{display:none!important} /* thuộc tính hidden luôn thắng display:flex */
+#hm *{box-sizing:border-box} /* tính padding vào kích thước */
+#hm button,#hm input{font:inherit;color:inherit;border:0;border-radius:999px;padding:8px 14px;background:var(--chip);outline:0} /* nút và ô nhập dạng viên thuốc như Messenger */
+#hm button{cursor:pointer;transition:background .15s} /* con trỏ tay + hiệu ứng mượt */
+#hm button:hover{background:var(--chip2)} /* rê chuột sáng lên */
+#hm button.on,#hm .go{background:var(--moss);color:#fff} /* tab đang chọn và nút chính màu rêu */
+#hm .go:hover{background:#5a8e6e} /* nút chính sáng hơn khi rê */
+.hm-win{display:grid;grid-template-columns:340px 1fr;width:min(1040px,96vw);height:min(700px,92dvh);background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0004} /* cửa sổ 2 cột: danh sách 340px, khung chat phần còn lại */
+.hm-side,.hm-main{display:flex;flex-direction:column;min-width:0;min-height:0} /* mỗi cột xếp dọc, cho phép co để cuộn */
+.hm-side{background:var(--card);border-right:1px solid var(--line)} /* cột trái nền sáng hơn + đường kẻ mảnh */
+.hm-bar{display:flex;gap:6px;align-items:center;padding:10px 12px;flex-wrap:wrap} /* thanh ngang chứa nút/tiêu đề */
+.hm-bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* tiêu đề dài thì cắt bằng ... */
+.hm-head{font-size:22px;font-weight:800} /* chữ "Đoạn chat" to đậm như Messenger */
+#hm .hm-round{width:36px;height:36px;padding:0;display:grid;place-items:center;font-size:16px} /* nút tròn nhỏ (đóng, quay lại, gọi, ảnh) */
+#hm .hm-search{width:calc(100% - 24px);margin:0 12px 6px;background:var(--chip)} /* ô tìm kiếm cuộc trò chuyện */
+.hm-tabs{padding:4px 12px 8px;flex-wrap:nowrap;overflow-x:auto} /* hàng tab lướt ngang được trên màn hình hẹp */
+#hm .hm-tabs button{padding:6px 14px;font-weight:600;white-space:nowrap} /* tab dạng chip */
+.hm-list,.hm-log{flex:1;overflow:auto;padding:6px} /* danh sách và nhật ký chat tự cuộn */
+.hm-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff} /* ảnh đại diện chữ cái đầu */
+.hm-av.sm{width:40px;height:40px;font-size:16px} /* avatar nhỏ ở thanh tiêu đề chat */
+#hm .hm-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;margin-bottom:2px;border-radius:12px;background:transparent} /* mỗi cuộc trò chuyện: avatar + tên + tin cuối */
+#hm .hm-row:hover{background:var(--hov)} /* rê chuột */
+#hm .hm-row.on{background:var(--act)} /* chat đang mở được tô rêu nhạt */
+.hm-row-main{flex:1;min-width:0} /* phần chữ giãn hết chỗ */
+.hm-row-main strong,.hm-row-main small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* tên và tin cuối cắt bằng ... */
+.hm-row small{color:var(--mut);font-size:12.5px} /* chữ phụ mờ */
+.hm-row-time{flex:none;align-self:flex-start;margin-top:6px} /* giờ của tin cuối nằm bên phải */
+.hm-peer{display:flex;align-items:center;gap:10px;min-width:0;flex:1} /* khối avatar + tên + trạng thái trên đầu khung chat */
+.hm-peer div{min-width:0} /* cho phép cắt chữ */
+.hm-peer strong,.hm-peer small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* tên và dòng phụ */
+.hm-peer small{color:var(--mut);font-size:12px} /* dòng phụ mờ */
+.hm-main>.hm-bar{border-bottom:1px solid var(--line)} /* đường kẻ dưới tiêu đề chat */
+.hm-log{display:flex;flex-direction:column;gap:2px;padding:12px 14px} /* tin nhắn xếp dọc, sát nhau như Messenger */
+.hm-sec{margin:12px 10px 4px;color:var(--mut);font-size:12px;font-weight:700} /* tiêu đề nhóm "Bạn bè" trong danh sách */
+.hm-empty{margin:auto;color:var(--mut);text-align:center} /* dòng gợi ý khi chưa mở chat */
+.hm-time{align-self:center;color:var(--mut);font-size:11.5px;margin:10px 0 4px} /* mốc giờ ở giữa khi cách nhau lâu */
+.hm-who{align-self:flex-start;color:var(--mut);font-size:11.5px;margin:6px 0 1px 12px} /* tên người gửi trong nhóm */
+.hm-msg{max-width:72%;align-self:flex-start;background:var(--bubble);padding:8px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4} /* bong bóng tin của người khác bên trái */
+.hm-msg.me{align-self:flex-end;background:var(--moss);color:#fff} /* tin của mình bên phải, màu rêu */
+.hm-msg.cont{border-top-left-radius:5px} /* tin nối tiếp của người khác: góc trên trái vuông bớt */
+.hm-msg.cont-next{border-bottom-left-radius:5px} /* tin liền trước của chuỗi: góc dưới trái vuông bớt */
+.hm-msg.me.cont{border-top-left-radius:18px;border-top-right-radius:5px} /* tin mình nối tiếp: vuông góc trên phải */
+.hm-msg.me.cont-next{border-bottom-left-radius:18px;border-bottom-right-radius:5px} /* tin mình liền trước: vuông góc dưới phải */
+.hm-msg.img{background:transparent;padding:0} /* tin ảnh không cần nền bong bóng */
+.hm-msg img{display:block;max-width:260px;max-height:260px;border-radius:16px;cursor:zoom-in} /* ảnh trong chat có giới hạn kích thước, con trỏ kính lúp */
+.hm-callcard{display:flex;flex-direction:column;gap:6px;min-width:190px} /* thẻ cuộc gọi */
+.hm-callcard small{opacity:.75;font-size:12px} /* dòng "ai đã bắt đầu cuộc gọi" */
+#hm form.hm-bar{flex-wrap:nowrap;border-top:1px solid var(--line)} /* thanh nhập tin không rớt dòng */
+#hm form .hm-in{flex:1;min-width:0;background:var(--field);padding:10px 16px} /* ô nhập dạng viên thuốc giãn hết chỗ */
+.hm-pick{padding:10px 12px;overflow:auto;max-height:60%} /* khung tạo nhóm cuộn được */
+.hm-pick label{display:block;padding:4px 0} /* mỗi bạn bè một dòng checkbox */
+.hm-pick input:not([type=checkbox]){width:100%;margin-bottom:8px} /* ô nhập trong form nhóm rộng đủ */
+#hm .hm-back{display:none} /* nút quay lại chỉ hiện trên điện thoại (cần #hm để thắng .hm-round) */
+.hm-zoom{position:fixed;inset:0;z-index:9200;background:#000e;display:grid;place-items:center;cursor:zoom-out} /* lớp phủ phóng to ảnh, bấm để đóng */
+.hm-zoom img{max-width:96vw;max-height:96dvh} /* ảnh phóng to vừa màn hình */
+#hm-call{position:fixed;right:12px;bottom:12px;z-index:9100;width:min(480px,94vw);height:min(420px,70dvh);display:flex;flex-direction:column;background:#222226;color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #0008} /* cửa sổ cuộc gọi nổi ở góc phải dưới */
+#hm-call.mini{height:46px} /* thu gọn chỉ còn thanh nút */
+#hm-call div{display:flex;gap:8px;padding:8px;justify-content:flex-end} /* thanh nút của cuộc gọi */
+#hm-call button{border:0;border-radius:999px;padding:6px 12px;background:#ffffff1f;color:#fff;cursor:pointer;font:inherit} /* nút trong cửa sổ gọi (nằm ngoài #hm nên cần style riêng) */
+#hm-call iframe{flex:1;border:0} /* khung Jitsi chiếm phần còn lại */
+@media(max-width:700px){ /* điện thoại */
+.hm-win{grid-template-columns:1fr;width:100vw;height:100dvh;border-radius:0} /* một cột, full màn hình */
+.hm-main,.hm-win.chat .hm-side{display:none} /* mặc định ẩn khung chat; khi đang chat thì ẩn danh sách */
+.hm-win.chat .hm-main{display:flex} /* đang chat thì hiện khung chat */
+#hm .hm-back{display:grid} /* hiện nút ‹ để quay lại danh sách */
+.hm-msg{max-width:84%} /* bong bóng rộng hơn trên màn hẹp */
+}
+.hm-calls{display:flex;gap:6px} /* hai nút gọi thoại + video đứng cạnh nhau */
+#hm button.on,#hm .go{color:#fff} /* chữ trắng trên nền rêu cả ở giao diện sáng */
+#hm .hm-person{cursor:default} /* hàng người không phải nút bấm cả hàng */
+.hm-act{flex:none;display:flex;gap:6px} /* cụm nút bên phải hàng người */
+#hm .hm-act button{padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap} /* nút nhỏ gọn: Kết bạn, Chấp nhận... */
+#hmNavBtn{position:relative} /* làm mốc để đặt huy hiệu +N */
+#hmNavBtn .hm-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;pointer-events:none} /* huy hiệu đỏ +1, +2… ở góc biểu tượng Tin nhắn */
+.hm-row-side{flex:none;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:5px} /* cột phải: giờ + huy hiệu */
+.hm-pill{min-width:22px;padding:1px 7px;border-radius:999px;background:#e5484d;color:#fff;font-size:11.5px;font-weight:700;text-align:center} /* huy hiệu +N trong danh sách */
+#hm .hm-row.unread strong{font-weight:800} /* chat có tin chưa đọc: tên đậm hơn */
+#hm .hm-row.unread small{color:var(--ink)} /* tin cuối rõ hơn khi chưa đọc */
+#hm .hm-act .hm-round{padding:0} /* nút ⚙️ tròn không bị padding của nút nhỏ làm méo */
+.hm-panel{flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px} /* khung thư / quyền riêng tư ở cột phải */
+.hm-panel a{color:var(--moss);font-weight:600} /* link tệp đính kèm */
+.hm-meta{color:var(--mut);font-size:13px;margin:0} /* dòng phụ mờ */
+.hm-letter-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;background:var(--bubble);padding:14px 16px;border-radius:14px} /* nội dung thư */
+#hm select,#hm textarea{font:inherit;color:inherit;background:var(--field);border:0;border-radius:12px;padding:10px 14px;width:100%;outline:0} /* ô chọn người nhận + soạn thư */
+#hm textarea{min-height:160px;resize:vertical} /* soạn thư kéo giãn được */
+.hm-switch{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--hov);cursor:pointer;line-height:1.4} /* mỗi quyền riêng tư là một công tắc */
+#hm .hm-switch input{flex:none;width:18px;height:18px;padding:0;accent-color:var(--moss)} /* ô tích dạng gọn */
+.hm-sub{padding:2px 12px 8px} /* hàng Thư đến / Đã gửi / Viết thư */
+#hm .hm-sub button{padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap} /* nút nhỏ gọn */
+#hm .hm-head{font-size:20px} /* tiêu đề nhỏ lại một chút để đủ chỗ cho nút ＋ Bạn */
+.hm-add{margin:6px 12px 10px;padding:12px;border-radius:14px;background:var(--act);display:flex;flex-direction:column;gap:8px} /* thẻ Thêm bạn mới nổi bật */
+.hm-add small{color:var(--mut);font-size:12px;line-height:1.4} /* dòng giải thích */
+#hm .hm-add input{width:100%;background:var(--bg)} /* ô nhập nền sáng, nổi trên thẻ */
+.hm-pad{padding:0 12px;margin:0 0 6px;line-height:1.45} /* đoạn giải thích trong danh sách */
+#hm .hm-row.stack{flex-wrap:wrap} /* hàng bạn bè cho nút xuống dòng dưới tên */
+#hm .hm-row.stack .hm-act{flex-basis:100%;padding-left:60px} /* nút thẳng hàng với phần tên */
+#hm button.hm-outline{background:transparent;box-shadow:inset 0 0 0 1.5px var(--moss);color:var(--moss)} /* nút viền: khác nút đang chọn */

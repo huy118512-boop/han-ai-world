@@ -1,0 +1,37 @@
+/* Tab AI Giám sát: CSS chỉ tác động vùng #han-ai-monitor, không đổi giao diện quản trị cũ. */
+#han-ai-monitor{display:grid;gap:18px;min-width:0;max-width:100%;color:#28253f;overflow-wrap:anywhere} /* Cột co được để bảng dài không làm trang tràn ngang. */
+#han-ai-monitor *{box-sizing:border-box} /* Padding không cộng vượt chiều rộng thẻ. */
+.gs-card{background:#fff;border:1px solid #e8e6f0;border-radius:20px;padding:22px;min-width:0} /* Thẻ nền sáng giống tab Hệ thống. */
+.gs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap} /* Tiêu đề và nút xuống dòng khi hẹp. */
+.gs-eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;color:#928ba5;margin:0 0 6px} /* Nhãn khu vực nhỏ. */
+.gs-title{font-size:20px;font-weight:800;margin:0;line-height:1.3} /* Tiêu đề thẻ. */
+.gs-sub{font-size:12px;line-height:1.7;color:#827b94;margin:8px 0 0;max-width:760px} /* Mô tả phạm vi của thẻ. */
+.gs-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;background:#f0f0f5;color:#8c8799;white-space:nowrap} /* Nhãn trạng thái có chữ, không chỉ dựa vào màu. */
+.gs-pill.on{background:#eaf6f0;color:#258369}.gs-pill.off{background:#ffeded;color:#b75056}.gs-pill.warn{background:#fff4df;color:#9b6c2c} /* Bật, tắt, cảnh báo. */
+.gs-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block} /* Đèn nhỏ đi cùng chữ. */
+.gs-btn{font:inherit;font-size:12px;font-weight:700;color:#63557e;background:#fff;border:1px solid #e6e1ef;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:40px} /* Nút đủ lớn để bấm. */
+.gs-btn:hover{background:#f6f3fe;border-color:#cfc4ed}.gs-btn:focus-visible{outline:3px solid #c5b8f3;outline-offset:2px}.gs-btn:disabled{opacity:.5;cursor:not-allowed} /* Trạng thái rê chuột, bàn phím, vô hiệu. */
+.gs-btn.primary{background:#7b63d3;color:#fff;border-color:#7b63d3}.gs-btn.danger{color:#ad4c53;border-color:#edcfd2;background:#fff8f8} /* Nút chính và nút tắt. */
+.gs-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px} /* Hàng nút. */
+.gs-status{font-size:12px;line-height:1.7;color:#857c95;min-height:20px;margin-top:10px}.gs-status.error{color:#b14d54}.gs-status.success{color:#258369} /* Thông báo lỗi/thành công. */
+.gs-table-wrap{overflow:auto;border:1px solid #ece8f2;border-radius:12px;margin-top:14px;max-width:100%} /* Cuộn ngang chỉ nằm trong bảng. */
+.gs-table{width:100%;border-collapse:collapse;font-size:12px} /* Bảng gọn. */
+.gs-table th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#a297b0;background:#faf8fd;padding:10px 12px} /* Đầu cột. */
+.gs-table td{padding:10px 12px;border-top:1px solid #eeebf4;color:#6f6580;vertical-align:top} /* Ô dữ liệu. */
+.gs-key{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#8a7da0;white-space:normal} /* Tên trường dạng mã. */
+.gs-val{font-weight:700;color:#4d4561} /* Giá trị nổi bật hơn tên trường. */
+.gs-note{font-size:11px;line-height:1.7;color:#9a91a8;margin-top:10px} /* Ghi chú nhỏ. */
+.gs-warn{font-size:12px;line-height:1.7;color:#8f6523;background:#fff8e8;border:1px solid #f4e5c1;padding:10px 12px;border-radius:10px;margin-top:12px} /* Hộp cảnh báo cấu hình. */
+.gs-ask{width:100%;min-height:84px;font:inherit;font-size:13px;border:1px solid #e0daea;border-radius:12px;padding:12px;margin-top:14px;resize:vertical;color:#3b3350} /* Ô nhập câu hỏi. */
+.gs-answer{white-space:pre-wrap;line-height:1.75;font-size:13px;border:1px solid #e8e2ef;background:#fcfbfe;border-radius:12px;padding:16px;margin-top:14px;display:none} /* Câu trả lời giữ xuống dòng, ẩn tới khi có nội dung. */
+.gs-answer.show{display:block} /* Hiện khi có câu trả lời. */
+.gs-verify{margin-top:12px} /* Khoảng cách nhãn kiểm tra số. */
+@media(max-width:600px){.gs-card{padding:16px;border-radius:16px}.gs-title{font-size:18px}} /* Điện thoại: thẻ gọn hơn. */
+.gs-chatlog{display:grid;gap:10px;max-height:420px;overflow-y:auto;margin-top:14px;padding:4px} /* Khung chat cuộn khi dài. */
+.gs-msg{border-radius:14px;padding:12px 14px;max-width:92%;font-size:13px;line-height:1.7} /* Bong bóng tin nhắn. */
+.gs-msg-text{white-space:pre-wrap} /* Giữ xuống dòng của câu trả lời. */
+.gs-msg.user{justify-self:end;background:#efeafb;color:#3b3350} /* Câu hỏi của admin nằm bên phải. */
+.gs-msg.ai{justify-self:start;background:#fcfbfe;border:1px solid #e8e2ef;color:#3b3350} /* Câu trả lời của AI nằm bên trái. */
+.gs-msg.err{justify-self:start;background:#fff3f2;border:1px solid #edc9c7;color:#b14d54} /* Lỗi hiện đỏ trong khung chat. */
+.gs-bar{width:90px;height:8px;border-radius:99px;background:#efedf5;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px} /* Nền thanh tỷ lệ phân tải. */
+.gs-bar i{display:block;height:100%;background:#b19ae9;border-radius:99px} /* Phần đã dùng của thanh. */

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hân Academy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237c3aed'/%3E%3Cpath d='M9 8v16M23 8v16M9 16h14' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="giao_dien.css"></head><body>
+<canvas id="cv"></canvas>
+<div id="hud" class="bx"><b id="an"></b><div id="rk"></div><div id="hudStat"></div></div>
+<div id="ctl" class="bx"><button id="clkPill" title="Đồng hồ trong game">🕒 T2 06:50</button><button id="clkSpd" title="Tua nhanh thời gian (1× / 5× / 20× / 60×)">⏩ 1×</button><button id="clkPlus" title="Tua nhanh +1 giờ">+1h</button><button id="tCyc" title="Đổi thời gian: Tự động / Sáng / Chiều / Tối">🌗 Auto</button><select id="pf" aria-label="Đồ họa"><option value="lite">Lite</option><option value="auto">Auto</option><option value="high" selected>✨ HD</option></select><button id="mb" title="Bản đồ [M]">🗺 Map</button></div>
+<div id="pr" class="bx"></div><div id="tt" class="bx"></div>
+<div id="hint" class="bx">WASD di chuyển · [E] tương tác · [F] dùng · [M] bản đồ · [B] xây nhà</div>
+<div id="wm" aria-hidden="true"><div id="wmf" role="dialog" aria-label="Bản đồ Thế giới">
+<div id="wmh"><span>🗺 BẢN ĐỒ THẾ GIỚI · HÂN ACADEMY</span><button id="wmx" aria-label="Đóng bản đồ">✕</button></div>
+<div id="wmc"><canvas id="wmv"></canvas></div>
+<div id="wmi"><div id="wmt"><b id="wmn"></b><span id="wmb"></span><span id="wmp"></span></div><div id="wmd"></div><div id="wmr"></div><div id="wmk">PC: bấm thẳng vào khu đã mở · Mobile: chạm để xem, rồi bấm “Dịch chuyển” · [M] bật/tắt · [Esc] đóng</div><button id="wmg" disabled>Chọn một khu trên bản đồ</button></div>
+</div></div>
+<div id="mn" class="bx"></div><div id="rd" class="bx"></div><button id="fb">Dùng</button><button id="qb">Q</button>
+<div id="gar" class="bx" role="dialog" aria-label="Showroom & Gara Xe"></div>
+<div id="spd"><div class="sv"><span id="spdg" class="gear park">P</span><div><b id="spdv">0</b><span> km/h</span><div class="rpm"><i id="spdr"></i></div></div></div><div class="sigbar"><button id="bSigL" class="sigbtn" title="Xi-nhan Trái [Z]">◀</button><button id="bSigH" class="sigbtn hz" title="Đèn Khẩn cấp [V]">⚠</button><button id="bSigR" class="sigbtn" title="Xi-nhan Phải [X]">▶</button></div><div class="sm"><b id="spdn"></b><small id="spds">🛣️ Lái mượt</small></div><div class="sb"><button id="bGn" title="Hạ giới hạn số [-]">▼</button><button id="bGp" title="Tăng giới hạn số [+]">▲</button><button id="bM" title="Đổi kiểu lái A (Dễ) / B (Vô-lăng) [C]">🎮 A</button><button id="bL" title="Đèn pha [L]">💡</button><button id="bH" title="Còi / Nẹt pô [H]">🔥</button><button id="bD" title="Drift [Space]">💨</button><button id="bE" title="Xuống xe [E]">🚪</button></div></div><div id="shifter" aria-label="Cần gạt số ô tô"><div class="sh-ttl">CẦN SỐ</div><div class="sh-body"><div class="sh-labels"><button data-g="P" title="Số Đỗ / Phanh tay [P]">P</button><button data-g="R" title="Số Lùi [R]">R</button><button data-g="N" title="Số Mo / Nẹt pô [N]">N</button><button data-g="D" title="Số Tiến 1→5 [J]">D</button></div><div class="sh-gate" id="shGate" title="Kéo hoặc bấm để gạt cần số"><div class="sh-slot"></div><div class="sh-knob" id="shKnob">D</div></div></div><div class="sh-hint">[U]▲ [J]▼</div></div><div id="pol" class="bx"></div>
+<div id="gps" class="bx"><span id="gpst">📍 Dẫn đường tới Nhà số 01</span><button id="gpsCo">🤝 Ở chung</button><button id="gpsX">✕</button></div>
+<div id="coliv" class="bx" role="dialog" aria-label="Ở chung nhà"></div>
+<div id="civic" class="bx" role="dialog" aria-label="Hành chính & CSGT"></div>
+<div id="teaBox" class="bx"></div>
+<div id="photoBar" class="bx"><span>📸 Chế độ Chụp Ảnh Check-in · Bến Du Thuyền</span><button id="photoSnap" class="on">📷 Chụp ảnh</button><button id="photoExit">✕ Thoát [Esc]</button></div>
+<div id="joy"><i></i></div><button id="eb">E</button>
+<script src="js/01_nen_va_vat_the.js"></script>
+<script src="js/02_ban_do_thanh_pho.js"></script>
+<script src="js/03_loi_game_va_tui.js"></script>
+<script src="js/04_xay_nha.js"></script>
+<script src="js/05_xe_va_csgt.js"></script>
+<script src="js/06_cong_trinh_va_xu.js?v=20261216"></script>
+<script src="js/07_nha_kinh_doanh.js?v=20261216"></script>
+<script src="js/08_dong_ho_va_cai_dat.js"></script>
+<script src="js/09_nhom_dong_hanh.js"></script>
+<script src="js/10_su_kien_noel.js"></script>
+<script src="js/11_thu_cung_va_dong_vat.js"></script>
+<script src="js/12_dien_lo_suoi_cop_xe.js"></script>
+<script src="js/13_multiplayer_chat_mic.js?v=20261216"></script>
+<script src="js/14_han_ai_trong_map.js"></script>
+<script src="js/15_sinh_ly_nguoi_choi.js?v=20261216"></script>
+<script src="js/16_viec_lam_kinh_te.js?v=20261216"></script>
+<script src="js/17_am_thuc_va_buu_dien.js"></script>
+<script src="js/17b_buu_dien_shipper.js?v=20261219v295"></script>
+<script src="js/18_tai_che_gym_salon.js"></script>
+<script src="js/18b_phong_thu_y_spa.js?v=20261219v295"></script>
+<script src="js/19_van_hoa_phap_luat.js?v=20261219v295"></script>
+<script src="js/20_bien_co_thanh_pho.js?v=20261219v295"></script>
+<script src="js/21_le_hoi_phao_hoa.js?v=20261219v295"></script>
+<script src="js/22_noi_that_day_du.js?v=20261219v295"></script>
+<script src="js/23_che_do_do_hoa_25d.js?v=20261219v295"></script>
+<script src="js/24_tam_linh_va_tri_an.js?v=20261219v295"></script>
+<script src="js/25_noi_that_nha_ban_tho_mo_to.js?v=20261219v295"></script>
+<script src="js/26_bien_cau_ca_canh_sat_bien.js?v=20261219v295"></script>
+<script src="js/27_smartphone_hanos.js?v=20261219v295"></script>
+<script src="js/28_nha_may_ban_dan_hantech.js?v=20261219v295"></script>
+<script src="js/29_he_sinh_thai_pc_laptop_tro_ly.js?v=20261219v295"></script>
+<script src="js/30_sieu_xe_revuelto_va_xe_nganh.js?v=20261219v295"></script>
+<script src="js/31_kinh_te_bot_khach_nguyen_lieu_rap_phim.js?v=20261219v295"></script>
+<script src="js/room_audio.js?v=20261219v295"></script>
+</body></html>

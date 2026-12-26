@@ -1,0 +1,471 @@
+/* ===== world_map.css ===== */
+html,body{margin:0;height:100%;background:#1d1a24;overflow:hidden;font-family:'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif;color:#fff4de;touch-action:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;image-rendering:auto}
+.bx{position:fixed;background:rgba(43,32,48,.86);border:2px solid #d9a93a;border-radius:4px;padding:6px 9px;font-size:12px;line-height:1.5}
+#hud{top:8px;left:8px;max-width:46vw}#hud b{font-size:13px;color:#f5d86a}#rk i{font-style:normal;opacity:.6}#rk i.on{opacity:1;color:#f5d86a}
+#ctl{top:8px;right:8px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:52vw}
+button,select{font:inherit;font-size:12px;background:#6b4028;color:#fff4de;border:2px solid #2b2030;border-radius:3px;padding:3px 7px;cursor:pointer}
+button.on{background:#a84a3e;border-color:#f5d86a}button:focus-visible,select:focus-visible{outline:2px solid #f5d86a}
+#pr{left:50%;bottom:92px;transform:translateX(-50%);display:none;white-space:nowrap}
+#tt{left:50%;top:60px;transform:translateX(-50%);display:none;font-size:12px}
+#joy{position:fixed;left:18px;bottom:18px;width:104px;height:104px;border-radius:50%;background:rgba(255,244,222,.12);border:2px solid rgba(255,244,222,.4);display:none}
+#joy i{position:absolute;left:34px;top:34px;width:36px;height:36px;border-radius:50%;background:rgba(245,216,106,.75)}
+#eb{position:fixed;right:22px;bottom:28px;width:64px;height:64px;border-radius:50%;font-size:22px;display:none;background:#a84a3e;border-color:#f5d86a}
+@media (pointer:coarse){#joy,#eb{display:block}#hint{display:none}}
+#hint{left:8px;bottom:8px;font-size:11px;opacity:.85}
+#mn{left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:8;max-width:92vw;max-height:80vh;overflow:auto}
+#mn h3{margin:0 0 6px;color:#f5d86a;font-size:13px}#mn .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:5px}#mn .g button{display:flex;gap:6px;align-items:center;text-align:left}#mn img{width:28px;height:28px;image-rendering:pixelated}
+#rd{left:50%;bottom:56px;transform:translateX(-50%);display:none;max-width:86vw;font-size:13px;text-align:center}
+#fb,#qb{position:fixed;display:none;border-radius:50%;background:#3d526b;border-color:#f5d86a}#fb{right:96px;bottom:44px;width:56px;height:56px}#qb{right:30px;bottom:104px;width:44px;height:44px}
+@media (pointer:coarse){#fb,#qb{display:block}}
+/* ===== world map overlay (Bản đồ Thế giới) ===== */
+#wm{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;background:rgba(10,8,22,.8);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .18s}
+#wm.show{display:flex}#wm.vis{opacity:1}
+#wmf{--w:min(760px,calc(100vw - 48px),calc((100vh - 215px)*1.5833));box-sizing:border-box;width:calc(var(--w) + 26px);max-width:100%;padding:8px 10px 10px;background:#6b4028 repeating-linear-gradient(90deg,rgba(43,32,48,.14) 0 2px,transparent 2px 9px);border:3px solid #2b2030;border-radius:6px;box-shadow:0 0 0 3px #b58059,0 0 0 5px #2b2030,0 16px 44px rgba(0,0,0,.65);transform:scale(.97);transition:transform .18s}
+@supports (height:100dvh){#wmf{--w:min(760px,calc(100vw - 48px),calc((100dvh - 215px)*1.5833))}}
+#wm.vis #wmf{transform:none}
+#wmh{display:flex;justify-content:space-between;align-items:center;margin:0 0 7px;color:#f5d86a;font-size:13px;font-weight:bold;letter-spacing:.5px;text-shadow:1px 1px 0 #2b2030}
+#wmx{width:30px;height:30px;padding:0;font-size:15px;font-weight:bold;background:#a84a3e;border-color:#2b2030;box-shadow:inset 0 0 0 2px #d9a93a}#wmx:hover{background:#c0584b}
+#wmc{box-sizing:border-box;width:var(--w);aspect-ratio:19/12;border:3px solid #2b2030;outline:2px solid #d9a93a;background:#5a8f58;overflow:hidden}
+#wmv{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#wmi{margin-top:8px;background:#e9dcc3;color:#2b2030;border:2px solid #2b2030;box-shadow:inset 0 0 0 2px #c9b48a;border-radius:4px;padding:7px 10px;min-height:100px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;font-size:12px;line-height:1.45;user-select:none}
+#wmt{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}#wmn{font-size:14px}#wmp{opacity:.7;font-size:11px}
+#wmb{font-size:11px;font-weight:bold;padding:0 6px;border-radius:3px;color:#fff4de}#wmb.open{background:#467349}#wmb.lock{background:#a07a2c}#wmb.here{background:#a84a3e}
+#wmr i{font-style:normal;opacity:.55}#wmr i.on{opacity:1;color:#87372e;font-weight:bold}
+#wmk{font-size:10.5px;opacity:.6;grid-column:1/-1}
+#wmg{grid-column:2;grid-row:1/4;align-self:center;min-height:44px;padding:6px 14px;font-weight:bold;background:#d9a93a;color:#2b2030;border-color:#2b2030;box-shadow:inset 0 0 0 2px #f5d86a}#wmg:hover:not([disabled]){background:#f5d86a}#wmg[disabled]{background:#c9b48a;color:#6b5a45;box-shadow:none;cursor:not-allowed;opacity:.85}
+@media (max-width:560px){#wmi{grid-template-columns:1fr}#wmg{grid-column:1;grid-row:auto;width:100%}#wmh{font-size:12px}}
+@media (pointer:coarse){#wmk{display:none}}
+@media (max-height:520px) and (orientation:landscape){#wmf{--w:min(calc(100vw - 300px),calc((100vh - 78px)*1.5833));width:auto;display:grid;grid-template-columns:var(--w) minmax(200px,1fr);column-gap:10px;align-items:start}
+#wmh{grid-column:1/-1;margin-bottom:5px}#wmi{margin-top:0;grid-template-columns:1fr;min-height:0;height:calc(var(--w)/1.5833 + 6px);overflow:auto;align-content:start;font-size:11px}#wmg{grid-column:1;grid-row:auto;width:100%;min-height:38px}#wmk{display:none}}
+@media (prefers-reduced-motion:reduce){#wm,#wmf{transition:none}}
+
+/* ===== VEHICLE GARAGE, SHOWROOM & SPEEDOMETER ===== */
+#gar{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:16;width:min(700px,94vw);max-height:84vh;overflow:auto;background:rgba(33,24,40,.96);border:2px solid #d9a93a;box-shadow:0 0 0 2px #2b2030,0 18px 44px rgba(0,0,0,.7);padding:10px 12px;border-radius:6px;touch-action:pan-y}
+#gar .gh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;border-bottom:1px solid rgba(217,169,58,.35);padding-bottom:6px}
+#gar .gh b{font-size:13.5px;color:#f5d86a}
+#gar .gha{display:flex;gap:5px;align-items:center}
+#gar .grot{background:#3d526b;border-color:#f5d86a;color:#fff4de;font-weight:bold}
+#gar .grot:hover{background:#4f6a8a}
+#gar .gtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+#gar .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(204px,1fr));gap:6px}
+#gar .gcard{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 7px;background:#3a2b42;border:2px solid #2b2030;border-radius:4px;color:#fff4de;cursor:pointer;transition:border-color .12s,background .12s}
+#gar .gcard:hover{background:#4b3754;border-color:#d9a93a}
+#gar .gcard.on{background:#5a3742;border-color:#f5d86a;box-shadow:inset 0 0 0 1px #f5d86a}
+#gar .gcard canvas{width:68px;height:52px;image-rendering:pixelated;flex:none;background:rgba(20,16,28,.6);border:1px solid rgba(255,244,222,.16);border-radius:3px}
+#gar .ginfo{min-width:0;flex:1;line-height:1.3}
+#gar .ginfo b{display:block;font-size:11.5px;color:#fff4de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gar .ginfo small{display:block;font-size:10px;opacity:.82;color:#e9dcc3}
+#gar .gbar{height:4px;background:#221929;border-radius:2px;margin-top:3px;overflow:hidden}
+#gar .gbar i{display:block;height:100%;background:linear-gradient(90deg,#d9a93a,#f5d86a)}
+#spd{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:none;z-index:10;background:rgba(28,22,36,.92);border:2px solid #d9a93a;box-shadow:0 0 0 2px #2b2030,0 8px 24px rgba(0,0,0,.55);border-radius:6px;padding:6px 10px;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}
+#spd.on{display:flex}
+#spd .sv{display:flex;align-items:center;gap:6px;min-width:96px}#spd .gear{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;background:#467349;color:#fff4de;font-size:13px;font-weight:bold;border:2px solid #2b2030;flex:none}#spd .gear.rev{background:#a84a3e;border-color:#f5d86a}#spd .gear.park{background:#5b4a52}#spd .gear.hi{background:#c97a28;border-color:#f5d86a}#spd .rpm{width:56px;height:4px;background:#221929;border-radius:2px;margin-top:2px;overflow:hidden}#spd .rpm i{display:block;height:100%;width:0;background:linear-gradient(90deg,#52c468,#f5d86a,#e84a3a);transition:width .06s linear}#spd .sm small.warn{color:#ff7b72;font-weight:bold}#pol{left:50%;top:94px;transform:translateX(-50%);display:none;z-index:15;background:rgba(20,24,46,.95);border:2px solid #ff4d4d;box-shadow:0 0 0 2px #3b82f6,0 10px 26px rgba(0,0,0,.6);font-size:12px;text-align:center;max-width:90vw;padding:7px 12px}#pol b{color:#f5d86a}#pol.ok{border-color:#52c468;box-shadow:0 0 0 2px #2b2030}#gps{left:50%;top:54px;transform:translateX(-50%);display:none;z-index:12;background:rgba(28,36,52,.94);border:2px solid #f5d86a;box-shadow:0 6px 20px rgba(0,0,0,.5);padding:5px 10px;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw}#gps.on{display:flex}#gps b{color:#f5d86a}#gps button{padding:2px 7px;font-size:11px}#coliv{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:18;width:min(460px,92vw);background:rgba(33,24,40,.97);border:2px solid #d9a93a;box-shadow:0 0 0 2px #2b2030,0 18px 44px rgba(0,0,0,.75);padding:12px 14px;border-radius:6px}#coliv h3{margin:0 0 8px;color:#f5d86a;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}#coliv p{margin:4px 0 8px;font-size:11.5px;color:#e9dcc3;line-height:1.45}#coliv .crow{display:flex;gap:6px;margin-bottom:8px}#coliv input{flex:1;min-width:0;font:inherit;font-size:11.5px;background:#1f1826;color:#fff4de;border:2px solid #5b4a52;border-radius:3px;padding:4px 7px}#coliv .csec{border-top:1px solid rgba(217,169,58,.3);padding-top:8px;margin-top:8px}
+#spd .sv b{font-size:22px;line-height:1;color:#f5d86a;font-variant-numeric:tabular-nums}
+#spd .sv span{font-size:10px;opacity:.75}
+#spd .sm{display:flex;flex-direction:column;line-height:1.25;min-width:110px}
+#spd .sm b{font-size:12px;color:#fff4de}
+#spd .sm small{font-size:10px;color:#a8e6a1}
+#spd .sm small.slow{color:#f2b679}
+#spd .sb{display:flex;gap:4px;flex-wrap:wrap}
+#spd .sb button{padding:4px 8px;font-size:11px;font-weight:bold}
+@media (pointer:coarse){#spd{bottom:128px;padding:5px 8px;gap:6px}#spd .sv b{font-size:18px}}
+
+/* ===== TRUNG TÂM HÀNH CHÍNH & TRỤ SỞ CSGT ===== */
+#civic{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;z-index:19;width:min(560px,94vw);max-height:84vh;overflow:auto;background:rgba(28,24,40,.97);border:2px solid #d9a93a;box-shadow:0 0 0 2px #2b2030,0 18px 46px rgba(0,0,0,.78);padding:12px 14px;border-radius:6px;touch-action:pan-y}
+#civic h3{margin:0 0 8px;color:#f5d86a;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(217,169,58,.35);padding-bottom:6px}
+#civic .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+#civic .card{background:rgba(52,42,66,.75);border:1px solid rgba(217,169,58,.4);border-radius:4px;padding:8px 10px;margin-bottom:8px;font-size:11.5px;line-height:1.5}
+#civic .card b{color:#f5d86a}
+#civic .meter{height:8px;background:#1c1624;border-radius:4px;overflow:hidden;margin:4px 0 6px;border:1px solid #4a3d5c}
+#civic .meter i{display:block;height:100%;background:linear-gradient(90deg,#e8503a,#f5d86a,#52c468)}
+#civic .vrow{display:flex;align-items:center;gap:8px;margin:6px 0}
+#civic .vbar{flex:1;height:10px;background:#1c1624;border-radius:3px;overflow:hidden;border:1px solid #4a3d5c}
+#civic .vbar i{display:block;height:100%;background:linear-gradient(90deg,#3d7391,#7dd3fc)}
+#civic .badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:bold;margin-right:4px}
+#civic .badge.ok{background:#467349;color:#fff4de}
+#civic .badge.no{background:#7a312c;color:#ffd8d6}
+#civic .idcard{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#2a3952,#1d2638);border:2px solid #f5d86a;border-radius:5px;padding:8px 10px;margin-bottom:8px}
+#civic .idcard .ava{width:44px;height:44px;border-radius:4px;background:#141a26;border:1px solid #d9a93a;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+#teaBox{position:fixed;left:50%;top:56px;transform:translateX(-50%);display:none;z-index:17;background:rgba(38,24,48,.96);border:2px solid #ff5c5c;box-shadow:0 0 0 2px #3b82f6,0 10px 28px rgba(0,0,0,.7);padding:8px 14px;border-radius:6px;text-align:center;font-size:12.5px;max-width:92vw}
+#teaBox b{color:#f5d86a;font-size:14px}
+
+#hudStat{margin-top:3px;font-size:11px;color:#e9dcc3;display:flex;gap:8px;flex-wrap:wrap}
+#hudStat b{font-size:11.5px;color:#f5d86a}
+#photoBar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:none;z-index:25;background:rgba(20,18,32,.9);border:2px solid #f5d86a;border-radius:20px;padding:6px 14px;font-size:12px;gap:8px;align-items:center}
+body.photo-mode #hud,body.photo-mode #ctl,body.photo-mode #hint,body.photo-mode #pr,body.photo-mode #spd,body.photo-mode #gps,body.photo-mode #joy,body.photo-mode #eb,body.photo-mode #fb,body.photo-mode #qb{display:none!important}
+body.photo-mode #photoBar{display:flex}
+#civic .swatches{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#civic .sw{width:28px;height:28px;border-radius:50%;border:2px solid #2b2030;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+#civic .sw.on{border-color:#f5d86a;transform:scale(1.12)}
+#civic .plate-in{font:bold 13px 'Segoe UI',Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums;background:#f8fafc;color:#111827;border:2px solid #1e293b;border-radius:4px;padding:4px 8px;width:130px;text-align:center;text-transform:uppercase;letter-spacing:1px}
+#civic .bbbar{position:relative;height:22px;background:#1c1624;border:2px solid #d9a93a;border-radius:4px;overflow:hidden;margin:10px 0}
+#civic .bbzone{position:absolute;top:0;bottom:0;left:41%;width:18%;background:rgba(82,196,104,.55);border-left:2px solid #86efac;border-right:2px solid #86efac}
+#civic .bbcur{position:absolute;top:0;bottom:0;width:8px;background:#f5d86a;box-shadow:0 0 8px #fff;left:0}
+#civic .txlist{max-height:140px;overflow:auto;font-size:11px;line-height:1.5;border-top:1px solid rgba(217,169,58,.25);padding-top:5px;margin-top:6px}
+
+/* ===== CẦN GẠT SỐ Ô TÔ (P-R-N-D) & XI-NHAN ===== */
+#shifter{position:fixed;right:14px;bottom:14px;display:none;z-index:11;background:rgba(24,20,34,.95);border:2px solid #d9a93a;box-shadow:0 0 0 2px #2b2030,0 10px 26px rgba(0,0,0,.65);border-radius:8px;padding:7px 9px;user-select:none;touch-action:none}
+#shifter.on{display:flex;flex-direction:column;align-items:center;gap:4px}
+#shifter .sh-ttl{font-size:9.5px;color:#f5d86a;font-weight:bold;letter-spacing:.4px}
+#shifter .sh-body{display:flex;align-items:center;gap:8px}
+#shifter .sh-labels{display:flex;flex-direction:column;gap:4px}
+#shifter .sh-labels button{width:26px;height:24px;padding:0;font-size:12px;font-weight:bold;border-radius:4px;background:#2e263c;color:#b8aec8;border:1.5px solid #483d5e;transition:all .12s}
+#shifter .sh-labels button:hover{border-color:#d9a93a;color:#fff}
+#shifter .sh-labels button.on{color:#fff;border-color:#f5d86a;box-shadow:0 0 8px rgba(245,216,106,.5)}
+#shifter .sh-labels button[data-g="P"].on{background:#5b4a52}
+#shifter .sh-labels button[data-g="R"].on{background:#c93232}
+#shifter .sh-labels button[data-g="N"].on{background:#3d6b8b}
+#shifter .sh-labels button[data-g="D"].on{background:#388e4c}
+#shifter .sh-gate{position:relative;width:28px;height:108px;background:linear-gradient(180deg,#15121d,#221c2e);border:2px solid #524866;border-radius:14px;cursor:ns-resize}
+#shifter .sh-slot{position:absolute;left:50%;top:11px;bottom:11px;width:5px;transform:translateX(-50%);background:#0c0a12;border-radius:3px;box-shadow:inset 0 0 3px #000}
+#shifter .sh-knob{position:absolute;left:50%;top:80px;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5d86a,#b88428 55%,#4a3518);border:2px solid #1a1422;box-shadow:0 3px 8px rgba(0,0,0,.7);transition:top .12s cubic-bezier(.2,.9,.3,1);pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;color:#1d1624}
+#shifter .sh-hint{font-size:9px;opacity:.75;color:#e9dcc3;text-align:center;line-height:1.2}
+#spd .sigbar{display:flex;gap:3px;align-items:center}
+#spd .sigbtn{padding:3px 6px;font-size:11px;font-weight:bold;background:#2f263c;border:1.5px solid #554868;color:#d6cce6;border-radius:4px;min-width:30px}
+#spd .sigbtn.lit{background:#f59e0b;border-color:#fef08a;color:#1c1408;box-shadow:0 0 10px rgba(245,158,11,.85)}
+#spd .sigbtn.hz.lit{background:#ef4444;border-color:#fef08a;color:#fff;box-shadow:0 0 10px rgba(239,68,68,.85)}
+body.photo-mode #shifter{display:none!important}
+@media (pointer:coarse){#shifter{bottom:188px;right:10px;padding:5px 7px}}
+
+#bizaCv{display:block;margin:6px auto;border:4px solid #6b4028;border-radius:6px;background:#156b3d;cursor:crosshair;touch-action:none;max-width:100%}
+#civic .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+
+/* ===== COMPACT HUD & SLIM CAR CONTROLS ===== */
+.bx{padding:4px 7px;font-size:11px;line-height:1.35}
+#hud{top:6px;left:6px;max-width:42vw}#hud b{font-size:12px}#rk{font-size:10px}#hudStat{margin-top:2px;font-size:10.5px;gap:6px}
+#ctl{top:6px;right:6px;gap:3px;max-width:56vw;padding:3px 5px}
+#ctl button,#ctl select{font-size:11px;padding:2px 6px}
+#hint{left:6px;bottom:6px;font-size:10px;padding:3px 7px;opacity:.8}
+#spd{bottom:8px;padding:4px 8px;gap:7px;max-width:calc(100vw - 110px)}
+#spd .sv{min-width:78px;gap:5px}#spd .sv b{font-size:17px}#spd .gear{width:22px;height:22px;font-size:11.5px}#spd .rpm{width:46px;height:3px}
+#spd .sm{min-width:86px;line-height:1.2}#spd .sm b{font-size:11px}#spd .sm small{font-size:9.5px}
+#spd .sb{gap:3px}#spd .sb button{padding:3px 6px;font-size:10.5px}
+#spd .sigbar{gap:2px}#spd .sigbtn{padding:2px 5px;font-size:10.5px;min-width:24px}
+#shifter{right:8px;bottom:8px;padding:4px 6px;border-radius:6px}
+#shifter .sh-ttl{font-size:8.5px}
+#shifter .sh-body{gap:5px}
+#shifter .sh-labels{gap:2px}
+#shifter .sh-labels button{width:20px;height:19px;font-size:10.5px;border-radius:3px}
+#shifter .sh-gate{width:22px;height:82px;border-radius:11px}
+#shifter .sh-slot{top:8px;bottom:8px;width:4px}
+#shifter .sh-knob{width:18px;height:18px;font-size:9px}
+#shifter .sh-hint{font-size:8px}
+@media (pointer:coarse){#spd{bottom:118px;max-width:calc(100vw - 90px)}#shifter{bottom:176px;right:6px}}
+#clkPill{background:#2a2238;border-color:#f5d86a;color:#f5d86a;font-weight:bold}#clkSpd.on{background:#a84a3e;border-color:#f5d86a}
+
+/* ===== RELEASE UI POLISH (MOBILE + DESKTOP + ACCESSIBILITY) ===== */
+:root{
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+}
+/* [B.3] Tối thiểu 12px cho chữ đọc */
+.bx,button,select,#hud,#hudStat,#rk,#hint,#pr,#tt,#rd,#pol,#gps,#teaBox,
+#wmi,#wmp,#wmb,#wmk,#gar .ginfo b,#gar .ginfo small,#spd .sm b,#spd .sm small,#spd .sv span,
+#civic .card,#civic .txlist,#civic .badge,#coliv p,#coliv input,#hm .g button,#ctl button,#ctl select{
+  font-size:12px !important;
+}
+#hud b{font-size:13px !important}
+#wmn,#civic h3,#gar .gh b,#coliv h3{font-size:14px !important}
+
+/* [A.6] Ẩn tuyệt đối nút thử nghiệm thời gian */
+#clkSpd,#clkPlus{display:none !important}
+#clkPill{cursor:default !important}
+
+/* [B.6] Ẩn các nút khó hiểu cũ khỏi thanh chính, đưa vào Cài đặt */
+#tCyc,#pf{display:none !important}
+
+/* [A.2 & A.3] Khi mở bất kỳ cửa sổ nào -> ẩn HUD, joystick, E/Dùng/Q, thẻ chỉ đường, #pr */
+body.modal-open #hud,
+body.modal-open #ctl,
+body.modal-open #gps,
+body.modal-open #pr,
+body.modal-open #hint,
+body.modal-open #joy,
+body.modal-open #eb,
+body.modal-open #fb,
+body.modal-open #qb,
+body.modal-open #spd,
+body.modal-open #shifter,
+body.modal-open #mobileMenu{
+  display:none !important;
+}
+
+/* [A.2 & A.4] Mọi cửa sổ nằm trên cùng, cuộn mượt và không tràn màn hình 1366x768 hay mobile */
+#gar,#civic,#coliv,#mn,#hm,#settingsModal,#welcomeModal{
+  z-index:30 !important;
+  max-height:calc(100vh - 28px - var(--sat) - var(--sab)) !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  box-sizing:border-box;
+}
+@supports (height:100dvh){
+  #gar,#civic,#coliv,#mn,#hm,#settingsModal,#welcomeModal{
+    max-height:calc(100dvh - 28px - var(--sat) - var(--sab)) !important;
+  }
+}
+/* [A.4] Bảng Xây nhà (#hm) căn giữa, giới hạn chiều cao & cuộn được trên PC 1366x768 */
+#hm{
+  top:50% !important;
+  bottom:auto !important;
+  left:50% !important;
+  transform:translate(-50%,-50%) !important;
+  width:min(500px,calc(100vw - 24px - var(--sal) - var(--sar))) !important;
+  max-height:min(82vh,calc(100vh - 36px - var(--sat) - var(--sab))) !important;
+  padding:10px 12px !important;
+  background:rgba(33,24,40,.97) !important;
+}
+@supports (height:100dvh){
+  #hm{max-height:min(82dvh,calc(100dvh - 36px - var(--sat) - var(--sab))) !important}
+}
+/* Giữ tiêu đề & nút Đóng luôn nhìn thấy khi cuộn */
+#civic h3,#gar .gh,#coliv h3,#settingsModal h3,#welcomeModal h3{
+  position:sticky;
+  top:-12px;
+  z-index:3;
+  background:rgba(30,24,40,.98);
+  padding:8px 0 6px;
+  margin-top:-6px;
+}
+#hm .r:first-child{
+  position:sticky;
+  top:-10px;
+  z-index:3;
+  background:rgba(33,24,40,.98);
+  padding:6px 0;
+  margin-top:-6px;
+  border-bottom:1px solid rgba(217,169,58,.35);
+}
+
+/* [A.1] Nút menu ☰ mặc định ẩn trên PC, chỉ hiện trên điện thoại/màn nhỏ */
+#menuToggleBtn{display:none}
+#mobileMenu{
+  position:fixed;
+  top:calc(58px + var(--sat));
+  right:calc(8px + var(--sar));
+  z-index:35;
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  min-width:210px;
+  max-width:calc(100vw - 20px);
+  max-height:calc(100dvh - 76px - var(--sat) - var(--sab));
+  overflow-y:auto;
+  background:rgba(30,22,40,.97);
+  border:2px solid #d9a93a;
+  box-shadow:0 12px 32px rgba(0,0,0,.7);
+  border-radius:8px;
+  padding:8px;
+}
+#mobileMenu.open{display:flex}
+#mobileMenu button{text-align:left;width:100%;justify-content:flex-start}
+
+/* Hộp thoại Cài đặt & Màn chào người mới */
+#settingsModal,#welcomeModal{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+  width:min(450px,calc(100vw - 24px - var(--sal) - var(--sar)));
+  background:rgba(30,22,40,.98);
+  border:2px solid #d9a93a;
+  box-shadow:0 0 0 2px #2b2030,0 18px 46px rgba(0,0,0,.78);
+  border-radius:8px;
+  padding:14px 16px;
+}
+#settingsModal h3,#welcomeModal h3{
+  margin:0 0 10px;
+  color:#f5d86a;
+  font-size:15px !important;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(217,169,58,.35);
+}
+#settingsModal .srow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(217,169,58,.18);
+}
+#settingsModal .srow:last-child{border-bottom:none}
+#settingsModal .sdesc{font-size:12px;color:#e9dcc3;line-height:1.35}
+#settingsModal .sdesc b{display:block;color:#f5d86a}
+#welcomeModal ul{margin:6px 0 12px;padding-left:18px;line-height:1.55;color:#fff4de}
+#welcomeModal input{
+  width:100%;
+  box-sizing:border-box;
+  font:inherit;
+  font-size:13px;
+  background:#1c1624;
+  color:#fff4de;
+  border:2px solid #d9a93a;
+  border-radius:5px;
+  padding:9px 10px;
+  margin-bottom:10px;
+}
+
+/* [A.1 & B.1] Tối ưu Điện thoại (dọc 375x667 & ngang 667x375) + tai thỏ + nút >= 44x44px */
+@media (pointer:coarse),(max-width:840px){
+  button,select{
+    min-height:44px;
+    min-width:44px;
+    padding:8px 11px !important;
+  }
+  #wmx{width:44px !important;height:44px !important}
+  /* Một hàng thông tin gọn trên cùng */
+  #hud{
+    top:calc(6px + var(--sat)) !important;
+    left:calc(6px + var(--sal)) !important;
+    right:calc(60px + var(--sar)) !important;
+    max-width:none !important;
+    height:44px;
+    box-sizing:border-box;
+    display:flex !important;
+    align-items:center;
+    gap:8px;
+    padding:4px 10px !important;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  #hud b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;max-width:44%}
+  #rk{display:none !important}
+  #hudStat{margin-top:0 !important;flex:1 1 auto;flex-wrap:nowrap !important;overflow:hidden;justify-content:flex-end;gap:6px !important}
+
+  /* Góc trên phải: chỉ còn duy nhất nút Menu ☰ 44x44px */
+  #ctl{
+    top:calc(6px + var(--sat)) !important;
+    right:calc(6px + var(--sar)) !important;
+    max-width:none !important;
+    padding:0 !important;
+    background:transparent !important;
+    border:none !important;
+  }
+  #ctl > *:not(#menuToggleBtn){display:none !important}
+  #menuToggleBtn{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    font-size:20px !important;
+    background:rgba(43,32,48,.92) !important;
+    border:2px solid #d9a93a !important;
+    border-radius:6px !important;
+    padding:0 !important;
+  }
+
+  /* Thẻ chỉ đường nằm bên dưới, nằm giữa joystick và nút E, không che nút nào */
+  #gps{
+    top:auto !important;
+    bottom:calc(12px + var(--sab)) !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    max-width:calc(100vw - 210px - var(--sal) - var(--sar)) !important;
+    padding:4px 8px !important;
+    gap:6px !important;
+    z-index:12;
+  }
+  #gps button{min-height:36px;min-width:36px;padding:4px 8px !important}
+  #pr{bottom:calc(126px + var(--sab)) !important;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+  #tt{top:calc(58px + var(--sat)) !important;max-width:calc(100vw - 24px);text-align:center}
+
+  #joy{left:calc(12px + var(--sal)) !important;bottom:calc(14px + var(--sab)) !important}
+  #eb{right:calc(14px + var(--sar)) !important;bottom:calc(18px + var(--sab)) !important}
+  #fb{right:calc(86px + var(--sar)) !important;bottom:calc(28px + var(--sab)) !important}
+  #qb{right:calc(24px + var(--sar)) !important;bottom:calc(92px + var(--sab)) !important}
+}
+
+/* Màn hình dọc hẹp (375x667): đặt thẻ chỉ đường ngay trên vùng joystick để không bị bóp nghẹt */
+@media (max-width:480px) and (orientation:portrait){
+  #gps{
+    bottom:calc(124px + var(--sab)) !important;
+    max-width:calc(100vw - 24px - var(--sal) - var(--sar)) !important;
+  }
+  #pr{bottom:calc(182px + var(--sab)) !important}
+}
+
+/* Màn hình ngang điện thoại (667x375): gọn chiều cao tối đa */
+@media (max-height:460px) and (orientation:landscape){
+  #joy{width:88px !important;height:88px !important;left:calc(12px + var(--sal)) !important;bottom:calc(10px + var(--sab)) !important}
+  #joy i{left:28px !important;top:28px !important;width:32px !important;height:32px !important}
+  #eb{width:56px !important;height:56px !important;right:calc(12px + var(--sar)) !important;bottom:calc(12px + var(--sab)) !important}
+  #fb{width:48px !important;height:48px !important;right:calc(76px + var(--sar)) !important;bottom:calc(16px + var(--sab)) !important}
+  #qb{width:44px !important;height:44px !important;right:calc(18px + var(--sar)) !important;bottom:calc(76px + var(--sab)) !important}
+  #gps{
+    bottom:calc(8px + var(--sab)) !important;
+    max-width:calc(100vw - 250px - var(--sal) - var(--sar)) !important;
+  }
+  #pr{bottom:calc(76px + var(--sab)) !important}
+  #spd{bottom:calc(64px + var(--sab)) !important}
+}
+
+/* ===== SỬA ĐÈ THANH 1280x712 & RESPONSIVE (#ctl, #gps, #hint) ===== */
+@media (min-width:841px) and (pointer:fine){ /* chỉ áp dụng cho máy tính, màn rộng từ 841px */
+  :root{ /* biến dùng chung */
+    --hudW:min(300px,30vw); /* bề rộng tối đa của thẻ trạng thái */
+  } /* hết khối biến */
+  #hud{ /* thẻ trạng thái góc trên trái */
+    box-sizing:border-box; /* tính cả viền và padding vào bề rộng */
+    max-width:var(--hudW); /* thu hẹp để chừa chỗ cho #gps */
+  } /* hết #hud */
+  #ctl{ /* cụm góc trên phải */
+    top:8px; /* cách mép trên 8px */
+    right:8px; /* cách mép phải 8px */
+    max-width:none; /* bỏ giới hạn 56vw */
+    padding:0; /* bỏ đệm thừa */
+    background:transparent; /* bỏ nền khung */
+    border:0; /* bỏ viền khung */
+  } /* hết #ctl */
+  #ctl>*:not(#clkPill):not(:has(#clkPill)){ /* mọi thứ trong #ctl trừ đồng hồ */
+    display:none !important; /* ẩn đi */
+  } /* hết quy tắc ẩn */
+  #gps{ /* thẻ chỉ đường */
+    top:8px; /* đưa lên sát mép trên, vẫn căn giữa */
+    box-sizing:border-box; /* tính cả viền và padding vào bề rộng */
+    width:max-content; /* rộng vừa đủ nội dung */
+    max-width:calc(100vw - 2 * (var(--hudW) + 16px)); /* chừa hai bên để không chạm #hud và #ctl */
+  } /* hết #gps */
+  body:has(#gps.on) #tt, /* thông báo nổi khi đang chỉ đường */
+  body:has(#gps.on) #teaBox{ /* hộp trà đá khi đang chỉ đường */
+    top:84px; /* đẩy xuống dưới #gps */
+  } /* hết quy tắc đẩy */
+} /* hết phần máy tính */
+
+#hint{ /* thanh gợi ý phía dưới */
+  --hintSide:340px; /* khoảng chừa mỗi bên cho Chat, nút loa, nút điện thoại */
+  left:50%; /* đặt mốc ở giữa màn hình */
+  transform:translateX(-50%); /* kéo lại để căn giữa thật sự */
+  box-sizing:border-box; /* tính cả viền và padding vào bề rộng */
+  width:max-content; /* rộng vừa đủ chữ */
+  max-width:calc(100vw - 2 * var(--hintSide)); /* không lấn sang hai góc dưới, dài thì xuống dòng */
+  text-align:center; /* chữ căn giữa */
+} /* hết #hint */
+body:has(#spd.on) #hint{ /* khi đang lái xe */
+  display:none; /* ẩn gợi ý để không đè đồng hồ tốc độ */
+} /* hết quy tắc lái xe */
+@media (max-width:980px){ /* màn hẹp không đủ chỗ ở giữa */
+  #hint{ /* thanh gợi ý */
+    display:none; /* ẩn hẳn */
+  } /* hết #hint */
+} /* hết màn hẹp */
+
+@media (pointer:coarse),(max-width:840px){ /* điện thoại và cửa sổ nhỏ */
+  #gps{ /* thẻ chỉ đường */
+    top:calc(58px + var(--sat)) !important; /* nằm ngay dưới #hud và nút menu */
+    bottom:auto !important; /* bỏ vị trí bám đáy cũ */
+    box-sizing:border-box; /* tính cả viền và padding vào bề rộng */
+    width:max-content; /* rộng vừa đủ nội dung */
+    max-width:calc(100vw - 24px - var(--sal) - var(--sar)) !important; /* chừa lề hai bên và tai thỏ */
+  } /* hết #gps */
+  body:has(#gps.on) #tt, /* thông báo nổi khi đang chỉ đường */
+  body:has(#gps.on) #teaBox, /* hộp trà đá khi đang chỉ đường */
+  body:has(#gps.on) #pol{ /* thẻ cảnh sát khi đang chỉ đường */
+    top:calc(164px + var(--sat)) !important; /* đẩy xuống để không đè #gps */
+  } /* hết quy tắc đẩy */
+} /* hết phần màn nhỏ */

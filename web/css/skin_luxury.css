@@ -1,0 +1,418 @@
+/* =====================================================================
+   HÂN ACADEMY • LUXURY COLLECTION (ĐỘC QUYỀN THÀNH VIÊN)
+   Tối ưu riêng cho Máy yếu (.is-lite) và Máy mạnh (.is-ultra)
+   web/css/skin_luxury.css
+   ===================================================================== */
+
+#han-luxury-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  background: rgba(12, 9, 20, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: #f4ece1;
+}
+
+/* Chế độ Máy yếu: tắt blur & đổ bóng nặng để tránh giật GPU tích hợp */
+#han-luxury-modal.is-lite {
+  backdrop-filter: none !important;
+  background: rgba(14, 10, 22, 0.96);
+}
+#han-luxury-modal.is-lite .lux-shell,
+#han-luxury-modal.is-lite .lux-stage,
+#han-luxury-modal.is-lite .lux-card.on {
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.lux-shell {
+  width: min(1080px, 100%);
+  height: min(760px, 93vh);
+  background: linear-gradient(160deg, #1b1526 0%, #120e1a 100%);
+  border: 3px solid #d4af37;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 232, 163, 0.35), 0 24px 60px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.lux-header {
+  background: linear-gradient(90deg, #271d36 0%, #3a2946 50%, #271d36 100%);
+  border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lux-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.lux-exclusive-tag {
+  background: linear-gradient(135deg, #ffe799, #d4af37);
+  color: #2b1a00;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.lux-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff3cf;
+}
+
+.lux-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Bộ chuyển nhanh Máy yếu / Tự động / Máy mạnh */
+.lux-perf-switch {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lux-perf-btn {
+  border: 0;
+  background: transparent;
+  color: #cbbcd9;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lux-perf-btn.on {
+  background: #d4af37;
+  color: #261600;
+}
+
+.lux-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffe799;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lux-member-banner {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(168, 120, 230, 0.16), rgba(212, 175, 55, 0.16));
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  padding: 7px 16px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffe6a3;
+}
+
+/* Body */
+.lux-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Cột trái: Sân khấu Preview */
+.lux-left {
+  width: 345px;
+  background: rgba(10, 8, 16, 0.58);
+  border-right: 1.5px solid rgba(212, 175, 55, 0.25);
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  overflow-y: auto;
+}
+
+.lux-stage {
+  width: 236px;
+  height: 236px;
+  border-radius: 18px;
+  border: 2.5px solid #d4af37;
+  background: radial-gradient(circle at 50% 58%, #3a2a54 0%, #161021 74%);
+  box-shadow: inset 0 0 28px rgba(212, 175, 55, 0.22), 0 10px 26px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#lux-preview-canvas {
+  width: 216px;
+  height: 216px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.lux-active-title {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #d4af37;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(45, 30, 66, 0.92));
+  color: #ffeaad;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.lux-perf-info {
+  font-size: 11px;
+  color: #b7a8c9;
+  text-align: center;
+}
+
+.lux-pose-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.lux-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+  border-radius: 9px;
+  padding: 7px 6px;
+  color: #f4ece1;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lux-btn.on,
+.lux-btn:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #ffd970;
+  color: #fff6d6;
+}
+
+.lux-status {
+  min-height: 1.2em;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  color: #ffd970;
+}
+.lux-status[data-kind="error"] { color: #ff8597; }
+.lux-status[data-kind="ok"] { color: #7ef2a6; }
+
+/* Cột phải: Tabs & Danh mục */
+.lux-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lux-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.28);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lux-tabs::-webkit-scrollbar { display: none; }
+
+.lux-tab {
+  padding: 11px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #c7b9d6;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+
+.lux-tab.on {
+  color: #ffe699;
+  background: rgba(212, 175, 55, 0.1);
+  border-bottom-color: #d4af37;
+}
+
+.lux-pane {
+  flex: 1;
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.lux-group-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe28a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-left: 3px solid #d4af37;
+  padding-left: 8px;
+}
+
+.lux-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 9px;
+}
+
+.lux-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(212, 175, 55, 0.24);
+  border-radius: 12px;
+  padding: 8px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.lux-card:hover { transform: translateY(-2px); border-color: #ffd970; }
+
+.lux-card.on {
+  border-color: #ffd970;
+  background: linear-gradient(160deg, rgba(212, 175, 55, 0.22), rgba(45, 30, 66, 0.6));
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.28);
+}
+
+.lux-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: radial-gradient(circle, #322447, #161020);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.lux-card-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff3cf;
+  line-height: 1.25;
+}
+
+.lux-card-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: #d4af37;
+}
+
+/* Footer */
+.lux-footer {
+  background: #161120;
+  border-top: 1.5px solid rgba(212, 175, 55, 0.3);
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lux-footer-note { font-size: 11px; color: #cbbcd9; font-weight: 600; }
+.lux-footer-actions { display: flex; gap: 10px; }
+
+.lux-save-btn {
+  background: linear-gradient(135deg, #ffe58f, #d4af37);
+  color: #2b1a00;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.lux-save-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.studio-luxury-jump {
+  background: linear-gradient(135deg, #ffe58f, #d4af37);
+  color: #2b1a00;
+  border: 2px solid #fff3cf;
+  border-radius: 9px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+@media (max-width: 860px) {
+  #han-luxury-modal { padding: 0; }
+  .lux-shell { width: 100%; height: 100%; border-radius: 0; border: none; }
+  .lux-header { flex-wrap: wrap; }
+  .lux-body { flex-direction: column; overflow-y: auto; }
+  .lux-left { width: 100%; border-right: none; border-bottom: 1.5px solid rgba(212, 175, 55, 0.28); overflow: visible; padding: 12px; }
+  .lux-stage { width: 172px; height: 172px; }
+  #lux-preview-canvas { width: 156px; height: 156px; }
+  .lux-right { flex: 1; min-height: 46vh; }
+}
+
+/* ===== SỬA LỖI GIAO DIỆN: chừa thanh điều hướng, header 1 hàng, không ép dẹt ===== */
+#han-luxury-modal { left: 84px; padding: 12px; font-size: 12px; }
+.lux-shell { width: min(980px, 100%); height: min(760px, 100%); max-width: 100%; max-height: 100%; min-width: 0; box-sizing: border-box; }
+
+.lux-header { flex-wrap: nowrap; flex-shrink: 0; min-width: 0; }
+.lux-title-wrap { flex: 1 1 0; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.lux-exclusive-tag { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lux-title { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lux-head-right, .lux-perf-switch, .lux-close { flex-shrink: 0; white-space: nowrap; }
+.studio-luxury-jump { flex-shrink: 0; white-space: nowrap; }
+.lux-member-banner, .lux-footer { flex-shrink: 0; }
+
+.lux-body { min-height: 0; }
+.lux-left { width: 290px; flex-shrink: 0; }
+.lux-left > * { flex-shrink: 0; }
+.lux-right { min-width: 0; min-height: 0; }
+.lux-tabs { flex-shrink: 0; min-width: 0; -webkit-overflow-scrolling: touch; }
+.lux-tab { flex-shrink: 0; }
+.lux-pane { min-height: 0; }
+
+@media (max-width: 860px) {
+  #han-luxury-modal { left: 0; bottom: 64px; padding: 0; }
+  .lux-shell { width: 100%; height: 100%; box-shadow: none; }
+  .lux-header { padding: 10px; gap: 6px; }
+  .lux-exclusive-tag { display: none; }
+  .lux-left { width: 100%; }
+  .lux-right { min-height: 46vh; }
+  .studio-luxury-jump { margin-right: 0; }
+}
+
+@media (max-width: 420px) {
+  .lux-perf-btn { padding: 4px 6px; }
+}

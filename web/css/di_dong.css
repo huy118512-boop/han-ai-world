@@ -1,0 +1,725 @@
+/* ================================================================
+   HÂN — DI ĐỘNG ỔN ĐỊNH
+   Lớp cuối cho điện thoại/tablet nhỏ. Không thay đổi logic JS/API.
+   Mục tiêu: không tràn ngang, header/composer ổn định, modal cuộn đúng,
+   bàn phím không che ô nhập, nút không bị ép, safe-area iOS/Android.
+   ================================================================ */
+
+html, body { overflow-x: hidden; }
+body { min-width: 0; }
+.app { width: 100%; max-width: 1180px; min-width: 0; }
+
+/* ---------- Mobile: 0–760px ---------- */
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 60px;
+    height: auto;
+    padding: 8px 10px;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: 48%;
+    overflow: hidden;
+  }
+  .brand .avatar,
+  .account-avatar-btn,
+  .account-avatar-btn .avatar {
+    flex: 0 0 auto;
+  }
+  .brand h1 {
+    max-width: 100%;
+    font-size: max(14px, calc(13px * var(--fs-scale, 1.35)));
+    line-height: 1.15;
+  }
+  .brand p { display: none !important; }
+
+  .top-actions {
+    flex: 0 1 auto;
+    max-width: 52%;
+    min-width: 0;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .top-actions::-webkit-scrollbar { display: none; }
+  .top-actions > * { flex: 0 0 auto; }
+
+  .icon-btn,
+  .home-mini,
+  .account-avatar-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 11px;
+  }
+  .live-btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 9px;
+    border-radius: 11px;
+  }
+  .live-btn #liveModeBtnLabel { display: none; }
+
+  .welcome { padding: 10px 10px 2px; }
+  .welcome-card {
+    border-radius: 17px;
+    padding: 13px 14px;
+  }
+
+  .chat {
+    min-width: 0;
+    padding: 10px 10px calc(112px + env(safe-area-inset-bottom)) ;
+    overscroll-behavior: contain;
+  }
+  .message-row { margin: 8px 0; }
+  .message {
+    max-width: min(90%, 620px);
+    padding: 10px 12px;
+    border-radius: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .message small { font-size: max(14px, calc(9px * var(--fs-scale, 1.35))); }
+
+  /* Composer: luôn nằm trên đáy, không ép textarea thành một hàng quá ngắn. */
+  .composer-wrap {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 7px 9px calc(8px + env(safe-area-inset-bottom));
+  }
+  .composer {
+    width: 100%;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 17px;
+  }
+  .composer textarea {
+    min-width: 0;
+    min-height: 40px;
+    max-height: 132px;
+    padding: 8px 7px;
+  }
+  .send,
+  .mic-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+  }
+  .hint {
+    margin-top: 5px;
+    line-height: 1.3;
+  }
+
+  /* Modals: luôn vừa chiều cao thật của màn hình và cuộn bên trong. */
+  .modal {
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto 0;
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .modal-head { gap: 8px; }
+  .modal-head h2 {
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Settings: một cột, không tràn ngang. */
+  #settingsModal .modal-shell {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  #settingsModal .modal-shell > .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: 21px;
+    padding: 0 12px 14px;
+  }
+  #settingsModal .modal-head {
+    margin: 0 -12px 10px;
+    padding: 13px 14px 11px;
+  }
+  #settingsModal .settings-section {
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 17px;
+  }
+  #settingsModal .han-layer-stack,
+  #settingsModal .persona-groups {
+    grid-template-columns: 1fr;
+  }
+  #settingsModal .persona-toolbar {
+    grid-template-columns: 1fr;
+  }
+  #settingsModal .theme-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #settingsModal .theme-option {
+    min-height: 60px;
+  }
+  #settingsModal .admin-row,
+  #settingsModal .notification-actions,
+  #settingsModal .skin-row-actions {
+    width: 100%;
+  }
+  #settingsModal .admin-row > *,
+  #settingsModal .notification-actions > *,
+  #settingsModal .skin-row-actions > * {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  #settingsModal .custom-notification-form {
+    grid-template-columns: 1fr;
+  }
+  #settingsModal .custom-notification-form .mini-btn {
+    width: 100%;
+  }
+  #settingsModal .notification-control {
+    flex-wrap: wrap;
+  }
+  #settingsModal .time-input,
+  #settingsModal .shift-select {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Panel phụ / history / account: bám mép màn hình, không bị lệch. */
+  .history-panel {
+    width: 100%;
+    max-width: 100%;
+    right: 0;
+    border-radius: 22px 0 0 22px;
+    padding: 17px 13px calc(18px + env(safe-area-inset-bottom));
+  }
+  .app .account-menu {          /* thêm .app để luật này thắng luật account-menu ở dưới */
+    right: 8px;
+    left: 8px;
+    top: 58px;
+    width: auto;
+    max-width: none;
+    border-radius: 17px;
+  }
+
+  /* Landing / intro nhỏ: không để nút bị dính đáy. */
+  .landing,
+  .landing-card,
+  .landing-visual,
+  .han-intro-main {
+    min-width: 0;
+  }
+  .landing-card { width: min(100%, 100%); }
+  .landing-feature-grid { width: 100%; }
+
+  /* Banners: xếp dọc khi thiếu chỗ. */
+  .safety-banner,
+  .demo-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .safety-actions,
+  .demo-progress {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Điện thoại hẹp: 0–380px ---------- */
+@media (max-width: 380px) {
+  .topbar { padding-left: 7px; padding-right: 7px; }
+  .brand { max-width: 42%; }
+  .brand h1 { font-size: max(14px, calc(12.5px * var(--fs-scale, 1.35))); }
+  .top-actions { max-width: 58%; }
+
+  .welcome { padding-left: 8px; padding-right: 8px; }
+  .chat { padding-left: 8px; padding-right: 8px; }
+  .message { max-width: 94%; }
+
+  .composer-wrap { padding-left: 7px; padding-right: 7px; }
+  .composer { gap: 4px; }
+  .send, .mic-btn { width: 38px; height: 38px; min-width: 38px; }
+
+  #settingsModal .theme-grid { grid-template-columns: 1fr; }
+  #settingsModal .settings-section { padding: 12px; }
+  #settingsModal .persona-card { padding: 10px; }
+}
+
+/* ---------- Điện thoại nằm ngang ---------- */
+@media (max-width: 900px) and (orientation: landscape) {
+  .topbar { min-height: 54px; padding-top: 6px; padding-bottom: 6px; }
+  .chat { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .composer-wrap { padding-top: 5px; }
+  .welcome { display: none; }
+  .modal-card {
+    max-height: calc(100dvh - 10px);
+  }
+  #settingsModal .modal-shell > .modal-card {
+    max-height: calc(100dvh - 6px);
+  }
+}
+
+/* ---------- Khi bàn phím cảm ứng mở ---------- */
+@media (max-width: 760px) {
+  @supports (height: 100svh) {
+    .app { min-height: 100svh; }
+  }
+  textarea, input, select { font-size: max(16px, 1em); }
+}
+
+/* iOS: vùng chạm tối thiểu ổn định + bỏ highlight khó chịu. */
+@media (pointer: coarse) {
+  button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+  button { touch-action: manipulation; }
+}
+
+/* =========================================================
+   SETTINGS CLOSE BUTTON — MOBILE/ALL SIZES
+   Neót x nam gọn ben trong goc phai cua modal, khong bay ra ngoai.
+   ========================================================= */
+#settingsModal .modal-shell{
+  position:relative !important;
+  width:min(1080px,96vw) !important;
+  max-width:1080px !important;
+}
+#settingsModal .modal-shell > .modal-card{
+  position:relative !important;
+}
+#settingsModal .modal-close-floating{
+  position:absolute !important;
+  top:12px !important;
+  right:12px !important;
+  z-index:20 !important;
+  width:40px !important;
+  height:40px !important;
+  margin:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:12px !important;
+  background:rgba(255,255,255,.96) !important;
+  color:var(--text) !important;
+  border:1px solid var(--border) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16) !important;
+}
+#settingsModal .modal-close-floating:hover{
+  transform:translateY(-1px);
+}
+@media (max-width:640px){
+  #settingsModal .modal-shell{
+    width:calc(100% - 12px) !important;
+    max-width:none !important;
+    padding:6px !important;
+  }
+  #settingsModal .modal-close-floating{
+    top:10px !important;
+    right:10px !important;
+    width:38px !important;
+    height:38px !important;
+    border-radius:11px !important;
+  }
+}
+
+/* =========================================================
+   FIX CINEMATIC INTRO — KHÔNG BỊ CẮT / BỊ LỚP NỀN CHE NÚT
+   Chỉ chỉnh vùng hiển thị và vùng chạm của 2 nút intro.
+   ========================================================= */
+#hanCinematicIntro {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: block !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#hanCinematicIntro .han-intro-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+#hanCinematicIntro .han-intro-main {
+  position: relative !important;
+  z-index: 3 !important;
+  width: min(824px, calc(100% - 36px)) !important;
+  max-width: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding-top: clamp(24px, 4vh, 44px) !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box !important;
+}
+
+#hanCinematicIntro .han-hud,
+#hanCinematicIntro .han-intro-footer {
+  pointer-events: none !important;
+}
+
+#hanCinematicIntro .han-actions {
+  position: relative !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+  pointer-events: auto !important;
+}
+
+#hanCinematicIntro .han-actions > button {
+  position: relative !important;
+  z-index: 100001 !important;
+  min-height: 48px !important;
+  touch-action: manipulation !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Màn hình thấp: ghim nút ở đáy để luôn bấm được, không bị cắt khỏi khung nhìn. */
+@media (max-height: 560px) {
+  #hanCinematicIntro .han-intro-main {
+    justify-content: flex-start !important;
+    padding-top: 14px !important;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #hanCinematicIntro .han-actions {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    width: min(720px, calc(100% - 24px)) !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border: 1px solid rgba(173, 150, 255, .26) !important;
+    border-radius: 16px !important;
+    background: rgba(13, 13, 29, .94) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .34) !important;
+    backdrop-filter: blur(12px);
+  }
+
+  #hanCinematicIntro .han-actions > button {
+    min-height: 46px !important;
+  }
+
+  #hanCinematicIntro .han-intro-footer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  #hanCinematicIntro .han-actions { gap: 8px !important; }
+  #hanCinematicIntro .han-actions > button { max-width: 100%; }
+}
+/* =========================================================
+   TRANG CHÀO (LANDING) TRÊN ĐIỆN THOẠI — "Chào cậu, Hân ở đây"
+   Vấn đề cũ nhìn thấy trên máy thật:
+     - Thẻ lớn bị tràn/cắt ở mép phải, lề trái-phải không đều.
+     - 3 ô tính năng xếp 2 cột quá hẹp nên tiêu đề bị gãy dòng xấu,
+       ô thứ 3 nằm lẻ loi một nửa hàng.
+     - Tiêu đề quá to, nút bắt đầu không đủ rộng để bấm.
+   Cách sửa: ép mọi khối về đúng chiều rộng màn hình (box-sizing + max-width),
+   xếp ô tính năng thành 1 cột (icon bên trái, chữ bên phải), cho trang cuộn được.
+   Chỉ đổi CSS, không đụng JS/HTML.
+   ========================================================= */
+@media (max-width: 760px) {
+  /* Cho phép cuộn dọc nếu nội dung cao hơn màn hình; chặn cuộn ngang. */
+  #landing.landing {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px calc(14px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+
+  /* Thẻ lớn: đúng bằng chiều rộng màn hình, không tràn mép phải. */
+  .landing-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 18px 14px 16px;
+    border-radius: 22px;
+    gap: 14px;
+    overflow: hidden;
+  }
+  .landing-copy {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Dòng nhãn nhỏ phía trên tiêu đề: cho phép xuống dòng thay vì tràn ra ngoài. */
+  .landing-kicker {
+    display: inline-flex;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 7px 11px;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  /* Tiêu đề: tự co theo chiều rộng màn hình (clamp = nhỏ nhất, lý tưởng, lớn nhất). */
+  .landing-copy h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(30px, 9.5vw, 40px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  .landing-slogan {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Nút bắt đầu: rộng hết hàng, đủ lớn để bấm bằng ngón tay. */
+  .landing-start {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+  }
+
+  /* 3 ô tính năng: 1 cột, icon bên trái - chữ bên phải, không bị bóp hẹp. */
+  .landing-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+    width: 100%;
+  }
+  .landing-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+  .landing-feature > div {
+    min-width: 0;
+  }
+  .landing-feature strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .landing-feature small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  /* Các ô thống kê và dòng ghi chú cuối. */
+  .stat-cards-landing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .landing-note {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+/* Màn hình thật nhỏ: phần minh hoạ (bong bóng chat) chỉ để trang trí nên ẩn đi cho gọn. */
+@media (max-width: 560px) {
+  .landing-visual {
+    display: none;
+  }
+}
+
+/* =========================================================
+   SỬA LỖI MENU TÀI KHOẢN + KHUNG SKIN (hiện sai chỗ)
+   Lỗi: menu bị xếp thẳng vào trang, nút chưa có style (nền xám,
+   viền đen mặc định) và khung Skin to đè lên nội dung.
+   Cách sửa: cho menu nổi (fixed) ở góc phải trên, style lại nút,
+   thu nhỏ khung Skin xuống góc phải dưới.
+   ========================================================= */
+
+/* ---------- 1. Menu tài khoản ---------- */
+.account-menu {
+  position: fixed;
+  top: 64px;
+  right: 12px;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 8px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #2b2540;
+  border: 1px solid #e6e1f5;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  z-index: 9000;
+  display: none;            /* mặc định ẩn */
+}
+
+/* Khi JS mở menu thì hiện ra (thử các tên class hay dùng) */
+.account-menu.open,
+.account-menu.show,
+.account-menu.is-open,
+.account-menu.active {
+  display: block;
+}
+
+/* Phần đầu: avatar + tên */
+.account-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+}
+.account-menu-head strong {
+  display: block;
+  font-size: 15px;
+}
+.account-menu-head small {
+  display: block;
+  font-size: 12px;
+  opacity: .65;
+}
+.account-menu-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+  object-fit: cover;
+}
+
+/* Đường kẻ ngang */
+.account-menu-divider {
+  height: 1px;
+  margin: 6px 0;
+  background: #ece8f7;
+}
+
+/* Mỗi dòng trong menu */
+.account-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.account-menu-item:hover {
+  background: #f3f0ff;
+}
+/* chữ "Hồ sơ", "Cài đặt"... chiếm phần giữa, dấu › đẩy sang phải */
+.account-menu-item > span:nth-child(2) {
+  flex: 1;
+}
+.account-menu-item > b {
+  opacity: .4;
+}
+.account-menu-item.danger {
+  color: #d64557;
+}
+
+/* phần khung skin đã chuyển sang app.css */
+/* =====================================================================
+   ĐỢT 2 — APP SHELL TRÊN ĐIỆN THOẠI: THANH ĐIỀU HƯỚNG ĐÁY
+   - Thanh 4 mục nằm đáy, chừa safe-area (thanh vuốt iOS / nút Android).
+   - Mọi lớp phủ (Sảnh 2D, Phiên Live) dừng ngay trên thanh đáy
+     → joystick của Hân Academy không bao giờ bị thanh đáy che.
+   ===================================================================== */
+@media (max-width: 760px) {
+  :root { --shell-nav-h: 62px; --shell-nav-total: calc(var(--shell-nav-h) + env(safe-area-inset-bottom, 0px)); }
+
+  .app.app-shell {
+    display: block;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .shell-stage {
+    position: fixed;
+    inset: 0 0 var(--shell-nav-total) 0;
+    height: auto;
+  }
+
+  .shell-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 30;
+    flex-direction: row;
+    gap: 0;
+    height: var(--shell-nav-total);
+    padding: 6px 8px env(safe-area-inset-bottom, 0px);
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .shell-nav-brand { display: none; }
+  .shell-nav-items { flex-direction: row; gap: 4px; height: var(--shell-nav-h); align-items: stretch; padding-bottom: 6px; }
+  .shell-tab { flex: 1 1 0; padding: 6px 2px 4px; gap: 3px; font-size: 11px; border-radius: 12px; }
+  .shell-tab svg { width: 21px; height: 21px; }
+  .shell-tab.is-active { background: transparent; }
+  .shell-tab.is-active svg { background: var(--accent-soft); border-radius: 999px; padding: 2px 14px; width: 50px; box-sizing: border-box; height: 25px; }
+
+  /* Chat: composer không cần cộng safe-area nữa vì thanh đáy đã lo */
+  .shell-pane-ai .composer-wrap { padding-bottom: 10px; }
+  .shell-pane-ai .chat { padding-bottom: 110px; }
+  .app .account-menu { top: 58px; }
+
+  .shell-page { padding: 22px 16px 28px; }
+  .shell-page-head h2 { font-size: 21px; }
+  .shell-row { padding: 12px 14px; }
+
+  /* Sảnh 2D + Phiên Live: dừng phía trên thanh đáy */
+  body.shell-ready .shell-academy-layer {
+    left: 0 !important;
+    bottom: var(--shell-nav-total) !important;
+  }
+  body.shell-ready .live-overlay {
+    inset: 0 0 var(--shell-nav-total) 0 !important;
+  }
+
+  /* Toast nổi trên thanh đáy */
+  .toast { bottom: calc(var(--shell-nav-total) + 16px); }
+}
+
+@media (max-width: 760px) {
+  /* Joystick gắn thẳng vào body (position:fixed theo màn hình) → đẩy lên trên thanh đáy.
+     Class .shell-lift do app_shell.js tự gắn khi phát hiện. */
+  body.shell-ready .shell-lift { margin-bottom: var(--shell-nav-total) !important; }
+}

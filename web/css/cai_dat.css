@@ -1,0 +1,448 @@
+/* =========================================================
+   HÂN — CÀI ĐẶT AI & CÀI ĐẶT CÁ NHÂN (Đợt 3 · Indie Cozy)
+   Đồng bộ tông màu Indie Cozy ấm áp của Đợt 2:
+   nền kem giấy (#faf8f5 / #fffcf7), chữ nâu mực (#2f2a24),
+   xanh rêu chủ đạo (#4d7c5f / #3f6a50), vàng mật ấm (#d69e2e),
+   loại bỏ hoàn toàn màu tím gradient / neon cũ.
+   ========================================================= */
+
+:root {
+  --cozy-bg: #faf8f5;
+  --cozy-surface: #fffdf9;
+  --cozy-surface-2: #f4efe6;
+  --cozy-ink: #2f2a24;
+  --cozy-muted: #787066;
+  --cozy-border: rgba(60, 52, 44, 0.13);
+  --cozy-border-strong: rgba(77, 124, 95, 0.34);
+  --cozy-moss: #4d7c5f;
+  --cozy-moss-dark: #3b6249;
+  --cozy-moss-soft: rgba(77, 124, 95, 0.11);
+  --cozy-amber: #c98a2c;
+  --cozy-danger: #b84444;
+  --cozy-danger-soft: rgba(184, 68, 68, 0.09);
+}
+
+/* ----- Thanh chuyển nhanh 2 chế độ AI (Gia sư / Tâm sự) trong tab Hân AI ----- */
+.ai-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cozy-surface-2);
+  border: 1px solid var(--cozy-border);
+}
+
+.ai-mode-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--cozy-muted);
+  padding: 7px 13px;
+  min-height: 34px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.ai-mode-pill:hover {
+  color: var(--cozy-ink);
+}
+
+.ai-mode-pill.is-active {
+  background: var(--cozy-surface);
+  color: var(--cozy-moss-dark);
+  box-shadow: 0 3px 10px rgba(60, 52, 44, 0.09);
+}
+
+/* ----- Modal Cài đặt AI tối giản (4 mục) — Indie Cozy ----- */
+#settingsModal .modal-shell {
+  position: relative !important;
+  width: min(520px, 94vw) !important;
+  max-width: 520px !important;
+  padding: 10px !important;
+}
+
+#settingsModal .modal-shell > .modal-card {
+  position: relative !important;
+  width: 100% !important;
+  max-height: min(88vh, 720px) !important;
+  overflow: auto;
+  padding: 20px !important;
+  border-radius: 24px !important;
+  border: 1px solid var(--cozy-border) !important;
+  background: var(--cozy-bg) !important;
+  color: var(--cozy-ink) !important;
+  box-shadow: 0 22px 60px rgba(47, 42, 36, 0.18) !important;
+}
+
+#settingsModal .modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: -4px -4px 14px !important;
+  padding: 6px 44px 14px 4px !important;
+  background: var(--cozy-bg) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--cozy-border) !important;
+}
+
+#settingsModal .modal-head h2 {
+  margin: 0;
+  font-size: 1.18rem !important;
+  font-weight: 800;
+  color: var(--cozy-ink) !important;
+  letter-spacing: -0.01em;
+}
+
+#settingsModal .modal-close-floating {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  z-index: 20 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 11px !important;
+  background: var(--cozy-surface) !important;
+  color: var(--cozy-ink) !important;
+  border: 1px solid var(--cozy-border) !important;
+  box-shadow: 0 4px 12px rgba(47, 42, 36, 0.08) !important;
+}
+
+.ai-settings-minimal {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-setting-card {
+  padding: 14px 15px;
+  border-radius: 17px;
+  border: 1px solid var(--cozy-border);
+  background: var(--cozy-surface);
+  display: grid;
+  gap: 10px;
+}
+
+.ai-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-setting-copy strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cozy-ink);
+}
+
+.ai-setting-copy small {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.77rem;
+  line-height: 1.4;
+  color: var(--cozy-muted);
+}
+
+/* Chế độ giao diện chat Sáng / Tối & Cỡ chữ */
+.cozy-segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cozy-segmented.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cozy-seg-btn,
+#settingsModal .theme-option,
+#settingsModal .display-option {
+  appearance: none;
+  min-height: 42px !important;
+  padding: 8px 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--cozy-border) !important;
+  background: var(--cozy-bg) !important;
+  color: var(--cozy-ink) !important;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.cozy-seg-btn:hover,
+#settingsModal .theme-option:hover,
+#settingsModal .display-option:hover {
+  border-color: var(--cozy-border-strong) !important;
+  transform: none !important;
+}
+
+.cozy-seg-btn.is-active,
+#settingsModal .theme-option.is-active,
+#settingsModal .display-option.is-active {
+  border-color: var(--cozy-moss) !important;
+  background: var(--cozy-moss-soft) !important;
+  color: var(--cozy-moss-dark) !important;
+  box-shadow: none !important;
+}
+
+#settingsModal .display-option small,
+#settingsModal .theme-option small {
+  font-size: 0.68rem !important;
+  font-weight: 500;
+  color: var(--cozy-muted) !important;
+}
+
+/* Nút xóa lịch sử chat */
+.cozy-danger-btn {
+  appearance: none;
+  border: 1px solid rgba(184, 68, 68, 0.28);
+  background: var(--cozy-danger-soft);
+  color: var(--cozy-danger);
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cozy-danger-btn:hover {
+  background: rgba(184, 68, 68, 0.15);
+  border-color: rgba(184, 68, 68, 0.45);
+}
+
+/* Công tắc bật/tắt theo tông xanh rêu Indie Cozy */
+#settingsModal .switch input:checked + .slider,
+#shellPaneMe .switch input:checked + .slider,
+#shellPaneLive .switch input:checked + .slider {
+  background: var(--cozy-moss) !important;
+}
+
+/* ----- Hàng công tắc Cài đặt chung trong tab Cá nhân ----- */
+.shell-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: var(--cozy-surface);
+  border-bottom: 1px solid var(--cozy-border);
+}
+
+.shell-toggle-row:last-child {
+  border-bottom: 0;
+}
+
+.shell-toggle-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.shell-toggle-copy {
+  min-width: 0;
+}
+
+.shell-toggle-copy strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--cozy-ink);
+}
+
+.shell-toggle-copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--cozy-muted);
+  line-height: 1.35;
+}
+
+/* ----- Chế độ máy yếu (tắt hiệu ứng nặng, blur, chuyển động thừa) ----- */
+body.han-low-power *,
+body.han-low-power *::before,
+body.han-low-power *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.han-low-power .modal-card,
+body.han-low-power .shell-card,
+body.han-low-power .live-pane {
+  box-shadow: none !important;
+}
+
+/* ----- Chế độ tối đồng bộ cho Cài đặt AI & Cá nhân ----- */
+body.theme-dark #settingsModal .modal-shell > .modal-card,
+body.theme-dark #settingsModal .modal-head {
+  background: #1e1c19 !important;
+  color: #efeae2 !important;
+  border-color: rgba(239, 234, 226, 0.12) !important;
+}
+
+body.theme-dark #settingsModal .modal-head h2,
+body.theme-dark .ai-setting-copy strong,
+body.theme-dark .shell-toggle-copy strong {
+  color: #efeae2 !important;
+}
+
+body.theme-dark .ai-setting-card,
+body.theme-dark .shell-toggle-row,
+body.theme-dark #settingsModal .modal-close-floating {
+  background: #272420 !important;
+  color: #efeae2 !important;
+  border-color: rgba(239, 234, 226, 0.12) !important;
+}
+
+body.theme-dark .ai-mode-switch {
+  background: #25221e;
+  border-color: rgba(239, 234, 226, 0.13);
+}
+
+body.theme-dark .ai-mode-pill {
+  color: #b7afa3;
+}
+
+body.theme-dark .ai-mode-pill.is-active {
+  background: #33302a;
+  color: #9fd0b0;
+}
+
+body.theme-dark .cozy-seg-btn,
+body.theme-dark #settingsModal .theme-option,
+body.theme-dark #settingsModal .display-option {
+  background: #1e1c19 !important;
+  color: #efeae2 !important;
+  border-color: rgba(239, 234, 226, 0.13) !important;
+}
+
+body.theme-dark .cozy-seg-btn.is-active,
+body.theme-dark #settingsModal .theme-option.is-active,
+body.theme-dark #settingsModal .display-option.is-active {
+  background: rgba(111, 175, 134, 0.2) !important;
+  border-color: #6faf86 !important;
+  color: #b5e2c4 !important;
+}
+
+/* ----- Cô lập hoàn toàn tab Live để không bao giờ tràn sang Hân Academy ----- */
+#shellPaneLive {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#shellPaneLive:not(.is-active) {
+  display: none !important;
+}
+
+#liveOverlay.is-tab-mounted {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 440px;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+
+body:not([data-shell-tab="live"]) #liveOverlay,
+#shellPaneLive:not(.is-active) #liveOverlay {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.shell-live-workspace {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 18px 16px 96px;
+  display: grid;
+  gap: 14px;
+}
+
+.shell-live-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--cozy-border);
+  background: var(--cozy-surface);
+}
+
+.shell-live-toolbar-copy h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--cozy-ink);
+}
+
+.shell-live-toolbar-copy p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--cozy-muted);
+}
+
+.shell-live-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.theme-dark .shell-live-toolbar {
+  background: #26231f;
+  border-color: rgba(239, 234, 226, 0.12);
+}
+
+body.theme-dark .shell-live-toolbar-copy h2 {
+  color: #efeae2;
+}
+
+body.theme-dark .shell-live-toolbar-copy p {
+  color: #aba397;
+}
+
+@media (max-width: 640px) {
+  .ai-mode-pill {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .cozy-segmented.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #settingsModal .modal-shell > .modal-card {
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+}

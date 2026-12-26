@@ -1,0 +1,159 @@
+/* Sơ đồ kiến trúc toàn diện Hân AI (tab Sơ đồ của trang quản trị). Mọi class đều có tiền tố hso- và mọi luật đều nằm trong #hso-root hoặc #hso-drawer, nên không làm đổi giao diện admin cũ. Thay cho so_do_he_thong.css. */
+/* ===== 1. Nền chung thay cho Tailwind preflight (chỉ trong vùng sơ đồ) ===== */
+#hso-root{margin-bottom:16px;min-width:0;max-width:100%;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1e293b;line-height:1.5;-webkit-font-smoothing:antialiased} /* Thẻ gốc co được, đặt phông và màu chữ. */
+#hso-root *,#hso-root *::before,#hso-root *::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb} /* Cách tính khung và viền mặc định như Tailwind. */
+#hso-root ul,#hso-root ol{list-style:none;margin:0;padding:0} /* Danh sách không chấm, không lề. */
+#hso-root h2,#hso-root h3,#hso-root h4,#hso-root p{margin:0;font-size:inherit;font-weight:inherit} /* Tiêu đề và đoạn văn không tự có cỡ chữ, lề. */
+#hso-root svg{display:block;vertical-align:middle} /* SVG không để hở dòng. */
+#hso-root .hso-inline-flex svg{display:inline-block} /* Mũi tên chú giải nằm cùng hàng với chữ. */
+#hso-root button{font-family:inherit;margin:0} /* Nút dùng cùng phông với sơ đồ. */
+/* ===== 2. Thanh công cụ: bộ lọc luồng, zoom, in ===== */
+#hso-root .hso-toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:10px 0 6px} /* Hàng công cụ, xuống dòng khi hẹp. */
+#hso-root .hso-filters{display:flex;flex-wrap:wrap;gap:6px} /* Nhóm 7 nút lọc luồng. */
+#hso-root .hso-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center} /* Nhóm zoom và nút in. */
+#hso-root .hso-zoomgroup{display:flex;align-items:center;padding:2px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px} /* Khung chứa các nút zoom. */
+#hso-root .hso-zoom-btn{font-size:11px;font-weight:600;padding:4px 10px;border:0;border-radius:6px;background:transparent;color:#334155;cursor:pointer;white-space:nowrap} /* Nút zoom nhỏ. */
+#hso-root .hso-zoom-btn.hso-active{background:#1e293b;color:#fff} /* Nút zoom đang chọn. */
+#hso-root .hso-print-btn{font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:0;background:#4f46e5;color:#fff;cursor:pointer;white-space:nowrap} /* Nút in / xuất PDF. */
+#hso-root .hso-print-btn:hover{background:#4338ca} /* Nút in sáng đậm hơn khi rê chuột. */
+#hso-root .hso-hint{margin:0 0 10px;font-size:12px;line-height:1.6;color:#64748b} /* Dòng hướng dẫn cách dùng. */
+/* ===== 3. Khung cuộn, sân khấu zoom và tờ sơ đồ ===== */
+#hso-root .hso-scroll{overflow-x:auto;overflow-y:hidden;border:1px solid #ece8f2;border-radius:14px;background:#f8f9fc;padding:12px} /* Khung cuộn ngang khi zoom lớn hơn chiều rộng admin. */
+#hso-root .hso-stage{position:relative;overflow:hidden;margin:0 auto} /* Sân khấu: JS đặt chiều rộng/cao đúng bằng tờ sơ đồ sau khi zoom. */
+#hso-root .hso-sheet{position:absolute;left:0;top:0;width:1560px;min-width:1560px;transform-origin:0 0;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 12px 34px -14px rgba(15,23,42,.12);padding:18px 22px 18px 46px} /* Tờ sơ đồ cố định 1560px; hành lang trái cho mũi tên Admin về học sinh. */
+#hso-root .hso-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible} /* Lớp SVG mũi tên nằm DƯỚI các khối (z-index 5 < 10) nên không đè lên chữ. */
+#hso-root .hso-printdoc{background:#fff} /* Dùng trong khung ẩn khi in. */
+/* ===== 4. Tiện ích thay cho Tailwind CDN (đã bỏ phụ thuộc mạng) ===== */
+#hso-root .hso-border{border:1px solid #e5e7eb} /* Viền 1px mặc định. */
+#hso-root .hso-border-b{border-bottom:1px solid #e5e7eb} /* Viền dưới 1px. */
+#hso-root .hso-border-amber-200o90{border-color:rgba(253,230,138,0.9)} /* Màu viền amber-200. */
+#hso-root .hso-border-amber-300{border-color:#fcd34d} /* Màu viền amber-300. */
+#hso-root .hso-border-emerald-200{border-color:#a7f3d0} /* Màu viền emerald-200. */
+#hso-root .hso-border-indigo-200{border-color:#c7d2fe} /* Màu viền indigo-200. */
+#hso-root .hso-border-rose-200{border-color:#fecdd3} /* Màu viền rose-200. */
+#hso-root .hso-border-rose-300{border-color:#fda4af} /* Màu viền rose-300. */
+#hso-root .hso-border-slate-200{border-color:#e2e8f0} /* Màu viền slate-200. */
+#hso-root .hso-bg-amber-100{background:#fef3c7} /* Màu nền amber-100. */
+#hso-root .hso-bg-emerald-100{background:#d1fae5} /* Màu nền emerald-100. */
+#hso-root .hso-bg-indigo-100{background:#e0e7ff} /* Màu nền indigo-100. */
+#hso-root .hso-bg-rose-100{background:#ffe4e6} /* Màu nền rose-100. */
+#hso-root .hso-flex{display:flex} /* Hiển thị kiểu flex. */
+#hso-root .hso-flex-col{flex-direction:column} /* Xếp dọc. */
+#hso-root .hso-flex-wrap{flex-wrap:wrap} /* Cho phép xuống dòng. */
+#hso-root .hso-font-bold{font-weight:700} /* Chữ đậm. */
+#hso-root .hso-font-extrabold{font-weight:800} /* Chữ rất đậm. */
+#hso-root .hso-font-semibold{font-weight:600} /* Chữ đậm vừa. */
+#hso-root .hso-gap-1p5{gap:0.375rem} /* Khoảng cách 1.5. */
+#hso-root .hso-gap-2{gap:0.5rem} /* Khoảng cách 2. */
+#hso-root .hso-gap-2p5{gap:0.625rem} /* Khoảng cách 2.5. */
+#hso-root .hso-gap-3{gap:0.75rem} /* Khoảng cách 3. */
+#hso-root .hso-gap-3p5{gap:0.875rem} /* Khoảng cách 3.5. */
+#hso-root .hso-gap-4{gap:1rem} /* Khoảng cách 4. */
+#hso-root .hso-gap-5{gap:1.25rem} /* Khoảng cách 5. */
+#hso-root .hso-grid{display:grid} /* Hiển thị kiểu lưới. */
+#hso-root .hso-grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))} /* Lưới 2 cột. */
+#hso-root .hso-grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))} /* Lưới 7 cột. */
+#hso-root .hso-h-4{height:1rem} /* Kích thước h 4. */
+#hso-root .hso-inline-flex{display:inline-flex} /* Flex nội tuyến. */
+#hso-root .hso-items-center{align-items:center} /* Căn giữa theo chiều dọc. */
+#hso-root .hso-items-end{align-items:flex-end} /* Căn đáy. */
+#hso-root .hso-items-start{align-items:flex-start} /* Căn đỉnh. */
+#hso-root .hso-items-stretch{align-items:stretch} /* Giãn đều chiều cao. */
+#hso-root .hso-justify-between{justify-content:space-between} /* Dàn đều hai đầu. */
+#hso-root .hso-leading-snug{line-height:1.375} /* Giãn dòng vừa. */
+#hso-root .hso-m-0{margin:0} /* Bỏ lề. */
+#hso-root .hso-mb-1{margin-bottom:0.25rem} /* Khoảng đệm/lề mb 1. */
+#hso-root .hso-mb-2p5{margin-bottom:0.625rem} /* Khoảng đệm/lề mb 2.5. */
+#hso-root .hso-mb-4{margin-bottom:1rem} /* Khoảng đệm/lề mb 4. */
+#hso-root .hso-mb-5{margin-bottom:1.25rem} /* Khoảng đệm/lề mb 5. */
+#hso-root .hso-mt-6{margin-top:1.5rem} /* Khoảng đệm/lề mt 6. */
+#hso-root .hso-pb-1{padding-bottom:0.25rem} /* Khoảng đệm/lề pb 1. */
+#hso-root .hso-pb-2{padding-bottom:0.5rem} /* Khoảng đệm/lề pb 2. */
+#hso-root .hso-pb-2p5{padding-bottom:0.625rem} /* Khoảng đệm/lề pb 2.5. */
+#hso-root .hso-px-1{padding-left:0.25rem;padding-right:0.25rem} /* Khoảng đệm/lề px 1. */
+#hso-root .hso-px-2{padding-left:0.5rem;padding-right:0.5rem} /* Khoảng đệm/lề px 2. */
+#hso-root .hso-py-0p5{padding-top:0.125rem;padding-bottom:0.125rem} /* Khoảng đệm/lề py 0.5. */
+#hso-root .hso-rounded-full{border-radius:9999px} /* Bo tròn hẳn. */
+#hso-root .hso-text-10p5px{font-size:10.5px} /* Cỡ chữ 10.5px. */
+#hso-root .hso-text-10px{font-size:10px} /* Cỡ chữ 10px. */
+#hso-root .hso-text-11px{font-size:11px} /* Cỡ chữ 11px. */
+#hso-root .hso-text-12p5px{font-size:12.5px} /* Cỡ chữ 12.5px. */
+#hso-root .hso-text-16px{font-size:16px} /* Cỡ chữ 16px. */
+#hso-root .hso-text-9p5px{font-size:9.5px} /* Cỡ chữ 9.5px. */
+#hso-root .hso-text-amber-800{color:#92400e} /* Màu chữ amber-800. */
+#hso-root .hso-text-amber-900{color:#78350f} /* Màu chữ amber-900. */
+#hso-root .hso-text-amber-950{color:#451a03} /* Màu chữ amber-950. */
+#hso-root .hso-text-emerald-700{color:#047857} /* Màu chữ emerald-700. */
+#hso-root .hso-text-emerald-800{color:#065f46} /* Màu chữ emerald-800. */
+#hso-root .hso-text-indigo-700{color:#4338ca} /* Màu chữ indigo-700. */
+#hso-root .hso-text-indigo-800{color:#3730a3} /* Màu chữ indigo-800. */
+#hso-root .hso-text-rose-700{color:#be123c} /* Màu chữ rose-700. */
+#hso-root .hso-text-rose-800{color:#9f1239} /* Màu chữ rose-800. */
+#hso-root .hso-text-sky-800{color:#075985} /* Màu chữ sky-800. */
+#hso-root .hso-text-slate-600{color:#475569} /* Màu chữ slate-600. */
+#hso-root .hso-text-slate-700{color:#334155} /* Màu chữ slate-700. */
+#hso-root .hso-text-slate-900{color:#0f172a} /* Màu chữ slate-900. */
+#hso-root .hso-text-teal-800{color:#115e59} /* Màu chữ teal-800. */
+#hso-root .hso-text-violet-800{color:#5b21b6} /* Màu chữ violet-800. */
+#hso-root .hso-tracking-tight{letter-spacing:-.025em} /* Chữ sát nhau. */
+#hso-root .hso-tracking-wider{letter-spacing:.05em} /* Chữ thưa. */
+#hso-root .hso-uppercase{text-transform:uppercase} /* IN HOA. */
+/* ===== 5. Màu, khối và trạng thái lọc (cổng từ sơ đồ mới) ===== */
+#hso-root .hso-code-tag{font-family: 'JetBrains Mono', monospace; font-size: 9.8px; background: rgba(15, 23, 42, 0.065); color: #0f172a; padding: 0.5px 4px; border-radius: 4px; font-weight: 500; word-break: break-word;} /* Nhãn tên file/hàm dạng mã. */
+#hso-root .hso-node-box{position: relative; z-index: 10; border-radius: 12px; border-width: 1.5px; border-style: solid; padding: 8.5px 10.5px; background-color: #ffffff; background-clip: padding-box; cursor: pointer; transition: opacity 0.22s ease, filter 0.22s ease, transform 0.16s ease, box-shadow 0.2s ease;} /* Hộp khối trên sơ đồ. */
+#hso-root .hso-node-box:hover{transform: translateY(-1px); box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.14);} /* Hộp khối trên sơ đồ. */
+#hso-root .hso-node-title{font-size: 11.8px; font-weight: 700; line-height: 1.28; display: flex; align-items: center; gap: 5px; margin-bottom: 3.5px;} /* Tiêu đề khối. */
+#hso-root .hso-node-body{font-size: 10.4px; line-height: 1.4; color: #334155;} /* Nội dung khối. */
+#hso-root .hso-node-body ul{margin: 2.5px 0 0 0; padding-left: 13px;} /* Nội dung khối. */
+#hso-root .hso-node-body li{margin-bottom: 1.5px;} /* Nội dung khối. */
+#hso-root .hso-c-violet{background: #f5f3ff; border-color: #c4b5fd;} /* Màu/kiểu khối c-violet. */
+#hso-root .hso-c-violet .hso-node-title{color: #4c1d95;} /* Màu/kiểu khối c-violet. */
+#hso-root .hso-c-indigo{background: #eef2ff; border-color: #a5b4fc;} /* Màu/kiểu khối c-indigo. */
+#hso-root .hso-c-indigo .hso-node-title{color: #312e81;} /* Màu/kiểu khối c-indigo. */
+#hso-root .hso-c-blue{background: #eff6ff; border-color: #93c5fd;} /* Màu/kiểu khối c-blue. */
+#hso-root .hso-c-blue .hso-node-title{color: #1e3a8a;} /* Màu/kiểu khối c-blue. */
+#hso-root .hso-c-cyan{background: #ecfeff; border-color: #67e8f9;} /* Màu/kiểu khối c-cyan. */
+#hso-root .hso-c-cyan .hso-node-title{color: #155e75;} /* Màu/kiểu khối c-cyan. */
+#hso-root .hso-c-green{background: #ecfdf5; border-color: #86efac;} /* Màu/kiểu khối c-green. */
+#hso-root .hso-c-green .hso-node-title{color: #065f46;} /* Màu/kiểu khối c-green. */
+#hso-root .hso-c-emerald{background: #ecfdf5; border-color: #34d399;} /* Màu/kiểu khối c-emerald. */
+#hso-root .hso-c-emerald .hso-node-title{color: #047857;} /* Màu/kiểu khối c-emerald. */
+#hso-root .hso-c-amber{background: #fffbeb; border-color: #fcd34d;} /* Màu/kiểu khối c-amber. */
+#hso-root .hso-c-amber .hso-node-title{color: #92400e;} /* Màu/kiểu khối c-amber. */
+#hso-root .hso-c-orange{background: #fff7ed; border-color: #fdba74;} /* Màu/kiểu khối c-orange. */
+#hso-root .hso-c-orange .hso-node-title{color: #9a3412;} /* Màu/kiểu khối c-orange. */
+#hso-root .hso-c-rose{background: #fff1f2; border-color: #fda4af;} /* Màu/kiểu khối c-rose. */
+#hso-root .hso-c-rose .hso-node-title{color: #9f1239;} /* Màu/kiểu khối c-rose. */
+#hso-root .hso-c-teal{background: #f0fdfa; border-color: #5eead4;} /* Màu/kiểu khối c-teal. */
+#hso-root .hso-c-teal .hso-node-title{color: #115e59;} /* Màu/kiểu khối c-teal. */
+#hso-root .hso-c-slate-dashed{background: #f8fafc; border-color: #94a3b8; border-style: dashed;} /* Màu/kiểu khối c-slate-dashed. */
+#hso-root .hso-c-slate-dashed .hso-node-title{color: #334155;} /* Màu/kiểu khối c-slate-dashed. */
+#hso-root .hso-c-admin-shell{background: #fffdf5; border: 1.8px solid #f59e0b; border-radius: 16px; padding: 12px 14px; position: relative; z-index: 10;} /* Khung lớn của trang Admin. */
+#hso-root .hso-admin-subcard{background: #ffffff; border: 1.25px solid #fde68a; border-radius: 10px; padding: 8px 9px; cursor: pointer; transition: all 0.18s ease;} /* Thẻ con trong khung Admin. */
+#hso-root .hso-admin-subcard:hover{border-color: #f59e0b; box-shadow: 0 6px 14px -6px rgba(180, 83, 9, 0.22); transform: translateY(-1px);} /* Thẻ con trong khung Admin. */
+#hso-root .hso-is-dimmed{opacity: 0.18 !important; filter: grayscale(55%);} /* Khối bị làm mờ khi lọc luồng. */
+#hso-root .hso-is-focused{opacity: 1 !important; filter: none !important; box-shadow: 0 0 0 2.5px rgba(79, 70, 229, 0.52), 0 10px 22px -8px rgba(15, 23, 42, 0.16) !important; z-index: 15;} /* Khối được tô sáng khi lọc luồng. */
+#hso-root .hso-edge-path{transition: opacity 0.22s ease, stroke-width 0.18s ease;} /* Mũi tên có chuyển động mượt. */
+#hso-root .hso-edge-dimmed{opacity: 0.1 !important;} /* Mũi tên bị làm mờ. */
+#hso-root .hso-edge-focused{opacity: 1 !important; stroke-width: 2.35 !important;} /* Mũi tên được nhấn. */
+#hso-root .hso-ctrl-btn{font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; color: #334155; cursor: pointer; transition: all 0.16s ease; white-space: nowrap;} /* Nút điều khiển trên thanh công cụ. */
+#hso-root .hso-ctrl-btn:hover{background: #f8fafc; border-color: #cbd5e1;} /* Nút điều khiển trên thanh công cụ. */
+#hso-root .hso-ctrl-btn.hso-active{background: #1e293b; color: #ffffff; border-color: #1e293b;} /* Nút điều khiển trên thanh công cụ. */
+#hso-root .hso-sheet .hso-uppercase,#hso-root .hso-sheet .hso-border-b{position:relative;z-index:12;background-color:#fff} /* Tiêu đề cột và nhãn: nằm trên lớp mũi tên, có nền trắng đục để đường nối không xuyên qua chữ. */
+#hso-root .hso-admin-subcard{position:relative;z-index:1;background-color:#fff} /* Thẻ con Admin có nền đục. */
+/* ===== 6. Hộp chú thích khi bấm khối (gắn vào body nên viết riêng) ===== */
+#hso-drawer{position:fixed;right:18px;bottom:18px;width:410px;max-width:calc(100vw - 32px);background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 20px 48px -12px rgba(15,23,42,.25);padding:14px 16px;z-index:1000;display:none;font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1e293b;box-sizing:border-box} /* Hộp nổi góc phải dưới. */
+#hso-drawer *{box-sizing:border-box} /* Khung tính cả padding. */
+#hso-drawer.hso-open{display:block;animation:hso-slideUp .18s ease-out} /* Mở hộp có hiệu ứng trượt lên. */
+@keyframes hso-slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} /* Hiệu ứng trượt lên. */
+#hso-drawer .hso-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px} /* Hàng tiêu đề và nút đóng. */
+#hso-drawer #hso-drawer-title{font-size:13px;font-weight:800;line-height:1.4;color:#0f172a} /* Tên khối đang xem. */
+#hso-drawer #hso-drawer-close{width:24px;height:24px;flex-shrink:0;border:0;border-radius:6px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700;cursor:pointer} /* Nút đóng. */
+#hso-drawer #hso-drawer-close:hover{background:#e2e8f0} /* Nút đóng sáng đậm hơn khi rê chuột. */
+#hso-drawer #hso-drawer-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px} /* Hàng nhãn file và hàm. */
+#hso-drawer .hso-badge{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:10px;font-weight:500;padding:1px 6px;border-radius:4px;border:1px solid;word-break:break-word} /* Nhãn mã. */
+#hso-drawer .hso-badge-file{background:#eef2ff;color:#312e81;border-color:#c7d2fe} /* Nhãn tên file. */
+#hso-drawer .hso-badge-fn{background:#fffbeb;color:#78350f;border-color:#fde68a} /* Nhãn hàm / cấu hình. */
+#hso-drawer #hso-drawer-body{margin:0;font-size:12px;line-height:1.65;color:#334155} /* Nội dung giải thích. */
+/* ===== 7. In khổ A4 ngang (chạy trong khung ẩn do JS tạo, không đụng trang admin) ===== */
+@media print{#hso-root.hso-printdoc{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact} #hso-root.hso-printdoc .hso-sheet{position:relative!important;transform:none!important;zoom:.67;box-shadow:none;border:1px solid #cbd5e1;border-radius:12px;margin:0 auto;page-break-inside:avoid}} /* Tờ sơ đồ thu 67% để vừa 1 trang A4 ngang. */
