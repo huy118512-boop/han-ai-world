@@ -1,0 +1,20 @@
+HƯỚNG DẪN CHẠY KIỂM THỬ 90 CÂU ROUTING + 60 CÂU RAG ĐỐI CHỨNG
+================================================================
+Giải nén thư mục này đặt cạnh dự án Hân AI, bật server local (uvicorn main:app --port 8000) rồi mở CMD chạy từng bước:
+
+BƯỚC 1 — Chạy thử nhanh 5 câu để kiểm tra kết nối & đăng nhập:
+  python run_benchmark_routing_rag.py --username TAI_KHOAN --password MAT_KHAU --mode routing --limit 5
+
+BƯỚC 2 — Chạy đủ 90 câu Routing + 60 câu RAG (khi đang BẬT USE_SELF_RAG_AGENT=true trong .env):
+  python run_benchmark_routing_rag.py --username TAI_KHOAN --password MAT_KHAU --mode all --tag self_rag_on --delay 1.5
+
+BƯỚC 3 — Đổi .env thành USE_SELF_RAG_AGENT=false, khởi động lại server, rồi chạy đối chứng 60 câu RAG (OFF):
+  python run_benchmark_routing_rag.py --username TAI_KHOAN --password MAT_KHAU --mode rag --tag self_rag_off --delay 1.5
+
+BƯỚC 4 — Xuất tự động bảng so sánh đối chứng (OFF vs ON):
+  python run_benchmark_routing_rag.py --compare ket_qua_kiem_thu/results_rag_60_self_rag_off.csv ket_qua_kiem_thu/results_rag_60_self_rag_on.csv
+
+KẾT QUẢ ĐẦU RA (trong thư mục ket_qua_kiem_thu/):
+  - results_routing_90.csv + SUMMARY_ROUTING_90.md (90 câu Routing)
+  - results_rag_60_self_rag_on.csv & results_rag_60_self_rag_off.csv (60 câu RAG đối chứng)
+  - SUMMARY_RAG_AB_COMPARE.md (Bảng đối chứng dán thẳng vào báo cáo)

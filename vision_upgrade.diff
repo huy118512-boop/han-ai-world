@@ -1,0 +1,199 @@
+--- /mnt/user-data/uploads/main.py	2026-09-18 13:04:06.919693000 +0000
++++ main.py	2026-09-18 13:08:38.635039542 +0000
+@@ -285,14 +285,35 @@
+     or "openai/gpt-oss-120b"
+ )
+ 
+-# Model dùng riêng cho Vision (Live Mode) — phải là model Groq hỗ trợ ảnh
+-# (ví dụ các dòng "llama-4-scout"/"llama-4-maverick" hoặc "llama-3.2-*-vision"
+-# tuỳ vào những gì tài khoản Groq của bạn đang có quyền dùng). Có thể đổi
+-# qua .env (GROQ_VISION_MODEL) mà không cần sửa code.
++# Model dùng riêng cho Vision (Live Mode) — phải là model Groq hỗ trợ ảnh.
++#
++# LƯU Ý QUAN TRỌNG (đã xác minh trên console.groq.com/docs/vision): dòng
++# "llama-4-scout"/"llama-4-maverick" — vốn là mặc định cũ ở đây — ĐÃ BỊ GROQ
++# KHAI TỬ (deprecated). Nếu .env vẫn trỏ tới các model này, MỌI request ảnh
++# sẽ rơi thẳng vào nhánh except trong generate_vision_answer() và Hân sẽ luôn
++# trả lời kiểu "chưa xem được ảnh", bất kể ảnh gửi lên có hợp lệ hay không.
++#
++# Model vision hiện hành do Groq cung cấp (kiểm tra lại định kỳ tại link trên
++# vì danh sách này có thể đổi):
++#   - qwen/qwen3.6-27b  -> ổn định hơn, tối đa 5 ảnh/request, dùng làm PRIMARY.
++#   - qwen/qwen3.8-27b  -> mạnh hơn (reasoning effort tuỳ chỉnh) nhưng đang ở
++#                          preview và chỉ nhận tối đa 3 ảnh/request; dùng làm
++#                          FALLBACK khi model chính lỗi/quá tải.
++# Có thể đổi qua .env (GROQ_VISION_MODEL / GROQ_VISION_MODEL_FALLBACK) mà
++# không cần sửa code.
+ VISION_MODEL_NAME = (
+-    os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct").strip()
+-    or "meta-llama/llama-4-scout-17b-16e-instruct"
++    os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.6-27b").strip()
++    or "qwen/qwen3.6-27b"
+ )
++VISION_MODEL_FALLBACK = (
++    os.getenv("GROQ_VISION_MODEL_FALLBACK", "qwen/qwen3.8-27b").strip()
++    or "qwen/qwen3.8-27b"
++)
++# Danh sách model sẽ thử LẦN LƯỢT cho mỗi request ảnh — trùng tên thì bỏ qua,
++# và chỉ giữ fallback nếu nó khác model chính (tránh gọi lặp vô ích).
++VISION_MODEL_CANDIDATES: list[str] = [
++    m for m in dict.fromkeys([VISION_MODEL_NAME, VISION_MODEL_FALLBACK]) if m
++]
+ 
+ # Model dùng cho Speech-to-Text (nhận diện giọng nói) — Groq Whisper, dùng
+ # CHUNG bộ GROQ_API_KEY_* / key_manager với chat và vision, không cần thêm
+@@ -1544,7 +1565,11 @@
+     persona_type: str,
+     memory: dict[str, Any],
+     crisis_level: str = "none",
+-) -> str:
++) -> tuple[str, str]:
++    """Trả về (câu_trả_lời, model_thực_sự_đã_dùng).
++
++    model_thực_sự_đã_dùng có thể khác VISION_MODEL_NAME nếu cơ chế fallback
++    trong VISION_MODEL_CANDIDATES đã phải rơi xuống model dự phòng."""
+     persona_line = {
+         "female": "Giữ đúng vibe cạ cứng Gen Z nữ tính, đáng yêu, slang nhẹ và emoji hợp ngữ cảnh.",
+         "neutral": "Giữ giọng trung lập, điềm tĩnh, khách quan.",
+@@ -1590,42 +1615,64 @@
+         "hãy nhận xét tự nhiên về những gì Hân thấy.)"
+     )
+ 
+-    try:
+-        response = await key_manager.execute(
+-            lambda client: client.chat.completions.create(
+-                model=VISION_MODEL_NAME,
+-                messages=[
+-                    {"role": "system", "content": system_prompt},
++    def _build_vision_messages() -> list[dict[str, Any]]:
++        return [
++            {"role": "system", "content": system_prompt},
++            {
++                "role": "user",
++                "content": [
++                    {"type": "text", "text": user_text},
+                     {
+-                        "role": "user",
+-                        "content": [
+-                            {"type": "text", "text": user_text},
+-                            {
+-                                "type": "image_url",
+-                                "image_url": {"url": image_data_url},
+-                            },
+-                        ],
++                        "type": "image_url",
++                        "image_url": {"url": image_data_url},
+                     },
+                 ],
+-                temperature=0.8,
+-                max_tokens=700,
+-                # BUGFIX: VISION_MODEL_NAME (llama-4-scout, model VISION chứ
+-                # không phải reasoning) KHÔNG hỗ trợ tham số reasoning_format.
+-                # Trước đây dòng "reasoning_format='hidden'" bị chép nhầm từ
+-                # generate_answer() (dùng model reasoning openai/gpt-oss) sang
+-                # đây, khiến Groq trả lỗi 400 "unsupported parameter" ở MỌI
+-                # request ảnh -> generate_vision_answer() luôn rơi vào nhánh
+-                # except bên dưới -> Hân "không nhận diện được hình ảnh".
+-                # Model vision không sinh <think>...</think> nên không cần
+-                # (và không được phép) set tham số này.
++            },
++        ]
++
++    # NÂNG CẤP: thử LẦN LƯỢT qua VISION_MODEL_CANDIDATES (mặc định
++    # qwen/qwen3.6-27b -> qwen/qwen3.8-27b) thay vì chỉ gọi đúng 1 model cố
++    # định. Nếu model đầu tiên bị lỗi (quá tải, rate limit, bị Groq khai tử
++    # đột ngột...), tự động rơi xuống model kế tiếp trước khi thật sự báo
++    # lỗi cho người dùng — giảm mạnh tỉ lệ Hân "không xem được ảnh" do vấn đề
++    # phía model chứ không phải do ảnh gửi lên có vấn đề.
++    response = None
++    last_error: Exception | None = None
++    used_model = VISION_MODEL_NAME
++
++    for candidate_model in VISION_MODEL_CANDIDATES:
++        try:
++            response = await key_manager.execute(
++                lambda client, _model=candidate_model: client.chat.completions.create(
++                    model=_model,
++                    messages=_build_vision_messages(),
++                    temperature=0.8,
++                    max_tokens=700,
++                    # BUGFIX (giữ nguyên từ trước): các model vision hiện tại
++                    # (qwen3.6-27b/qwen3.8-27b) KHÔNG hỗ trợ tham số
++                    # reasoning_format — tham số đó chỉ dành cho model reasoning
++                    # (openai/gpt-oss-*) dùng trong generate_answer(). Tuyệt đối
++                    # không set lại tham số này ở đây, nếu không Groq sẽ trả lỗi
++                    # 400 "unsupported parameter" ở MỌI request ảnh.
++                )
+             )
+-        )
+-    except Exception as error:
+-        _log_groq_error(error)
++            used_model = candidate_model
++            last_error = None
++            break
++        except Exception as error:
++            last_error = error
++            _log_groq_error(error)
++            logger.warning(
++                "[VISION][MODEL_FAILED] model=%s -> thử model kế tiếp (nếu còn)",
++                candidate_model,
++            )
++            continue
++
++    if last_error is not None or response is None:
+         return (
+             "Hân bị lỗi kết nối lúc xử lý ảnh nên chưa xem được 🥺|||"
+             "Cậu gửi lại ảnh giúp Hân xíu nha, chắc chắn Hân sẽ xem kỹ!"
+-        )
++        ), used_model
+ 
+     if isinstance(response, str):
+         text_response = response.strip()
+@@ -1633,17 +1680,20 @@
+             return (
+                 "Hân bị lỗi kết nối lúc xử lý ảnh nên chưa xem được 🥺|||"
+                 "Cậu gửi lại ảnh giúp Hân xíu nha, chắc chắn Hân sẽ xem kỹ!"
+-            )
+-        return text_response
++            ), used_model
++        return text_response, used_model
+ 
+     choices = getattr(response, "choices", None) or []
+     if choices:
+         message = getattr(choices[0], "message", None)
+         answer = getattr(message, "content", None)
+         if answer:
+-            return str(answer).strip()
++            return str(answer).strip(), used_model
+ 
+-    return "Hân nhận được ảnh rồi nè, mà chưa nghĩ ra gì để nói xíu 🥺|||Cậu kể thêm cho Hân nghe đi!"
++    return (
++        "Hân nhận được ảnh rồi nè, mà chưa nghĩ ra gì để nói xíu 🥺|||Cậu kể thêm cho Hân nghe đi!",
++        used_model,
++    )
+ 
+ 
+ # --------------------------------------------------------------------------
+@@ -3534,11 +3584,12 @@
+             client_id=request.client_id,
+         )
+ 
++    used_vision_model = VISION_MODEL_NAME
+     if assessment["level"] == "immediate":
+         answer = IMMEDIATE_SAFETY_MESSAGE
+     else:
+         try:
+-            answer = await generate_vision_answer(
++            answer, used_vision_model = await generate_vision_answer(
+                 image_data_url=image_data_url,
+                 caption=caption,
+                 persona_type=request.persona_type,
+@@ -3585,7 +3636,7 @@
+     return VisionResponse(
+         reply=answer or FALLBACK_RESPONSE,
+         emotion=emotion,
+-        model=VISION_MODEL_NAME,
++        model=used_vision_model,
+         safety_level=assessment["level"],
+         crisis_alert=assessment["alert"],
+     )

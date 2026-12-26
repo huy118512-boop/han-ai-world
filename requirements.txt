@@ -1,0 +1,17 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-dotenv>=1.0,<2
+pydantic>=2.7,<3
+groq>=0.33,<1
+google-genai>=2.28.0,<3
+chromadb>=1.5,<2
+langgraph>=0.2,<1
+rank_bm25>=0.2,<1
+reportlab>=4.0,<5
+pytest>=8.0,<10
+httpx>=0.28,<1
+psutil>=5.9,<8
+edge-tts>=7.2.8,<8
+cryptography>=42.0,<44
+pypdf>=5.0,<6  # đọc lớp chữ PDF khi không có Poppler/PyMuPDF
+python-docx>=1.1,<2  # đọc đoạn văn và bảng trong Word .docx

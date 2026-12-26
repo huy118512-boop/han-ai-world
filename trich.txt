@@ -1,0 +1,81 @@
+﻿
+  main.py:146:except Exception:
+  main.py:147:    BM25Okapi = None
+  main.py:148:
+  main.py:149:from key_manager import FALLBACK_RESPONSE, GroqKeyManager
+> main.py:150:from bao_ve_an_toan import assess_crisis, classify_ui_safety_tier
+  main.py:151:from phan_hoi_an_toan import IMMEDIATE_SAFETY_MESSAGE
+  main.py:152:from canh_bao_khan_cap import (
+  main.py:153:    ALERT_FILE,
+  main.py:154:    _ALERT_LOCK,
+  main.py:155:    _DISPATCH_CHANNELS_CONFIGURED,
+  main.py:156:    write_alert,
+  main.py:2453:
+  main.py:2454:
+  main.py:2455:# --------------------------------------------------------------------------
+  main.py:2456:# ĐÊM 2 — Khởi tạo Self-RAG Agent (LangGraph) MỘT LẦN DUY NHẤT lúc module
+> main.py:2457:# được nạp. Đặt ở đây (SAU get_dass_history, assess_crisis, write_alert,
+  main.py:2458:# dispatch_multichannel_alert, key_manager, SYSTEM_PROMPT... đã được định
+  main.py:2459:# nghĩa) để tất cả phụ thuộc truyền vào RagAgentDeps đều đã tồn tại.
+  main.py:2460:#
+  main.py:2461:# Toàn bộ hàm truyền vào đây là hàm GỐC của Đêm 1 — tac_nhan_tu_suy_luan.py chỉ GỌI
+  main.py:2462:# chúng, không sửa đổi hành vi bên trong.
+  main.py:2463:# --------------------------------------------------------------------------
+  main.py:2464:_RAG_AGENT_DEPS = RagAgentDeps(
+  main.py:2465:    retrieve_fn=retrieve,
+> main.py:2466:    assess_crisis_fn=assess_crisis,
+  main.py:2467:    write_alert_fn=write_alert,
+  main.py:2468:    dispatch_alert_fn=dispatch_multichannel_alert,
+  main.py:2469:    get_dass_history_fn=get_dass_history,
+  main.py:2470:    is_casual_fn=_is_casual_message,
+  main.py:2471:    rag_context_relevant_fn=_rag_context_is_relevant,
+  main.py:2472:    call_llm=key_manager.execute,
+  main.py:3778:    # ----------------------------------------------------------------
+  main.py:3779:    # Khi USE_SELF_RAG_AGENT=True: toàn bộ việc đánh giá an toàn (Intent
+  main.py:3780:    # Catcher) + ghi/bắn cảnh báo khẩn cấp cho mức "immediate" được node
+  main.py:3781:    # `safety_check` bên trong rag_agent xử lý — main.py KHÔNG gọi
+> main.py:3782:    # assess_crisis()/write_alert() thêm lần nữa ở đây để tránh ghi trùng
+  main.py:3783:    # 2 bản ghi cho cùng một tin nhắn.
+  main.py:3784:    #
+  main.py:3785:    # USE_SELF_RAG_AGENT=false -> rollback tức thời về pipeline tuyến tính
+  main.py:3786:    # gốc của Đêm 1 (generate_answer() gọi thẳng, không qua LangGraph).
+  main.py:3787:    # ----------------------------------------------------------------
+  main.py:3788:    agent_grounded: bool | None = None
+  main.py:3831:        assessment = {
+  main.py:3832:            "level": agent_result.safety_level,
+  main.py:3833:            "alert": agent_result.crisis_alert,
+  main.py:3834:        }
+> main.py:3835:        safety_tier, safety_score, rewrite_locked, crisis_ui_required = classify_ui_safety_tier(
+  main.py:3836:            assessment, question
+  main.py:3837:        )
+  main.py:3838:        # Deterministic API classifier là nguồn sự thật cuối cùng cho UI.
+  main.py:3839:        agent_tier = str(getattr(agent_result, "safety_tier", "") or "")
+  main.py:3840:        agent_score = int(getattr(agent_result, "safety_score", 0) or 0)
+  main.py:3841:        agent_locked = bool(getattr(agent_result, "rewrite_locked", False))
+  main.py:3879:            answer = local_rag_fallback(question, contexts)
+  main.py:3880:    else:
+  main.py:3881:        contexts, assessment = await asyncio.gather(
+  main.py:3882:            asyncio.to_thread(retrieve, question, request.top_k),
+> main.py:3883:            asyncio.to_thread(assess_crisis, question),
+  main.py:3884:        )
+  main.py:3885:
+> main.py:3886:        safety_tier, safety_score, rewrite_locked, crisis_ui_required = classify_ui_safety_tier(assessment, question)
+  main.py:3887:
+  main.py:3888:        if assessment["alert"]:
+  main.py:3889:            await asyncio.to_thread(
+  main.py:3890:                write_alert,
+  main.py:3891:                question,
+  main.py:3892:                assessment,
+  main.py:4118:        if http_request.client
+  main.py:4119:        else "unknown"
+  main.py:4120:    )
+  main.py:4121:
+> main.py:4122:    assessment = await asyncio.to_thread(assess_crisis, caption) if caption else {
+  main.py:4123:        "level": "none",
+  main.py:4124:        "alert": False,
+  main.py:4125:        "matched": [],
+  main.py:4126:    }
+  main.py:4127:
+  main.py:4128:    if assessment["alert"]:
+
+

@@ -1,0 +1,7 @@
+{
+  "name": "han-ai-web",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./web"
+  }
+}

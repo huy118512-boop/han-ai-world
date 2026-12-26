@@ -1,0 +1,299 @@
+--- /mnt/user-data/uploads/main.py	2026-09-12 08:33:49.239176000 +0000
++++ main.py	2026-09-12 08:37:18.286041719 +0000
+@@ -24,6 +24,7 @@
+ from urllib.parse import quote as _urlquote
+ import secrets
+ import base64
++import hmac
+ from email.message import EmailMessage
+ from collections import Counter, defaultdict, deque
+ 
+@@ -221,7 +222,156 @@
+ RELATIONSHIP_CONTEXT_FILE = DATA_DIR / "relationship_contexts.json"
+ RELATIONSHIP_ANALYSIS_MAX_ITEMS = 12
+ _AUTH_LOCK = threading.RLock()
+-_ACTIVE_SESSIONS: dict[str, dict[str, Any]] = {}
++
++# --------------------------------------------------------------------------
++# AUTH TOKEN — STATELESS / KÝ HMAC (thay cho _ACTIVE_SESSIONS lưu trong RAM).
++#
++# TRƯỚC ĐÂY: token đăng nhập chỉ là một chuỗi ngẫu nhiên tra trong dict RAM
++# (_ACTIVE_SESSIONS). Mỗi lần Render restart/deploy, RAM mất sạch -> mọi
++# token cũ trong localStorage của trình duyệt trở thành "vô danh" -> /api/
++# auth/me luôn trả lỗi -> user bị văng ra màn hình đăng nhập dù tài khoản
++# vẫn còn hợp lệ.
++#
++# BÂY GIỜ: token tự chứa thông tin (username, loại phiên, thời điểm cấp,
++# hạn dùng, id phiên "jti") và được ký bằng HMAC-SHA256 với khóa bí mật
++# AUTH_SECRET lấy từ biến môi trường -> không phụ thuộc RAM, sống sót qua
++# mọi lần restart/deploy MIỄN LÀ AUTH_SECRET không đổi.
++#
++# Quan trọng: token còn CHỮ KÝ HỢP LỆ không đồng nghĩa còn quyền truy cập.
++# Mỗi request vẫn đọc lại accounts.json để kiểm tra approved/active/hết
++# hạn/khóa — y hệt logic cũ, không bypass quyền (xem _authenticate_token).
++# --------------------------------------------------------------------------
++AUTH_SECRET = os.getenv("AUTH_SECRET", "").strip()
++if not AUTH_SECRET:
++    # Không có AUTH_SECRET cấu hình -> vẫn cho server chạy (không phá app),
++    # nhưng bí mật chỉ tồn tại trong tiến trình hiện tại nên KHÔNG đạt được
++    # mục tiêu "sống sót qua restart". Đây chính là lý do phải set AUTH_SECRET
++    # trên Render (xem README/.env.example).
++    AUTH_SECRET = secrets.token_urlsafe(48)
++    logger.warning(
++        "[BOOT][AUTH] AUTH_SECRET chưa được cấu hình trong biến môi trường! "
++        "Server tự sinh một khóa TẠM THỜI chỉ tồn tại trong tiến trình này "
++        "-> mọi token đăng nhập sẽ mất hiệu lực khi restart/deploy lần sau, "
++        "y hệt lỗi cũ. Hãy đặt AUTH_SECRET (chuỗi ngẫu nhiên dài, cố định) "
++        "trong Environment Variables trên Render để token sống sót qua "
++        "deploy/restart."
++    )
++
++# Thời hạn tối đa của 1 token (giây) — vẫn cần một hạn dùng dù là token
++# stateless, để phòng token bị lộ dùng mãi mãi. 30 ngày là đủ dài để không
++# ai bị văng ra chỉ vì deploy, nhưng vẫn có điểm hết hạn hợp lý. Có thể đổi
++# qua .env (AUTH_TOKEN_TTL_SECONDS) mà không cần sửa code.
++AUTH_TOKEN_TTL_SECONDS = int(os.getenv("AUTH_TOKEN_TTL_SECONDS", str(60 * 60 * 24 * 30)))
++
++# Danh sách token đã bị thu hồi thật sự (logout) — nhận diện bằng "jti".
++# Đây là cơ chế DUY NHẤT cần trạng thái, nhưng khác với _ACTIVE_SESSIONS cũ:
++# nó chỉ cần nhớ những token đã bị logout (hiếm khi xảy ra), và được ghi ra
++# đĩa (revoked_tokens.json) nên vẫn đúng qua restart, không như trước đây
++# nơi TOÀN BỘ trạng thái đăng nhập nằm trong RAM.
++REVOKED_TOKENS_FILE = DATA_DIR / "revoked_tokens.json"
++_REVOKED_LOCK = threading.RLock()
++_REVOKED_JTIS: dict[str, int] = {}
++
++
++def _load_revoked_tokens_from_disk() -> None:
++    global _REVOKED_JTIS
++    try:
++        if REVOKED_TOKENS_FILE.exists():
++            raw = json.loads(REVOKED_TOKENS_FILE.read_text(encoding="utf-8"))
++            if isinstance(raw, dict):
++                now = int(time.time())
++                _REVOKED_JTIS = {
++                    str(k): int(v) for k, v in raw.items()
++                    if isinstance(v, (int, float)) and int(v) > now
++                }
++    except Exception:
++        logger.warning("[BOOT][AUTH] Không đọc được revoked_tokens.json, bỏ qua.", exc_info=True)
++        _REVOKED_JTIS = {}
++
++
++def _persist_revoked_tokens_locked() -> None:
++    try:
++        DATA_DIR.mkdir(parents=True, exist_ok=True)
++        REVOKED_TOKENS_FILE.write_text(
++            json.dumps(_REVOKED_JTIS, ensure_ascii=False), encoding="utf-8"
++        )
++    except Exception:
++        logger.warning("[AUTH] Không thể ghi revoked_tokens.json.", exc_info=True)
++
++
++def _revoke_token_jti(jti: str | None, exp_epoch: int | None) -> None:
++    """Thu hồi 1 token thật sự (logout). An toàn nếu jti rỗng."""
++    if not jti:
++        return
++    now = int(time.time())
++    with _REVOKED_LOCK:
++        _REVOKED_JTIS[jti] = int(exp_epoch) if exp_epoch else now + AUTH_TOKEN_TTL_SECONDS
++        # dọn các entry đã hết hạn tự nhiên để file không phình to mãi
++        for stale_key in [k for k, v in _REVOKED_JTIS.items() if v <= now]:
++            _REVOKED_JTIS.pop(stale_key, None)
++        _persist_revoked_tokens_locked()
++
++
++def _is_jti_revoked(jti: str | None) -> bool:
++    if not jti:
++        return False
++    with _REVOKED_LOCK:
++        return jti in _REVOKED_JTIS
++
++
++def _b64url_encode(raw: bytes) -> str:
++    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
++
++
++def _b64url_decode(text: str) -> bytes:
++    padded = text + "=" * (-len(text) % 4)
++    return base64.urlsafe_b64decode(padded.encode("ascii"))
++
++
++def _issue_auth_token(username: str, session_type: str) -> str:
++    """Tạo token stateless ký HMAC. Thay thế cho việc lưu vào _ACTIVE_SESSIONS."""
++    now = int(time.time())
++    payload = {
++        "u": username,
++        "st": session_type,
++        "iat": now,
++        "exp": now + AUTH_TOKEN_TTL_SECONDS,
++        "jti": secrets.token_urlsafe(16),
++    }
++    body_b64 = _b64url_encode(json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
++    signature = hmac.new(AUTH_SECRET.encode("utf-8"), body_b64.encode("ascii"), hashlib.sha256).digest()
++    return f"{body_b64}.{_b64url_encode(signature)}"
++
++
++def _decode_auth_token(token: str) -> dict[str, Any] | None:
++    """Giải mã + xác minh chữ ký + hạn dùng của token. KHÔNG kiểm tra tài
++    khoản thật (approved/active/khóa) — việc đó do _authenticate_token làm
++    bằng cách đọc accounts.json, để không bao giờ bypass quyền chỉ vì chữ ký
++    còn hợp lệ."""
++    if not token or "." not in token:
++        return None
++    body_b64, _, signature_b64 = token.rpartition(".")
++    if not body_b64 or not signature_b64:
++        return None
++    try:
++        expected_sig = _b64url_encode(
++            hmac.new(AUTH_SECRET.encode("utf-8"), body_b64.encode("ascii"), hashlib.sha256).digest()
++        )
++    except Exception:
++        return None
++    if not hmac.compare_digest(expected_sig, signature_b64):
++        return None
++    try:
++        payload = json.loads(_b64url_decode(body_b64))
++    except Exception:
++        return None
++    if not isinstance(payload, dict) or not payload.get("u"):
++        return None
++    if int(payload.get("exp", 0)) < int(time.time()):
++        return None
++    if _is_jti_revoked(payload.get("jti")):
++        return None
++    return payload
+ 
+ MEMORY_RECENT_LIMIT = 10
+ MEMORY_HISTORY_LIMIT = 240
+@@ -236,6 +386,8 @@
+ ALERT_DIR.mkdir(parents=True, exist_ok=True)
+ REPORT_DIR.mkdir(parents=True, exist_ok=True)
+ 
++_load_revoked_tokens_from_disk()
++
+ MODEL_NAME = (
+     os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+     or "openai/gpt-oss-120b"
+@@ -1121,13 +1273,22 @@
+     }
+ 
+ 
++_ONLINE_WINDOW_SECONDS = 5 * 60  # coi là "đang online" nếu last_seen trong 5 phút gần nhất
++
++
+ def _safe_account_view(username: str, account: dict[str, Any]) -> dict[str, Any]:
+-    online_beta = any(
+-        isinstance(session, dict)
+-        and session.get("username") == username
+-        and session.get("session_type") == "beta"
+-        for session in _ACTIVE_SESSIONS.values()
+-    )
++    # GHI CHÚ: trước đây "online" được suy ra từ việc còn 1 session "beta"
++    # sống trong _ACTIVE_SESSIONS (RAM). Vì auth giờ là stateless (không còn
++    # session lưu RAM), online được tính theo last_seen gần đây — tương
++    # đương về mặt hiển thị (chấm 🟢 trong admin panel) mà không cần RAM.
++    last_seen = account.get("last_seen")
++    online_beta = False
++    if last_seen:
++        try:
++            last_seen_dt = datetime.fromisoformat(str(last_seen).replace("Z", "+00:00"))
++            online_beta = (datetime.now(timezone.utc) - last_seen_dt).total_seconds() <= _ONLINE_WINDOW_SECONDS
++        except Exception:
++            online_beta = False
+     return {
+         "username": username,
+         "role": "admin" if _is_admin_account(username, account) else "beta",
+@@ -1175,21 +1336,25 @@
+     raw = (token or "").strip()
+     if not raw:
+         return None
+-    session = _ACTIVE_SESSIONS.get(raw)
+-    if not session:
++    # Bước 1: xác minh chữ ký + hạn dùng + không nằm trong danh sách thu hồi.
++    # Đây là phần "stateless" — không cần RAM, sống sót qua restart.
++    payload = _decode_auth_token(raw)
++    if not payload:
+         return None
+-    username = session.get("username")
++    username = payload.get("u")
+     if not username:
+         return None
++    # Bước 2: LUÔN đọc lại accounts.json để kiểm tra tài khoản thật — approved/
++    # active/hết hạn/khóa. Chữ ký hợp lệ KHÔNG đồng nghĩa còn quyền truy cập;
++    # nếu admin khóa hoặc tài khoản hết hạn, request tiếp theo sẽ bị từ chối
++    # ngay ở đây dù token vẫn còn hạn dùng danh nghĩa.
+     with _AUTH_LOCK:
+         data = _read_auth()
+         account = data.get("users", {}).get(username)
+         if not isinstance(account, dict):
+-            _ACTIVE_SESSIONS.pop(raw, None)
+             return None
+         status = _auth_status(account)
+         if not status["approved"] or not status["active"]:
+-            _ACTIVE_SESSIONS.pop(raw, None)
+             return None
+         account["last_seen"] = datetime.now(timezone.utc).isoformat()
+         _write_auth(data)
+@@ -3012,13 +3177,7 @@
+             raise HTTPException(status_code=403, detail="Tài khoản đã đăng ký nhưng chưa được quản trị viên duyệt.")
+         if not status["active"]:
+             raise HTTPException(status_code=403, detail="Tài khoản hết hạn hoặc đang bị khóa.")
+-        token = secrets.token_urlsafe(36)
+-        _ACTIVE_SESSIONS[token] = {
+-            "username": username,
+-            "role": "admin" if _is_admin_account(username, account) else "beta",
+-            "session_type": "beta",
+-            "created_at": datetime.now(timezone.utc).isoformat(),
+-        }
++        token = _issue_auth_token(username, "beta")
+         account["last_seen"] = datetime.now(timezone.utc).isoformat()
+         _write_auth(data)
+     return {"ok": True, "token": token, "user": _safe_account_view(username, account)}
+@@ -3043,13 +3202,7 @@
+             raise HTTPException(status_code=403, detail="Tài khoản quản trị chưa được duyệt.")
+         if not status["active"]:
+             raise HTTPException(status_code=403, detail="Tài khoản quản trị đang bị khóa hoặc hết hạn.")
+-        token = secrets.token_urlsafe(36)
+-        _ACTIVE_SESSIONS[token] = {
+-            "username": username,
+-            "role": "admin",
+-            "session_type": "admin",
+-            "created_at": datetime.now(timezone.utc).isoformat(),
+-        }
++        token = _issue_auth_token(username, "admin")
+         account["last_seen"] = datetime.now(timezone.utc).isoformat()
+         _write_auth(data)
+     return {"ok": True, "token": token, "user": _safe_account_view(username, account)}
+@@ -3059,7 +3212,13 @@
+     header = http_request.headers.get("Authorization", "")
+     token = header[7:].strip() if header.lower().startswith("bearer ") else ""
+     if token:
+-        _ACTIVE_SESSIONS.pop(token, None)
++        # Token stateless không thể "xóa" khỏi RAM như trước — thay vào đó
++        # ta ghi jti của nó vào danh sách thu hồi (persist ra đĩa) để mọi
++        # request sau dùng lại đúng token này sẽ bị từ chối ngay, kể cả khi
++        # server restart trước khi token hết hạn tự nhiên.
++        payload = _decode_auth_token(token)
++        if payload:
++            _revoke_token_jti(payload.get("jti"), payload.get("exp"))
+     return {"ok": True}
+ 
+ 
+@@ -3505,11 +3664,11 @@
+         if request.active is not None:
+             account["active"] = bool(request.active)
+         _write_auth(data)
+-        # invalidate all active sessions for disabled users
+-        if not account.get("active", True):
+-            for token, session in list(_ACTIVE_SESSIONS.items()):
+-                if session.get("username") == key:
+-                    _ACTIVE_SESSIONS.pop(token, None)
++        # Không còn _ACTIVE_SESSIONS để "pop" thủ công nữa — nhưng không cần:
++        # vì _authenticate_token() luôn đọc lại accounts.json và kiểm tra
++        # active/approved ở MỌI request, tài khoản vừa bị khóa/hết hạn ở đây
++        # sẽ bị từ chối truy cập ngay từ request kế tiếp, dù token cũ vẫn còn
++        # hạn dùng danh nghĩa (chữ ký hợp lệ) — không hề bypass quyền.
+     return {"ok": True, "user": _safe_account_view(key, account)}
+ 
+ 
